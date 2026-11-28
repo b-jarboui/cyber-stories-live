@@ -1,19 +1,19 @@
 // Display conventions shared by the Arabic player, menu and film stage.
 export const reflex = ['توقّف.', 'تحقّق عبر قناة أخرى.', 'أبلغ فريق الأمن.'];
 const closing = new Map(['Stop.', 'Check another way.', 'Tell someone.'].map((key, i) => [key, reflex[i]]));
-const locale = 'ar-EG-u-ca-gregory-nu-arab';
+const locale = 'ar-EG-u-ca-gregory-nu-latn';
 const number = new Intl.NumberFormat(locale);
 const date = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 export const arDate = d => date.format(d);
 export const money = (n, currency) => number.format(Math.round(n)) + ' ' + (currency === 'HK$' ? 'دولار هونغ كونغ' : 'دولار أمريكي');
-export const digits = s => String(s).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+export const digits = s => String(s);
 
 // Keep file names, addresses, alphanumeric identifiers and quoted screen values intact.
 const tokens = /[«“"][0-9][0-9 .,:/-]*[»”"]|\u2066[^\u2069]*\u2069|(?:https?:\/\/|www\.)[^\s<>]+|[\w.+-]+@[\w.-]+|\b[A-Za-z][\w-]*\.[A-Za-z][\w.-]*|\b(?=[\w-]*[A-Za-z])(?=[\w-]*\d)[\w-]+\b|\b\d{1,2}:\d{2}\b|\d[\d,.]*/g;
 export function prose(s) {
   return String(s).replace(tokens, token => {
     if (token.startsWith('\u2066')) return token;
-    if (/^[\d.,]+$/.test(token)) return digits(token.replace(/,(?=\d{3}\b)/g, '٬').replace(/\.(?=\d)/g, '٫'));
+    if (/^[\d.,]+$/.test(token)) return digits(token);
     return '\u2066' + token + '\u2069';
   });
 }

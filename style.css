@@ -264,3 +264,13 @@ body.ar .q .out { border-left-width: 0; border-right-width: 4px; border-right-st
 .ar-arup .portrait .arup-step .disp { font-size: 48px !important; }
 .ar-arup .portrait .arup-money-flow { flex-direction: column; gap: 8px !important; }
 .ar-arup .portrait .arup-money-flow .flow-path { width: 76px; height: 76px; transform: rotate(90deg); }
+
+/* Arabic phone: the payments table was unreadably small (rows, header, "sent", top line); raised to ~3% only */
+.sv.ar .portrait .bank { --bkf: 42px !important; }
+.sv.ar .portrait .bank :is(.bk-head, .bk-row) { grid-template-columns: 1fr 1fr !important; padding-inline: 16px; }
+.sv.ar .portrait .bank :is(.bk-head, .bk-row) > :nth-child(n+3) { display: none; }
+.sv.ar .portrait .bank :is(.bk-head, .bk-row) > * { white-space: nowrap; }
+.sv.ar .portrait .bank .bk-head { font: 700 var(--bkf) var(--ui) !important; letter-spacing: 0; }
+.sv.ar .portrait .bank .bk-top { flex-wrap: wrap; }
+.sv.ar .portrait .bank .bk-top .hd { font-size: 40px !important; letter-spacing: 0; line-height: 1.35; }
+.sv.ar .portrait .bank .bk-bar { height: auto; min-height: 46px; padding-block: 6px; }

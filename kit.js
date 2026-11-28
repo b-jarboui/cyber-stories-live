@@ -2,6 +2,9 @@
 //   import { kit } from '../kit.js';   const X = kit(K);
 import { money } from './arabic.js';
 
+// call BEFORE kit(K): wraps K.el so the scene can hand every item it makes to X.floorText
+export function trackItems(K) { const list = [], el0 = K.el; K.el = (...a) => { const i = el0(...a); list.push(i); return i; }; return list; }
+
 export function kit(K) {
   const { P, VW, VH, COL, el, to, set, fadeIn, fadeOut, cover, art } = K;
   // a cursor like Manim's clock: W(t) waits until t, go(d) plays d seconds and returns the start time
@@ -89,8 +92,19 @@ export function kit(K) {
     };
     return b;
   }
-  // a full-frame picture (ChatGPT art) as a scene background
+  // Arabic on the phone only: text that is truly unreadable (under 2.5% of the 14.22-unit stage height = 35.5 px) is raised to 3.2% (46 px).
+  // Everything already readable, and every position, stays as designed. `items` = what trackItems collected.
+  function floorText(items, to = 46, below = 35.5) {
+    if (!(K.rtl && K.portrait) || !items.length) return;
+    const stage = items[0].node.closest('.sv-stage'), byNode = new Map(items.map(it => [it.node, it]));
+    for (const e of stage.querySelectorAll('*')) {
+      if (e.closest('svg') || e.closest('.bk-rows')) continue;
+      if (!(e.matches('.tx,.note,.ok,.tname,.mtitle,.mlab,.ava,.tag,.dd') || [...e.childNodes].some(c => c.nodeType === 3 && c.textContent.trim()))) continue;
+      let s = 1; for (let p = e; p && p !== stage; p = p.parentElement) s *= byNode.get(p)?.init.s || 1;
+      if (parseFloat(getComputedStyle(e).fontSize) * s < below) e.style.setProperty('font-size', to / s + 'px', 'important');
+    }
+  }  // a full-frame picture (ChatGPT art) as a scene background
   const scenePic = (file, o = {}) => el(`<img src="${art}${file}" style="display:block;width:${VW * 100}px;height:${VH * 100}px;object-fit:cover">`, { u: 0, v: 0, z: 5, ...o });
-  return { W, go, at, fmt, bank, scenePic, hud, label, mlab, dateCard, backdrop, svgEnv, svgPhone, svgMon, svgBld, check, cross, office, mail,
+  return { floorText, W, go, at, fmt, bank, scenePic, hud, label, mlab, dateCard, backdrop, svgEnv, svgPhone, svgMon, svgBld, check, cross, office, mail,
     SCREEN, HEAD, ANCH, CH, TOP, BOT, get now() { return now; } };
 }
