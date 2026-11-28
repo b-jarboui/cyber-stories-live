@@ -13,10 +13,13 @@
 //   K.cam(t, d, center, width)       camera move (d = 0 is a cut); width = visible map width in degrees
 //   K.pin / K.arc / K.coin           things drawn on the map (props o, p = progress, q = position on an arc)
 //   K.tile / K.talk / K.glitch       video-call tiles with the ChatGPT cast (mouth closed / speaking / grey)
+import { localizeStage, stageText } from './arabic.js';
+
 const VWL = 14.22, VHL = 8, U = 100;                       // virtual units and stage pixels per unit
 
 // anchor: which point of the item sits at (u, v)
 const ANC = { c: '-50%, -50%', tl: '0, 0', t: '-50%, 0', tr: '-100%, 0', l: '0, -50%', r: '-100%, -50%', bl: '0, -100%', b: '-50%, -100%', br: '-100%, -100%' };
+const MIRROR = Object.fromEntries([['tl', 'tr'], ['tr', 'tl'], ['l', 'r'], ['r', 'l'], ['bl', 'br'], ['br', 'bl']].map(([a, b]) => [ANC[a], ANC[b]]));
 const ORIG = { c: '50% 50%', tl: '0 0', t: '50% 0', tr: '100% 0', l: '0 50%', r: '100% 50%', bl: '0 100%', b: '50% 100%', br: '100% 100%' };
 
 const ease = {
@@ -52,7 +55,7 @@ function arcPts(a, b, angle, n = 64) {
   return Array.from({ length: n + 1 }, (_, i) => { const t = a0 + angle * i / n; return [cx + R * Math.cos(t), cy + R * Math.sin(t)]; });
 }
 
-export async function createFilm({ mount, lesson, scene, map, artBase = 'art/' }) {
+export async function createFilm({ mount, lesson, scene, map, artBase = 'art/', dict = null, rtl = false }) {
   const view = document.createElement('div'); view.className = 'sv';
   const cv = document.createElement('canvas'); cv.className = 'sv-map';
   const stage = document.createElement('div'); stage.className = 'sv-stage';
@@ -66,13 +69,24 @@ export async function createFilm({ mount, lesson, scene, map, artBase = 'art/' }
   const E = (k, d = 0) => lesson.timing[ii(k)][1] + d;
   const dur = k => E(k) - S(k);
 
+  const arabic = rtl ? localizeStage(stage, dict) : null;
+  function reveal(text, progress) {
+    const fraction = Math.max(0, Math.min(1, progress));
+    if (!rtl) return text.slice(0, Math.round(text.length * fraction));
+    const words = stageText(text, dict).trim().split(/\s+/);
+    return words.slice(0, Math.ceil(words.length * fraction)).join(' ');
+  }
+  if (rtl) { stage.setAttribute('dir', 'rtl'); view.classList.add('ar'); }
+
   function build() {
     stage.textContent = '';
     items = []; cams = [];
     VW = portrait ? VHL : VWL; VH = portrait ? VWL : VHL;
     stage.style.width = VW * U + 'px'; stage.style.height = VH * U + 'px';
+    if (rtl) stage.classList.toggle('portrait', portrait);
     const K = makeAPI();
     scene(K);
+    arabic?.refresh();
     for (const it of items) it.tw.sort((a, b) => a.t - b.t);
     cams.sort((a, b) => a.t - b.t);
     built = true;
@@ -84,13 +98,27 @@ export async function createFilm({ mount, lesson, scene, map, artBase = 'art/' }
       const node = document.createElement('div');
       node.className = 'it ' + (o.cls || '');
       if (html instanceof Node) node.append(html); else node.innerHTML = html ?? '';
+      if (rtl && o.cls === 'office') {
+        const artLayer = document.createElement('div');
+        artLayer.className = 'office-art';
+        artLayer.append(...node.childNodes);
+        node.append(artLayer);
+      }
       if (o.w) node.style.width = o.w * U + 'px';
       if (o.style) node.style.cssText += o.style;
       const it = { node, init: { o: o.o ?? 0, u: o.u ?? 0, v: o.v ?? 0, s: o.s ?? 1, r: o.r ?? 0, ...(o.props || {}) },
         tw: [], z: o.z ?? 10, world: o.world, dir: o.dir, buff: o.buff ?? 0.3, fn: o.fn, flow: !!o.parent, size: null,
         anc: ANC[o.anchor || 'c'], clamp: o.clamp ?? !!o.dir };
       node.style.zIndex = it.z;
-      if (o.anchor) node.style.transformOrigin = ORIG[o.anchor];
+      if (o.anchor) {
+        const origin = ORIG[o.anchor];
+        node.style.transformOrigin = rtl && !o.world ? origin.replace(/^(100%|0) /, x => x === '0 ' ? '100% ' : '0 ') : origin;
+      }
+      if (rtl && !o.parent && !o.world && (node.textContent.trim() || o.cls === 'num')) {
+        const x = o.u ?? 0;
+        const available = o.anchor?.endsWith('l') ? VW / 2 - x : o.anchor?.endsWith('r') ? VW / 2 + x : VW - 2 * Math.abs(x);
+        node.style.maxWidth = Math.max(0.6, available - 0.16) * U + 'px';
+      }
       (o.parent ? o.parent.node : stage).append(node);
       items.push(it);
       return it;
@@ -194,7 +222,7 @@ export async function createFilm({ mount, lesson, scene, map, artBase = 'art/' }
     }
     // world <-> screen scale at a camera width (units of the stage per degree)
     const unitsPerDeg = w => VW / w;
-    return { S, E, dur, P, portrait, VW, VH, U, COL, merc, el, to, set, fadeIn, fadeOut, cam, pin, arc, coin, region, swingArc, follow, arcPath, tile, talk, glitch,
+    return { S, E, dur, P, portrait, rtl, reveal, VW, VH, U, COL, merc, el, to, set, fadeIn, fadeOut, cam, pin, arc, coin, region, swingArc, follow, arcPath, tile, talk, glitch,
       meeting, cover, dip, unitsPerDeg, lesson, art: artBase };
   }
 
@@ -328,8 +356,8 @@ export async function createFilm({ mount, lesson, scene, map, artBase = 'art/' }
         const sx = pr.X(it.world[0]) / dpr / k, sy = pr.Y(it.world[1]) / dpr / k;     // stage px
         u = sx / U - VW / 2; v = VH / 2 - sy / U;
         if (!it.size) it.size = [n.offsetWidth / U, n.offsetHeight / U];
-        const [w, h] = it.size;
-        if (it.dir) { const [dx, dy] = DIRS[it.dir]; u += dx * (w / 2 + it.buff); v += dy * (h / 2 + it.buff); }
+        const [w, h] = rtl ? it.size.map(v => v * st.s) : it.size;
+        if (it.dir) { const [dx, dy] = DIRS[it.dir]; u += (rtl ? -dx : dx) * (w / 2 + it.buff); v += dy * (h / 2 + it.buff); }
         u += st.du; v += st.dv;
         if (it.clamp) {
           const m = 0.25;                                                     // keep labels inside the picture
@@ -337,12 +365,16 @@ export async function createFilm({ mount, lesson, scene, map, artBase = 'art/' }
           v = Math.max(-VH / 2 + m + h / 2, Math.min(VH / 2 - m - h / 2, v));
         }
       }
-      n.style.transform = `translate(${(u + VW / 2) * U}px, ${(VH / 2 - v) * U}px) translate(${it.anc}) rotate(${-st.r}deg) scale(${st.s})`;
+      // Arabic edition (Astra's rule): the layout reads from the right, so screen positions mirror; the content does not
+      let anc = it.anc;
+      if (rtl && !it.world) { u = -u; anc = MIRROR[it.anc] || anc; }
+      n.style.transform = `translate(${(u + VW / 2) * U}px, ${(VH / 2 - v) * U}px) translate(${anc}) rotate(${-st.r}deg) scale(${st.s})`;
     }
   }
 
   const ro = new ResizeObserver(() => layout());
   ro.observe(mount);
+  if (rtl) document.fonts.ready.then(() => { if (view.isConnected) { arabic.fit(); layout(); } });
   layout();
-  return { draw, layout, get portrait() { return portrait; }, destroy() { ro.disconnect(); view.remove(); } };
+  return { draw, layout, get portrait() { return portrait; }, destroy() { ro.disconnect(); arabic?.destroy(); view.remove(); } };
 }

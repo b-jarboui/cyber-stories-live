@@ -1,5 +1,7 @@
 // Shared pieces for story scenes: corner cards, map labels, the office with the clerk, small icons, a time cursor.
 //   import { kit } from '../kit.js';   const X = kit(K);
+import { money } from './arabic.js';
+
 export function kit(K) {
   const { P, VW, VH, COL, el, to, set, fadeIn, fadeOut, cover, art } = K;
   // a cursor like Manim's clock: W(t) waits until t, go(d) plays d seconds and returns the start time
@@ -7,7 +9,7 @@ export function kit(K) {
   const W = t => (now = Math.max(now, t));
   const go = d => { const s = now; now += d; return s; };
   const at = () => now;
-  const fmt = (n, cur = '$') => cur + Math.round(n).toLocaleString('en-US');
+  const fmt = (n, cur = '$') => K.rtl ? money(n, cur) : cur + Math.round(n).toLocaleString('en-US');
 
   const mx = VW / 2 - 0.45, TOP = VH / 2 - P(0.45, 1.2), BOT = -VH / 2 + P(1.2, 2.1);
   function hud(html, where = 'UL', o = {}) {
@@ -63,7 +65,7 @@ export function kit(K) {
     const texts = lines.map((_, i) => q(`.p-l${i} .tx`)), nameEl = q('.p-name');
     m.fn = (tt, st) => {
       for (const k in parts) if (parts[k]) parts[k].style.opacity = st[k];
-      lines.forEach((s, i) => { texts[i].textContent = s.slice(0, Math.round(s.length * Math.min(1, st['y' + i]))); });
+      lines.forEach((s, i) => { texts[i].textContent = K.reveal(s, st['y' + i]); });
       nameEl.style.outline = st.hl > 0.01 ? `3px solid rgba(251,191,36,${st.hl})` : 'none'; nameEl.style.outlineOffset = '4px'; nameEl.style.borderRadius = '4px';
     };
     return m;
@@ -82,7 +84,7 @@ export function kit(K) {
       const k = Math.max(0, Math.min(rows.length, Math.floor(st.n + 1e-6)));
       if (k === lastK) return; lastK = k;
       const vis = rows.slice(Math.max(0, k - show), k).reverse();
-      box.innerHTML = vis.map((r, i) => `<div class="bk-row${i === 0 ? ' new' : ''}" style="${g}">${r.map(c => `<span>${c}</span>`).join('')}<span class="ok">Sent ✓</span></div>`).join('');
+      box.innerHTML = vis.map((r, i) => `<div class="bk-row${i === 0 ? ' new' : ''}" style="${g}">${r.map(c => `<span>${c}</span>`).join('')}<span class="ok">${K.rtl ? '✓ تم الإرسال' : 'Sent ✓'}</span></div>`).join('');
       topEl.innerHTML = top ? top(k) : '';
     };
     return b;

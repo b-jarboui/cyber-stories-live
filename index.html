@@ -31,7 +31,8 @@
   <div class="grid" id="list"></div>
   <p class="reflex">One reflex for every story: <b>Stop.</b> <b>Check another way.</b> <b>Tell someone.</b></p>
 </main>
-<script>
+<script type="module">
+import { prose, digits, reflex } from './arabic.js';
 const LESSONS = [
   { id: '1.1', n: 'Lesson 1', title: 'The New Bank Account', text: 'One email changed where a university sent its money. Twenty-eight payments went to a thief.', meta: 'San Diego, 2018 · Payment diversion' },
   { id: 'arup-2024', n: 'Lesson 2', title: 'The Meeting Where Everyone Was Fake', text: 'A worker joined a video call with the boss and colleagues. Every face except his own was fake.', meta: 'Hong Kong, 2024 · Deepfake boss fraud' },
@@ -42,9 +43,36 @@ const LESSONS = [
   { id: 'psni-2023', n: 'Lesson 7', title: 'The Hidden Sheet', text: 'Three small dots on a spreadsheet hid the names of every police officer. It went online.', meta: 'Northern Ireland, 2023 · Data breach by mistake' },
   { id: 'reddit-2023', n: 'Lesson 8', title: 'The Mistake That Was Reported', text: 'An employee typed a password into a fake page, then told the security team at once. That report made the difference.', meta: 'Reddit, 2023 · Real-time phishing' },
   { id: 'hse-2021', n: 'Lesson 9', title: 'Eight Quiet Weeks', text: 'One opened file. Eight weeks of missed warnings. Then hospitals across Ireland lost their computers.', meta: 'Ireland, 2021 · Ransomware' },
+  { id: 'twitter-2020', n: 'Lesson 10', title: 'The Help Desk Call', text: 'A friendly caller from the IT help desk, a sign-in page, one approval. Then famous accounts posted a bitcoin scam.', meta: 'Twitter, 2020 · Fake help-desk call (vishing)' },
 ];
+const AR = new URLSearchParams(location.search).get('lang') === 'ar';
+document.querySelector('main').insertAdjacentHTML('afterbegin', `<a href="index.html${AR ? '' : '?lang=ar'}" style="float:${AR ? 'left' : 'right'};color:var(--gold);font:700 16px var(--ui);text-decoration:none;border:1px solid #2a3b57;border-radius:10px;padding:8px 14px">${AR ? 'English' : 'العربية'}</a>`);
+if (AR) {   // Arabic menu: texts from i18n/index.ar.json (translated by Gemini)
+  document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl'; document.body.classList.add('ar');
+  const f = document.createElement('link'); f.rel = 'stylesheet';
+  f.href = 'https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap'; document.head.append(f);
+  document.querySelector('.k').textContent = 'قصة حقيقية في كل درس';
+  document.querySelector('h1').textContent = 'قصص حقيقية عن المخاطر السيبرانية';
+  document.querySelector('.lead').textContent = 'شاهد القصة، واختر كيف تتصرّف، ثم تعرّف على الخطوات التي تحميك.';
+  LESSONS.forEach((l, i) => { l.n = 'الدرس ' + digits(i + 1); });
+  try {
+    const T = await (await fetch('i18n/index.ar.json')).json();
+    for (const l of LESSONS) Object.assign(l, T.lessons[l.id] || {});
+    for (const [sel, k] of [['.k', 'kicker'], ['h1', 'title'], ['.lead', 'lead']]) if (T[k]) document.querySelector(sel).innerHTML = T[k];
+    window.__ar = T;
+  } catch {
+    await Promise.all(LESSONS.map(async l => {
+      const m = await fetch(`i18n/${l.id}.meta.ar.json`).then(r => r.ok ? r.json() : null).catch(() => null);
+      l.title = m?.title || l.title;
+      l.text = ''; l.meta = '';
+    }));
+  }
+  document.title = document.querySelector('h1').textContent;
+  document.querySelector('.reflex').innerHTML = reflex.map(word => '<b>' + word + '</b>').join(' ');
+  for (const l of LESSONS) for (const k of ['n', 'title', 'text', 'meta']) l[k] = prose(l[k]);
+}
 const SOON = new Set([]);   // voice still being recorded
-document.getElementById('list').innerHTML = LESSONS.map(l => SOON.has(l.id) ? `<div class="card" style="opacity:.55"><span class="n">${l.n}</span><h2>${l.title}</h2><p>${l.text}</p><span class="meta">${l.meta} · coming soon</span></div>` : `<a class="card" href="play.html?l=${l.id}"><span class="n">${l.n}</span><h2>${l.title}</h2><p>${l.text}</p><span class="meta">${l.meta} · about 5 minutes</span><br><span class="go">▶ Watch</span></a>`).join('');
+document.getElementById('list').innerHTML = LESSONS.map(l => SOON.has(l.id) ? `<div class="card" style="opacity:.55"><span class="n">${l.n}</span><h2>${l.title}</h2><p>${l.text}</p><span class="meta">${l.meta} · coming soon</span></div>` : `<a class="card" href="play.html?l=${l.id}${AR ? '&lang=ar' : ''}"><span class="n">${l.n}</span><h2>${l.title}</h2><p>${l.text}</p><span class="meta">${l.meta}${AR && !l.meta ? '' : ' · '}${AR ? 'نحو خمس دقائق' : 'about 5 minutes'}</span><br><span class="go">${AR ? '▶ شاهد' : '▶ Watch'}</span></a>`).join('');
 </script>
 </body>
 </html>
