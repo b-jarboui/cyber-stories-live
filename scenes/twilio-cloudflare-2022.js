@@ -49,8 +49,10 @@ export default function (K) {
   const msg = el(`<div class="col" style="gap:14px;width:${P(820, 720)}px"><span class="hd" style="font-size:${P(18, 20)}px;color:${COL.muted}">💬 Text message · looks like: the company's IT team</span>` +
     `<div class="bb them tx" style="font-size:${P(34, 34)}px;max-width:100%;min-height:${P(110, 150)}px;padding:20px 24px"></div><i class="em" style="font-size:${P(16, 18)}px">wording rebuilt: the exact words are not known</i></div>`,
     { u: 0, v: P(0.2, 0), z: 40, cls: 'chip', props: { y: 0, link: 0 }, fn: (tt, st, n) => {
-      const s = 'Your password has expired. Please sign in here: '; const k = Math.round(s.length * st.y);
-      n.querySelector('.tx').innerHTML = s.slice(0, k) + (st.link > 0.5 ? '<u style="color:#1d4ed8">sign-in link</u>' : ''); } });
+      const s = 'Your password has expired. Please sign in here: ';
+      const tx = n.querySelector('.tx');
+      tx.textContent = K.reveal(s, st.y);
+      if (st.link > 0.5) tx.insertAdjacentHTML('beforeend', '<u style="color:#1d4ed8">sign-in link</u>'); } });
   const veil = cover(1, 38);
   W(S('text2') + 0.1); t = go(0.5); to(veil, t, 0.5, { o: 0.7 }); fadeIn(msg, t, 0.5, { scale: 0.9 });
   W(S('text3')); t = go(Math.max(0.8, dur('text3') - 0.3)); to(msg, t, X.now - t, { y: 1 }, 'linear');
@@ -123,8 +125,8 @@ export default function (K) {
     { u: P(3.4, 0), v: P(-0.6, -3.6), w: P(6.0, 7.2), cls: 'bank', z: 31, props: { a: 0, b: 0 }, fn: (tt, st, n) => {
       const s1 = 'I got a text saying my password has expired. Is it real?', s2 = 'No. Thank you. We are warning everyone now.';
       const q1 = n.querySelector('.q1'), q2 = n.querySelector('.q2');
-      q1.textContent = s1.slice(0, Math.round(s1.length * st.a)); q1.style.display = st.a > 0 ? '' : 'none';
-      q2.textContent = s2.slice(0, Math.round(s2.length * st.b)); q2.style.display = st.b > 0 ? '' : 'none'; } });
+      q1.textContent = K.reveal(s1, st.a); q1.style.display = st.a > 0 ? '' : 'none';
+      q2.textContent = K.reveal(s2, st.b); q2.style.display = st.b > 0 ? '' : 'none'; } });
   W(S('back3') - 0.2); t = go(0.4); fadeIn(chat, t, 0.4, { shift: [0, 0.15] }); to(chat, S('back3'), Math.max(0.8, dur('back3') - 0.2), { a: 1 }, 'linear');
   to(chat, S('back4'), Math.max(0.6, dur('back4') - 0.2), { b: 1 }, 'linear');
   const warn = el(`<span class="lbl ui" style="font-size:${P(21, 23)}px;color:${COL.green}">📣 Warning sent to everyone, in minutes</span>`, { u: 0, v: -VH / 2 + P(0.6, 0.9), cls: 'chip s-green', z: 32 });
@@ -150,7 +152,7 @@ export default function (K) {
     `<div class="${P('col', 'lbl')}" style="${P('align-items:center;text-align:center;', '')}gap:${P(10, 16)}px;white-space:normal;width:${cw * 100 - 40}px">` +
     `<span class="lbl" style="gap:10px"><span class="num" style="font-size:26px;color:${COL.gold}">${n}</span><span style="font-size:34px">${ic}</span></span>` +
     `<span class="ui" style="font-size:${P(19, 25)}px;line-height:1.3">${s}</span></div>`,
-    { u: P(-4.15 + i * 4.15, 0), v: P(0.2, 2.6 - i * 1.85), cls: 'chip s-ice', z: 31, style: `height:${chh * 100}px;display:flex;align-items:center;justify-content:center` }));
+    { u: P(-4.15 + i * 4.15, 0), v: P(0.2, 2.6 - i * 1.85), cls: 'chip s-ice step-card', z: 31, style: `height:${chh * 100}px;display:flex;align-items:center;justify-content:center` }));
   const stepT = el(`<span class="hd" style="font-size:${P(16, 22)}px">The three steps of the trick</span>`, { u: 0, v: P(2.1, 4.4), z: 31 });
   W(S('idea7')); t = go(0.5); fadeOut(fbi, t, 0.4); fadeIn(stepT, t + 0.2, 0.4);
   ['idea8', 'idea9', 'idea10'].forEach((id, i) => { W(S(id) + 0.1); fadeIn(stepIt[i], go(0.45), 0.45, { shift: [0, 0.15] }); });

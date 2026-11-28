@@ -1,5 +1,6 @@
 // arup-2024 "The Meeting Where Everyone Was Fake", film form "The meeting". Facts: lessons/arup-2024/facts.md.
 // Browser version of lessons/arup-2024/scene.py (same beats, same times).
+import { money } from '../arabic.js';
 import { kit } from '../kit.js';
 
 export default function (K) {
@@ -11,7 +12,7 @@ export default function (K) {
   const V_HK = [merc(112.0, 24.0), P(52, 36)];
   const V_HKLN = [merc(57, 40), P(155, 138)];
   const V_ACCTS = [merc(114.17, 23.4), P(34, 24)];
-  const fmt = n => 'HK$' + Math.round(n).toLocaleString('en-US');
+  const fmt = n => K.rtl ? money(n, 'HK$') : 'HK$' + Math.round(n).toLocaleString('en-US');
   let now = 0;                                                 // a cursor, like Manim's clock: W(t) waits, go(d) plays
   const W = t => (now = Math.max(now, t));
   const go = d => { const s = now; now += d; return s; };
@@ -41,7 +42,7 @@ export default function (K) {
   cam(0, 0, ...V_STAGE);
   let back = backdrop(); set(back, 0, { o: 1 });
   const NUM_V = P(1.3, 2.3), d1 = dur('open1');
-  const num = el('', { u: 0, v: NUM_V, z: 30, cls: 'num', style: `font-size:${P(88, 52)}px;color:${COL.gold}`,
+  const num = el('', { u: 0, v: NUM_V, z: 30, cls: 'num', style: `font-size:${K.rtl ? P(72, 43) : P(88, 52)}px;color:${COL.gold}`,
     fn: (t, st, n) => { const a = Math.max(0, Math.min(1, (t - S('open1')) / (d1 - 0.2))); n.textContent = fmt(TOTAL * (1 - Math.pow(1 - a, 4))); } });
   set(num, S('open1') - 0.15, { o: 1 });
   const usd = el('<i class="em">more than 25 million US dollars</i>', { u: 0, v: NUM_V - P(1.3, 1.0), z: 30, style: `font-size:${P(24, 18)}px` });
@@ -189,9 +190,9 @@ export default function (K) {
   W(Math.max(now + 0.3, S('act1') + dur('act1') * 0.55));
   const srcPin = pin(HK, COL.teal), labSrc = label(HK, '', 'DOWN', 's-teal');   // (not shown in this version)
   const pdim = cover(1, 24);
-  const rowsA = Array.from({ length: NPAY }, (_, i) => [`Payment ${i + 1}`, `Account ${i % 5 + 1} · Hong Kong`]);
+  const rowsA = Array.from({ length: NPAY }, (_, i) => K.rtl ? [`دفعة ${i + 1}`, `حساب ${i % 5 + 1} · هونغ كونغ`] : [`Payment ${i + 1}`, `Account ${i % 5 + 1} · Hong Kong`]);
   const bk = X.bank({ cols: ['Payment', 'To'], rows: rowsA, u: P(2.75, 0), v: P(-0.25, -2.35), w: P(7.3, 7.4), z: 30, show: P(6, 6),
-    top: k => `<span class="num" style="font-size:44px;color:#b45309">${k}</span><span class="hd" style="font-size:13px;color:#6b7785;line-height:1.4">of 15 payments<br>to 5 bank accounts in Hong Kong</span>` });
+    top: k => `<span class="num" style="font-size:44px;color:#b45309">${k}</span><span class="hd" style="font-size:13px;color:#6b7785;line-height:1.4">${K.rtl ? 'من ١٥ دفعة<br>إلى ٥ حسابات مصرفية في هونغ كونغ' : 'of 15 payments<br>to 5 bank accounts in Hong Kong'}</span>` });
   t = go(0.6); to(pdim, t, 0.6, { o: 0.45 }); fadeIn(bk, t, 0.6, { shift: [0, 0.2] });
   const tPay = Math.max(now, S('act2') + 0.3), rt = Math.max(2.5, S('act3') - tPay - 0.2);
   to(bk, tPay, rt, { n: NPAY }, 'linear');
@@ -199,7 +200,7 @@ export default function (K) {
     { u: P(2.75, 0), v: P(3.35, -5.6), cls: 'chip s-ice', z: 31 });
   W(S('act3') + 0.3); fadeIn(busy, go(0.6), 0.6, { shift: [0, 0.15] });
   const veil = cover(1, 44);
-  const big = el(fmt(TOTAL), { u: 0, v: P(0.4, 0.6), cls: 'num', z: 45, style: `font-size:${P(81, 47)}px;color:${COL.gold}` });
+  const big = el(fmt(TOTAL), { u: 0, v: P(0.4, 0.6), cls: 'num', z: 45, style: `font-size:${K.rtl ? P(69, 42) : P(81, 47)}px;color:${COL.gold}` });
   W(S('act4') - 0.1); t = go(0.6); to(veil, t, 0.6, { o: 0.72 }); fadeIn(big, t, 0.6, { scale: 0.6 });
 
   // =====================================================================  7. THE TRUTH
@@ -324,7 +325,7 @@ export default function (K) {
   const callArc = arc(HK, LN, { angle: -0.45, color: COL.green, width: 4.5 });
   t = now; [hkP4, lnP4, labHK4, labLN4, imag2].forEach(x => set(x, t, { o: 1 }));
   t = go(0.6); set(callArc, t, { o: 1 }); to(callArc, t, 0.6, { p: 1 });
-  const typing = (it, t0, d, text) => { it.fn = (tt, st, n) => { const k = Math.round(text.length * Math.max(0, Math.min(1, (tt - t0) / d))); n.querySelector('.tx').textContent = text.slice(0, k); }; };
+  const typing = (it, t0, d, text) => { it.fn = (tt, st, n) => { n.querySelector('.tx').textContent = K.reveal(text, (tt - t0) / d); }; };
   const q1 = 'Did the finance chief really ask for a secret payment?';
   const b1 = el(`<span class="tx"></span>`, { u: P(-1.0, 0), v: P(-1.6, -2.2), cls: 'bub', z: 42, style: `border-color:${COL.green};width:${P(420, 360)}px;min-height:${P(80, 76)}px;font-size:${P(19, 17)}px` });
   W(S('back4') - 0.1); fadeIn(b1, go(0.3), 0.3, { scale: 0.9 });
@@ -361,15 +362,15 @@ export default function (K) {
   glitch(fakeBoss, t, 0.9); glitch(fakeSup, t + 0.15, 0.9);
   // the goal: money
   const goal = el(`<div class="lbl" style="gap:18px"><span class="hd" style="font-size:${P(17, 15)}px">You</span>` +
-    `<svg width="${P(170, 110)}" height="24" viewBox="0 0 170 24"><path d="M2 12 H158" stroke="${COL.gold}" stroke-width="4"/><path d="M150 3 L166 12 L150 21 Z" fill="${COL.gold}"/></svg>` +
+    `<svg class="flow-path" width="${P(170, 110)}" height="24" viewBox="0 0 170 24"><path d="M2 12 H158" stroke="${COL.gold}" stroke-width="4"/><path d="M150 3 L166 12 L150 21 Z" fill="${COL.gold}"/></svg>` +
     `<span class="num" style="font-size:${P(32, 26)}px;color:${COL.gold}">$ $ $</span>` +
-    `<svg width="${P(170, 110)}" height="24" viewBox="0 0 170 24"><path d="M2 12 H158" stroke="${COL.gold}" stroke-width="4"/><path d="M150 3 L166 12 L150 21 Z" fill="${COL.gold}"/></svg>` +
+    `<svg class="flow-path" width="${P(170, 110)}" height="24" viewBox="0 0 170 24"><path d="M2 12 H158" stroke="${COL.gold}" stroke-width="4"/><path d="M150 3 L166 12 L150 21 Z" fill="${COL.gold}"/></svg>` +
     `<span class="hd" style="font-size:${P(17, 15)}px;color:${COL.red}">Thief</span></div>`, { u: 0, v: P(-1.0, 0.4), z: 31 });
   W(S('idea4')); t = go(0.5); [fakeBoss, fakeSup, pret].forEach(x => fadeOut(x, t, 0.4)); fadeIn(goal, t + 0.3, 0.5, { shift: [-0.3, 0] });
   // how big: FBI numbers for 2024
   const LOSS = 2770000000;
   const loss = el('', { u: 0, v: P(-0.6, 0.6), cls: 'num', z: 31, style: `font-size:${P(64, 40)}px;color:${COL.gold}`,
-    fn: (tt, st, n) => { const a = Math.max(0, Math.min(1, (tt - S('idea5') - 0.3) / 2.2)); n.textContent = 'US$' + Math.round(LOSS * (1 - Math.pow(1 - a, 4))).toLocaleString('en-US'); } });
+    fn: (tt, st, n) => { const a = Math.max(0, Math.min(1, (tt - S('idea5') - 0.3) / 2.2)); n.textContent = K.rtl ? money(LOSS * (1 - Math.pow(1 - a, 4)), 'US$') : 'US$' + Math.round(LOSS * (1 - Math.pow(1 - a, 4))).toLocaleString('en-US'); } });
   const lossT = el(`<div class="col center"><span class="hd" style="font-size:${P(15, 20)}px">Reported to the FBI in 2024</span><i class="em" style="font-size:${P(18, 22)}px">losses to business email compromise, United States</i></div>`,
     { u: 0, v: P(-1.8, -0.9), z: 31 });
   W(S('idea5')); t = go(0.4); fadeOut(goal, t, 0.3); fadeIn(loss, t + 0.2, 0.4); fadeIn(lossT, t + 0.8, 0.5);
@@ -378,7 +379,7 @@ export default function (K) {
     `<img src="${art}cast/p${n}_a.png" style="position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:92%">` +
     `<svg style="position:absolute;right:8px;top:8px" width="18" height="20" viewBox="0 0 22 24"><path d="M2 2 L20 12 L2 22 Z" fill="${COL.red}"/></svg></div>`,
     { u: P(-3.6 + i * 1.7, -2.4 + i * 2.4), v: P(-1.0, 1.5), z: 31 }));
-  const aiArrow = el(`<svg width="${P(120, 26)}" height="${P(26, 90)}" viewBox="0 0 ${P('120 26', '26 90')}">${P(
+  const aiArrow = el(`<svg class="${K.portrait ? '' : 'flow-path'}" width="${P(120, 26)}" height="${P(26, 90)}" viewBox="0 0 ${P('120 26', '26 90')}">${P(
     `<path d="M2 13 H104" stroke="${COL.ice}" stroke-width="4"/><path d="M100 3 L118 13 L100 23 Z" fill="${COL.ice}"/>`,
     `<path d="M13 2 V74" stroke="${COL.ice}" stroke-width="4"/><path d="M3 70 L13 88 L23 70 Z" fill="${COL.ice}"/>`)}</svg>`,
     { u: P(1.3, 0), v: P(-1.0, 0.05), z: 31 });
@@ -400,7 +401,7 @@ export default function (K) {
     `<div class="${P('col', 'lbl')}" style="${P('align-items:center;text-align:center;', '')}gap:${P(12, 16)}px;white-space:normal;width:${cw * 100 - 40}px">` +
     `<span class="lbl" style="gap:10px"><span class="num" style="font-size:26px;color:${COL.gold}">${n}</span>${ic}</span>` +
     `<span class="ui" style="font-size:${P(20, 27)}px;line-height:1.3">${s}</span></div>`,
-    { u: P(-4.65 + i * 3.1, 0), v: P(0.2, 2.6 - i * 1.5), cls: 'chip s-ice', z: 31, style: `height:${chh * 100}px;display:flex;align-items:center;justify-content:center`, props: { warn: 0 },
+    { u: P(-4.65 + i * 3.1, 0), v: P(0.2, 2.6 - i * 1.5), cls: 'chip s-ice step-card', z: 31, style: `height:${chh * 100}px;display:flex;align-items:center;justify-content:center`, props: { warn: 0 },
       fn: (tt, st, nn) => { nn.style.borderColor = st.warn > 0.5 ? COL.red : COL.ice; } }));
   const stepT = el(`<span class="hd" style="font-size:${P(16, 22)}px">The four steps of the trick</span>`, { u: 0, v: P(2.0, 4.3), z: 31 });
   W(S('idea7')); t = go(0.5); [...aiV, aiArrow, aiFake, aiLab, name].forEach(x => fadeOut(x, t, 0.4)); fadeIn(stepT, t + 0.2, 0.4);

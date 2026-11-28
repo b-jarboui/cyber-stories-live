@@ -1,5 +1,6 @@
 // hse-2021 "Eight Quiet Weeks". Form: the long fuse (a calendar). Facts: lessons/hse-2021/facts.md
 // (PwC independent post-incident review for the HSE Board, Dec 2021; HSE statements).
+import { arDate } from '../arabic.js';
 import { kit } from '../kit.js';
 
 export default function (K) {
@@ -47,7 +48,7 @@ export default function (K) {
   W(S('mail1') - 0.4); t = go(1.6); cam(t, 1.6, IE, 1.2); [iePin, lab, st1].forEach(x => fadeOut(x, t, 0.6)); set(off, t, { o: 0, s: 0.1 }); to(off, t, 1.6, { o: 1, s: 1 });
   back = cover(1, 3); set(back, t + 1.6, { o: 1 });
   const day = el(`<div class="col"><span class="hd" style="font-size:12px;color:${COL.gold}">Tuesday</span><span class="hd" style="font-size:17px">16 March 2021</span></div>`, { u: -VW / 2 + 0.4, v: VH / 2 - P(0.4, 0.75), anchor: 'tl', cls: 'chip', z: 16, props: { d: 16 },
-    fn: (tt, st, n) => { const d = Math.round(st.d); n.innerHTML = `<div class="col"><span class="hd" style="font-size:12px;color:${COL.gold}">${d === 16 ? 'Tuesday' : 'Thursday'}</span><span class="hd" style="font-size:17px">${d} March 2021</span></div>`; } });
+    fn: (tt, st, n) => { const d = Math.round(st.d); n.innerHTML = `<div class="col"><span class="hd" style="font-size:12px;color:${COL.gold}">${K.rtl ? new Date(Date.UTC(2021, 2, d)).toLocaleDateString('ar-EG', {weekday: 'long', timeZone: 'UTC'}) : d === 16 ? 'Tuesday' : 'Thursday'}</span><span class="hd" style="font-size:17px">${K.rtl ? arDate(new Date(Date.UTC(2021, 2, d))) : `${d} March 2021`}</span></div>`; } });
   fadeIn(day, X.now, 0.4);
   const WIN = P([3.55, 0.2], [0, -2.2]);
   const mail = X.mail({ name: 'Unknown sender', sub: 'Please see the attached file', lines: ['Hello,', 'Please open the attached file.'], u: WIN[0], v: WIN[1], w: P(6.3, 7.2) });
@@ -72,7 +73,7 @@ export default function (K) {
   const MARKS = [[0, 18, 'r', 'File opened', 'wk1'], [0, 31, 'g', 'Antivirus warning: nobody looks', 'wk2'], [2, 7, 'g', 'Six central computers warn', 'wk4'],
     [2, 10, 'g', 'A hospital asks: “risk is low”', 'wk5'], [2, 12, 'g', 'Software company: threat not handled', 'wk6']];
   const cal = el(`<div class="lbl" style="gap:${P(26, 14)}px;align-items:flex-start;${P('', 'flex-direction:column;align-items:center')}">` + MON.map(([nm, y, m, nd], mi) =>
-    `<div class="col" style="gap:6px"><span class="hd" style="font-size:${P(16, 18)}px;color:${COL.gold}">${nm} 2021</span><div style="display:grid;grid-template-columns:repeat(7,${P(40, 44)}px);gap:4px">` +
+    `<div class="col" style="gap:6px"><span class="hd" style="font-size:${P(16, 18)}px;color:${COL.gold}">${K.rtl ? new Intl.DateTimeFormat('ar-EG-u-ca-gregory-nu-arab', {month: 'long', year: 'numeric', timeZone: 'UTC'}).format(Date.UTC(y, m, 1)) : nm + ' 2021'}</span><div style="display:grid;grid-template-columns:repeat(7,${P(40, 44)}px);gap:4px">` +
     Array.from({ length: startDow(y, m) }, () => '<i></i>').join('') +
     Array.from({ length: nd }, (_, d) => `<i class="d d${mi}-${d + 1}" style="display:grid;place-items:center;height:${P(34, 36)}px;border-radius:6px;background:#1b2738;font:600 ${P(13, 15)}px var(--ui);font-style:normal;color:#93a3b8">${d + 1}</i>`).join('') +
     '</div></div>').join('') + '</div>',
@@ -85,8 +86,8 @@ export default function (K) {
       MARKS.slice(0, mk).forEach(([mi, d, cc]) => { const c = days[idx(mi, d)]; c.style.background = col[cc]; c.style.color = '#0a1220'; }); };
   }
   const note = el('', { u: 0, v: P(-3.0, -5.2), z: 32, props: { k: 0 }, fn: (tt, st, n) => { const k = Math.floor(st.k + 1e-6);
-    n.innerHTML = k ? `<span class="lbl ui" style="font-size:${P(22, 24)}px;color:${MARKS[k - 1][2] === 'r' ? COL.red : COL.gold}">${MARKS[k - 1][0] === 0 ? 'March' : 'May'} ${MARKS[k - 1][1]}: ${MARKS[k - 1][3]}</span>` : ''; } });
-  const wkc = el('', { u: P(0, 0), v: P(3.4, 5.4), z: 32, props: { w: 0 }, fn: (tt, st, n) => { n.innerHTML = `<span class="hd" style="font-size:${P(20, 22)}px">Week ${Math.max(1, Math.min(9, Math.ceil(st.w)))} of the quiet weeks</span>`; } });
+    n.innerHTML = k ? `<span class="lbl ui" style="font-size:${P(22, 24)}px;color:${MARKS[k - 1][2] === 'r' ? COL.red : COL.gold}">${K.rtl ? `<b>${arDate(new Date(Date.UTC(2021, MON[MARKS[k - 1][0]][2], MARKS[k - 1][1])))}</b><span>${MARKS[k - 1][3]}</span>` : `${MARKS[k - 1][0] === 0 ? 'March' : 'May'} ${MARKS[k - 1][1]}: ${MARKS[k - 1][3]}`}</span>` : ''; } });
+  const wkc = el('', { u: P(0, 0), v: P(3.4, 5.4), z: 32, props: { w: 0 }, fn: (tt, st, n) => { n.innerHTML = `<span class="hd" style="font-size:${P(20, 22)}px">${K.rtl ? 'الأسبوع' : 'Week'} ${Math.max(1, Math.min(9, Math.ceil(st.w)))}${K.rtl ? '' : ' of the quiet weeks'}</span>`; } });
   [cal, note, wkc].forEach(x => set(x, t, { o: 1 }));
   // days pass in time with the narration (18 March .. 12 May = day index 17 .. 72)
   const dayAt = [[t, 17, 1], [S('wk2'), 30, 1], [S('wk4'), 37 + 30, 3], [S('wk5'), 40 + 30, 4], [S('wk6'), 42 + 30, 5]];

@@ -28,7 +28,7 @@ export default function (K) {
     const q = s => phone.node.querySelector(s);
     const L = { lock: q('.ly-lock'), call: q('.ly-call'), chat: q('.ly-chat') }, nl = q('.nl'), msgs = q('.msgs');
     const av = q('.av'), nm = q('.nm'), sub = q('.sub'), bars = [...q('.w1').children], no = q('.no');
-    let lastN = -1, lastM = -1;
+    let lastN = -1, lastM = -1, lastCopy;
     const MSG = [['me', 'Hello. I got calls and a voicemail from someone who says they are the chief executive, on a chat app. It felt strange. I did not answer.'], ['them', 'Thank you for telling us. You did the right thing.']];
     phone.fn = (tt, st) => {
       for (const k in L) L[k].style.opacity = st[k];
@@ -37,14 +37,17 @@ export default function (K) {
       const m = Math.floor(st.m + 1e-6);
       if (m !== lastM) { lastM = m; msgs.innerHTML = MSG.slice(0, m).map(([w, s]) => `<div class="bb ${w}">${s}</div>`).join(''); }
       bars.forEach((b, i) => { b.style.transform = `scaleY(${st.ring > 0 ? 0.35 + 0.65 * Math.abs(Math.sin(tt * 9 + i * 1.3)) : 0.3})`; b.style.background = st.copy > 0.5 ? COL.red : '#e8f1ff'; });
-      av.style.background = st.copy > 0.5 ? '#3a4658' : '#2d6cdf'; av.textContent = st.copy > 0.5 ? '?' : 'CEO';
-      nm.textContent = st.copy > 0.5 ? 'Not the chief executive' : 'Chief executive';
-      sub.textContent = st.copy > 0.5 ? 'a voice copied by a computer' : 'calling…';
+      if (lastCopy !== (st.copy > 0.5)) {
+        lastCopy = st.copy > 0.5;
+        av.style.background = st.copy > 0.5 ? '#3a4658' : '#2d6cdf'; av.textContent = st.copy > 0.5 ? '?' : 'CEO';
+        nm.textContent = st.copy > 0.5 ? 'Not the chief executive' : 'Chief executive';
+        sub.textContent = st.copy > 0.5 ? 'a voice copied by a computer' : 'calling…';
+      }
       no.style.transform = `scale(${1 + 0.35 * st.decl})`; no.style.boxShadow = st.decl > 0.01 ? `0 0 0 ${10 * st.decl}px rgba(248,113,113,.35)` : 'none';
     };
   }
   const SIDE = P([3.2, 0.1], [0, -2.9]), SW = P(6.6, 7.4);
-  const side = (html, dv = 0, o = {}) => el(`<div class="col${P('', ' center')}" style="gap:12px;white-space:normal;width:${SW * 100}px;${P('', 'align-items:center')}">${html}</div>`, { u: SIDE[0], v: SIDE[1] + dv, z: 31, ...o });
+  const side = (html, dv = 0, o = {}) => el(`<div class="col${P('', ' center')}" style="gap:12px;white-space:normal;width:${SW * 100}px;${P('', 'align-items:center')}">${html}</div>`, { u: SIDE[0], v: SIDE[1] + dv, z: 31, cls: 'phone-comment', ...o });
   const line = (s, c = COL.ink, size = P(36, 34), it = false) => `<div style="font-family:var(--disp);font-weight:${it ? 400 : 700};${it ? 'font-style:italic;' : ''}font-size:${size}px;color:${c};line-height:1.2">${s}</div>`;
   const chipH = (s, cls, size = P(16, 22)) => `<span class="chip small ${cls} hd" style="font-size:${size}px;display:inline-block;width:fit-content;${K.portrait ? 'align-self:center' : ''}">${s}</span>`;
 
@@ -82,8 +85,8 @@ export default function (K) {
   const unk = el(`<div class="col center" style="align-items:center;gap:10px"><span style="font-size:${P(56, 60)}px">🎙️ ?</span><span class="ui" style="font-size:${P(20, 22)}px;white-space:normal;width:${P(420, 560)}px;text-align:center">What the voice said was not published. We will not guess.</span></div>`,
     { u: SIDE[0], v: SIDE[1], cls: 'chip s-ice', z: 31 });
   W(S('call4')); t = go(0.5); [lab2, lab3].forEach(x => fadeOut(x, t, 0.4)); fadeIn(unk, t + 0.2, 0.5, { scale: 0.9 });
-  const sign1 = el(`<span class="lbl ui" style="font-size:${P(21, 24)}px">⚠️ Not how the company talks to its staff</span>`, { u: SIDE[0], v: SIDE[1] + P(0.7, 0.8), cls: 'chip s-red', z: 31 });
-  const sign2 = el(`<span class="lbl ui" style="font-size:${P(21, 24)}px">⏱️ Hurry! Hurry!</span>`, { u: SIDE[0], v: SIDE[1] - P(0.6, 0.6), cls: 'chip s-red', z: 31 });
+  const sign1 = el(`<span class="lbl ui" style="font-size:${P(21, 24)}px">⚠️ Not how the company talks to its staff</span>`, { u: SIDE[0], v: SIDE[1] + P(0.7, 0.8), cls: 'chip s-red phone-warning', z: 31 });
+  const sign2 = el(`<span class="lbl ui" style="font-size:${P(21, 24)}px">⏱️ Hurry! Hurry!</span>`, { u: SIDE[0], v: SIDE[1] - P(0.6, 0.6), cls: 'chip s-red phone-warning', z: 31 });
   W(S('call5') - 0.2); fadeOut(unk, go(0.4), 0.4);
   W(S('call5') + dur('call5') * 0.3); fadeIn(sign1, go(0.4), 0.4, { scale: 1.3 });
   W(S('call5') + dur('call5') * 0.72); fadeIn(sign2, go(0.4), 0.4, { scale: 1.3 });
@@ -151,7 +154,7 @@ export default function (K) {
   W(S('trick1') - 0.5); t = go(0.35) + 0.35; go(0.35);
   dip(t);
   hideAt([post, partners], t);
-  const tr1 = el(`<div class="lbl" style="gap:28px"><span class="chip s-ice hd" style="font-size:${P(20, 22)}px">🗣️ A voice you know</span><span class="disp" style="font-size:40px">+</span><span class="chip s-red hd" style="font-size:${P(20, 22)}px">⏱️ A reason to hurry</span></div>`,
+  const tr1 = el(`<div class="lbl warning-pair" style="gap:28px"><span class="chip s-ice hd" style="font-size:${P(20, 22)}px">🗣️ A voice you know</span><span class="disp" style="font-size:40px">+</span><span class="chip s-red hd" style="font-size:${P(20, 22)}px">⏱️ A reason to hurry</span></div>`,
     { u: 0, v: P(1.6, 3.6), z: 31, style: P('', 'transform-origin:center') , s: P(1, 0.82) });
   W(S('trick1') + 0.6); fadeIn(tr1, go(0.6), 0.6, { shift: [0, 0.15] });
   const card = (ic, s, ok) => `<div class="lbl" style="gap:14px;font:600 ${P(22, 25)}px var(--ui)">${ok ? check(COL.green, 30) : cross(COL.red, 28)}<span${ok ? '' : ' style="text-decoration:line-through;color:#93a3b8"'}>${ic} ${s}</span></div>`;
@@ -192,9 +195,9 @@ export default function (K) {
   const vid = el(`<div style="position:relative;width:190px;height:120px;background:#1b2738;border-radius:12px;overflow:hidden"><img src="${art}cast/p1_a.png" style="position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:92%"><svg style="position:absolute;right:8px;top:8px" width="20" height="22" viewBox="0 0 22 24"><path d="M2 2 L20 12 L2 22 Z" fill="${COL.red}"/></svg></div>`,
     { u: P(-4.2, 0), v: P(-0.9, 1.2), z: 31 });
   const arrow = (rot) => `<svg width="90" height="26" viewBox="0 0 90 26" style="transform:rotate(${rot}deg)"><path d="M2 13 H74" stroke="${COL.ice}" stroke-width="4"/><path d="M70 3 L88 13 L70 23 Z" fill="${COL.ice}"/></svg>`;
-  const a1 = el(arrow(P(0, 90)), { u: P(-2.55, 0), v: P(-0.9, 0.0), z: 31 });
+  const a1 = el(arrow(P(K.rtl ? 180 : 0, 90)), { u: P(-2.55, 0), v: P(-0.9, 0.0), z: 31 });
   const pc = el(`<span style="font-size:70px">🖥️</span>`, { u: P(-1.0, 0), v: P(-0.9, -1.15), z: 31 });
-  const a2 = el(arrow(P(0, 90)), { u: P(0.55, 0), v: P(-0.9, -2.3), z: 31 });
+  const a2 = el(arrow(P(K.rtl ? 180 : 0, 90)), { u: P(0.55, 0), v: P(-0.9, -2.3), z: 31 });
   const out = el(`<div class="col center" style="align-items:center;gap:8px">${wave(12, COL.red, 'w4')}<span class="ui" style="font-size:${P(18, 22)}px">the same voice, saying anything</span></div>`, { u: P(3.4, 0), v: P(-0.9, -3.6), z: 31 });
   out.fn = (tt, st, n) => { [...n.querySelectorAll('.wv i')].forEach((b, i) => { b.style.transform = `scaleY(${0.35 + 0.65 * Math.abs(Math.sin(tt * 8 + i * 1.1))})`; }); };
   W(S('idea3') + 0.1); t = go(1.6); [vid, a1, pc, a2, out].forEach((x, i) => fadeIn(x, t + i * 0.3, 0.4, { scale: 0.85 }));
@@ -213,7 +216,7 @@ export default function (K) {
     `<div class="${P('col', 'lbl')}" style="${P('align-items:center;text-align:center;', '')}gap:${P(10, 16)}px;white-space:normal;width:${cw * 100 - 40}px">` +
     `<span class="lbl" style="gap:10px"><span class="num" style="font-size:26px;color:${COL.gold}">${n}</span><span style="font-size:34px">${ic}</span></span>` +
     `<span class="ui" style="font-size:${P(19, 25)}px;line-height:1.3">${s}</span></div>`,
-    { u: P(-4.15 + i * 4.15, 0), v: P(0.0, 2.6 - i * 1.85), cls: 'chip s-ice', z: 31, style: `height:${chh * 100}px;display:flex;align-items:center;justify-content:center` }));
+    { u: P(-4.15 + i * 4.15, 0), v: P(0.0, 2.6 - i * 1.85), cls: 'chip s-ice step-card', z: 31, style: `height:${chh * 100}px;display:flex;align-items:center;justify-content:center` }));
   const stepT = el(`<span class="hd" style="font-size:${P(16, 22)}px">The three steps of the trick</span>`, { u: 0, v: P(1.9, 4.4), z: 31 });
   W(S('idea7')); t = go(0.5); fadeOut(fbi, t, 0.4); fadeIn(stepT, t + 0.2, 0.4);
   ['idea8', 'idea9', 'idea10'].forEach((id, i) => { W(S(id) + 0.1); fadeIn(stepIt[i], go(0.45), 0.45, { shift: [0, 0.15] }); });

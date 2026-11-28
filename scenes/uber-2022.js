@@ -171,10 +171,10 @@ export default function (K) {
   const pIt = P3.map(([id, ic, s], i) => el(`<span class="lbl ui" style="font-size:${P(20, 23)}px;white-space:normal;width:${P(900, 680)}px"><span style="font-size:30px">${ic}</span>${s}</span>`, { u: 0, v: P(0.6 - i * 1.0, 2.0 - i * 1.3), cls: 'chip s-ice', z: 31 }));
   pIt.forEach((x, i) => { W(S(P3[i][0]) + 0.1); fadeIn(x, go(0.5), 0.5, { shift: [0, 0.12] }); });
   // number matching demo
-  const nm = el(`<div class="lbl" style="gap:30px;align-items:center;flex-wrap:wrap;justify-content:center;white-space:normal;width:${P(1100, 720)}px">` +
-    `<div class="col center" style="align-items:center;gap:8px"><span class="hd" style="font-size:13px;color:${COL.muted}">Login screen</span><div class="bank" style="padding:16px 26px;font:700 54px var(--hud);color:#1f2a37">37</div></div>` +
-    `<span style="font-size:40px">→</span>` +
-    `<div class="col center" style="align-items:center;gap:8px"><span class="hd" style="font-size:13px;color:${COL.muted}">Your phone</span><div class="bank" style="padding:14px 20px;font:18px var(--ui);color:#1f2a37">Type the number you see: <b style="border:2px solid #2d6cdf;border-radius:6px;padding:2px 10px">37</b></div></div></div>`,
+  const nm = el(`<div class="lbl number-match" style="gap:30px;align-items:center;flex-wrap:wrap;justify-content:center;white-space:normal;width:${P(1100, 720)}px">` +
+    `<div class="col center" style="align-items:center;gap:8px"><span class="hd" style="font-size:13px;color:${COL.muted}">Login screen</span><div class="bank" style="padding:16px 26px;font:700 54px var(--hud);color:#1f2a37" data-literal>37</div></div>` +
+    `<span style="font-size:40px">${K.rtl ? P('←', '↓') : '→'}</span>` +
+    `<div class="col center" style="align-items:center;gap:8px"><span class="hd" style="font-size:13px;color:${COL.muted}">Your phone</span><div class="bank" style="padding:14px 20px;font:18px var(--ui);color:#1f2a37">Type the number you see: <b style="border:2px solid #2d6cdf;border-radius:6px;padding:2px 10px" data-literal>37</b></div></div></div>`,
     { u: 0, v: P(-0.5, -0.4), z: 31 });
   const cisa = el(`<span class="ui" style="font-size:${P(20, 23)}px;white-space:normal;width:${P(900, 680)}px;display:block;text-align:center"><b style="color:${COL.gold}">2022 · CISA</b>, America's cyber defence agency, advises <b>number matching</b>: no more blind yes.</span>`, { u: 0, v: P(1.5, 2.6), z: 31 });
   W(S('idea7')); t = go(0.5); [...pIt, name].forEach(x => fadeOut(x, t, 0.4)); fadeIn(cisa, t + 0.3, 0.5);

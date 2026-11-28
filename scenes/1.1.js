@@ -1,5 +1,6 @@
 // 1.1 "The New Bank Account": UC San Diego, 2018 (facts: lessons/1.1/facts.md, US Department of Justice, 1 August 2019).
 // Browser version of lessons/1.1/scene.py, plus the one-minute concept part "The idea behind it".
+import { arDate, reflex } from '../arabic.js';
 import { kit } from '../kit.js';
 
 export default function (K) {
@@ -24,7 +25,7 @@ export default function (K) {
   cam(0, 0, ...V_STAGE);
   let back = backdrop(); set(back, 0, { o: 1 });
   const NUM_V = P(0.7, 1.3), d1 = dur('open1');
-  const num = el('', { u: 0, v: NUM_V, z: 30, cls: 'num', style: `font-size:${P(110, 66)}px;color:${COL.gold}`,
+  const num = el('', { u: 0, v: NUM_V, z: 30, cls: 'num', style: `font-size:${K.rtl ? P(84, 47) : P(110, 66)}px;color:${COL.gold}`,
     fn: (tt, st, n) => { const a = Math.max(0, Math.min(1, (tt - S('open1')) / (d1 - 0.2))); n.textContent = fmt(TOTAL * (1 - Math.pow(1 - a, 4))); } });
   set(num, S('open1') - 0.15, { o: 1 });
   const cap = el('<i class="em">stolen from one university, in five weeks</i>', { u: 0, v: NUM_V - P(1.75, 1.3), z: 30, style: `font-size:${P(25, 19)}px` });
@@ -149,7 +150,7 @@ export default function (K) {
   const arrived = tt => launch.filter(li => uAt(tt) >= li + FL - 1e-6).length;
   const frac = tt => Math.max(0, Math.min(1, (uAt(tt) - FL) / (1 - FL)));
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-  const dstr = d => `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} 2018`;
+  const dstr = d => K.rtl ? arDate(d) : `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} 2018`;
   const dateH = hud(`<span class="hd dd" style="font-size:${P(22, 19)}px"></span>`, 'UL', {
     fn: (tt, st, n) => { const d = new Date(Date.UTC(2018, 7, 8) + Math.round(35 * Math.min(1, uAt(tt))) * 864e5); n.querySelector('.dd').textContent = dstr(d); } });
   const cnt = hud(`<div class="lbl" style="gap:40px;align-items:flex-start"><div class="col"><span class="hd" style="font-size:11px;color:${COL.muted}">payments</span><span class="num n1" style="font-size:${P(34, 30)}px">0</span></div>` +
@@ -160,12 +161,12 @@ export default function (K) {
   const bk = X.bank({ title: 'University bank · Payments to Dell', cols: ['Date', 'To'], show: P(5, 6),
     rows: launch.map(li => [dstr(new Date(Date.UTC(2018, 7, 8) + Math.round(35 * Math.min(1, li + FL)) * 864e5)), 'The new account']),
     u: P(-3.0, 0), v: P(-0.55, -1.9), w: P(7.0, 7.4), z: 30,
-    top: k => `<span class="num" style="font-size:44px;color:#b45309">${k}</span><span class="hd" style="font-size:13px;color:#6b7785;line-height:1.4">payments sent<br>about ${fmt(TOTAL * k / NPAY)} so far</span>` });
+    top: k => `<span class="num" style="font-size:44px;color:#b45309">${k}</span><span class="hd" style="font-size:13px;color:#6b7785;line-height:1.4">${K.rtl ? `الدفعات المرسلة<br>نحو ${fmt(TOTAL * k / NPAY)} حتى الآن` : `payments sent<br>about ${fmt(TOTAL * k / NPAY)} so far`}</span>` });
   { const f0 = bk.fn; bk.fn = (tt, st) => f0(tt, { ...st, n: arrived(tt) }); }
   W(S('act2') + 0.2); t = go(0.5); fadeIn(dateH, t, 0.5); to(pdim, t, 0.5, { o: 0.35 }); fadeIn(bk, t, 0.5, { shift: [0, 0.2] });
   W(tB1);
   const veil = cover(1, 44);
-  const big = el(fmt(TOTAL), { u: 0, v: P(0.4, 0.6), cls: 'num', z: 45, style: `font-size:${P(89, 58)}px;color:${COL.gold}` });
+  const big = el(fmt(TOTAL), { u: 0, v: P(0.4, 0.6), cls: 'num', z: 45, style: `font-size:${K.rtl ? P(78, 46) : P(89, 58)}px;color:${COL.gold}` });
   W(S('act4') - 0.1); t = go(0.6); to(veil, t, 0.6, { o: 0.72 }); fadeIn(big, t, 0.6, { scale: 0.6 });
 
   // =====================================================================  6. THE TRUTH
@@ -352,7 +353,7 @@ export default function (K) {
   const callArc = arc(SD, TX, { angle: 0.55, color: COL.green, width: 4.5 });
   t = X.now; [labU4, labD4, imag3].forEach(x => set(x, t, { o: 1 }));
   t = go(0.5); set(callArc, t, { o: 1 }); to(callArc, t, 0.5, { p: 1 });
-  const typing = (it, t0, d, text) => { it.fn = (tt, st, n) => { n.querySelector('.tx').textContent = text.slice(0, Math.round(text.length * Math.max(0, Math.min(1, (tt - t0) / d)))); }; };
+  const typing = (it, t0, d, text) => { it.fn = (tt, st, n) => { n.querySelector('.tx').textContent = K.reveal(text, (tt - t0) / d); }; };
   const b1 = el('<span class="tx"></span>', { u: P(-0.35, -0.3), v: P(-0.2, -0.1), cls: 'bub', z: 42, style: `border-color:${COL.green};width:${P(400, 380)}px;min-height:76px;font-size:${P(19, 18)}px` });
   W(S('back4') - 0.1); fadeIn(b1, go(0.3), 0.3, { scale: 0.9 });
   t = go(Math.max(0.8, dur('back4') - 0.4)); typing(b1, t, X.now - t, 'Hello. Did you really change your bank account?');
@@ -385,7 +386,7 @@ export default function (K) {
   W(S('idea3')); t = go(0.6); fadeIn(you, t, 0.5); fadeIn(sup, t + 0.2, 0.5);
   W(S('idea3') + dur('idea3') * 0.4); fadeIn(thief, go(0.5), 0.5, { scale: 0.8 });
   // only the bank account changes: the money arrow bends to the thief
-  const flow = el(`<svg width="${P(820, 560)}" height="${P(170, 420)}" viewBox="0 0 ${P('820 170', '560 420')}"><g fill="none" stroke-width="6" stroke-linecap="round">` +
+  const flow = el(`<svg class="flow-path" width="${P(820, 560)}" height="${P(170, 420)}" viewBox="0 0 ${P('820 170', '560 420')}"><g fill="none" stroke-width="6" stroke-linecap="round">` +
     P(`<path class="ok" d="M60 120 C 300 120, 520 120, 760 120" stroke="${COL.teal}"/><path class="bad" d="M60 120 C 260 120, 360 30, 410 30" stroke="${COL.red}"/>`,
       `<path class="ok" d="M60 210 C 200 210, 360 210, 500 210" stroke="${COL.teal}"/><path class="bad" d="M60 210 C 160 210, 280 120, 280 40" stroke="${COL.red}"/>`) +
     `</g></svg>`, { u: 0, v: P(-0.6, 0.1), z: 30, props: { bend: 0 },
@@ -410,7 +411,7 @@ export default function (K) {
     `<div class="${P('col', 'lbl')}" style="${P('align-items:center;text-align:center;', '')}gap:${P(12, 16)}px;white-space:normal;width:${cw * 100 - 40}px">` +
     `<span class="lbl" style="gap:10px"><span class="num" style="font-size:26px;color:${COL.gold}">${n}</span>${ic}</span>` +
     `<span class="ui" style="font-size:${P(19, 26)}px;line-height:1.3">${s}</span></div>`,
-    { u: P(-4.15 + i * 4.15, 0), v: P(0.0, 2.4 - i * 1.75), cls: 'chip s-ice', z: 31, style: `height:${chh * 100}px;display:flex;align-items:center;justify-content:center`, props: { warn: 0 },
+    { u: P(-4.15 + i * 4.15, 0), v: P(0.0, 2.4 - i * 1.75), cls: 'chip s-ice step-card', z: 31, style: `height:${chh * 100}px;display:flex;align-items:center;justify-content:center`, props: { warn: 0 },
       fn: (tt, st, nn) => { nn.style.borderColor = st.warn > 0.5 ? COL.red : COL.ice; } }));
   const stepT = el(`<span class="hd" style="font-size:${P(16, 22)}px">The three steps of the trick</span>`, { u: 0, v: P(1.9, 4.2), z: 31 });
   W(S('idea7')); t = go(0.5); [rank, name].forEach(x => fadeOut(x, t, 0.4)); fadeIn(stepT, t + 0.2, 0.4);
@@ -456,6 +457,7 @@ export default function (K) {
   W(Math.max(X.now + 1.0, E('close3')));
   const endc = el(`<div class="col center" style="align-items:center;gap:20px;white-space:normal;width:${(VW - 0.8) * 100}px">` +
     `<span class="hd" style="font-size:15px;color:${COL.gold}">A true story</span><div class="disp" style="font-size:${P(40, 28)}px">The New Bank Account</div>` +
+    (K.rtl ? `<div class="closing-reflex">${reflex.join(' ')}</div>` : '') +
     `<div style="font-size:${P(15, 13)}px;color:${COL.muted}">Source: United States Department of Justice, 1 August 2019. Concept: FBI Internet Crime Report 2024.</div>` +
     `<i class="em" style="font-size:${P(13, 12)}px">The email on screen is rebuilt; its real wording was not published. The phone call at the end is imagined: it shows what you can do.</i></div>`,
     { u: 0, v: 0, z: 30 });

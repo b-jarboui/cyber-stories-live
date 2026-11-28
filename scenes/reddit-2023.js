@@ -15,7 +15,7 @@ export default function (K) {
   const signPage = (title, u, v, w) => el(`<div class="bk-bar"><span class="dots"><i></i><i></i><i></i></span><span class="adr">🔒 ${title}</span></div>
     <div style="padding:18px 24px;display:flex;flex-direction:column;gap:10px;color:#1f2a37;position:relative">
       <b style="font:700 ${P(20, 22)}px var(--ui)">Staff sign-in</b>
-      <div class="f1" style="border:2px solid #cfd6df;border-radius:8px;padding:8px 12px;font:18px var(--ui)">name@company</div>
+      <div class="f1" data-literal style="border:2px solid #cfd6df;border-radius:8px;padding:8px 12px;font:18px var(--ui)">name@company</div>
       <div class="f2" style="border:2px solid #cfd6df;border-radius:8px;padding:8px 12px;font:18px var(--ui);min-height:40px"></div>
       <div class="f3" style="border:2px solid #cfd6df;border-radius:8px;padding:8px 12px;font:18px var(--ui);min-height:40px;color:#6b7785"></div>
       <div style="background:#ff4500;color:#fff;border-radius:8px;padding:8px;text-align:center;font:700 17px var(--ui)">Sign in</div>
@@ -23,6 +23,7 @@ export default function (K) {
     { u, v, w, cls: 'bank', z: 31, props: { pw: 0, code: 0, red: 0 }, fn: (tt, st, n) => {
       n.querySelector('.f2').textContent = '●'.repeat(Math.round(10 * st.pw)) || 'password';
       n.querySelector('.f2').style.color = st.pw > 0 ? '#1f2a37' : '#9aa5b4';
+      if (K.rtl) n.querySelector('.f3').toggleAttribute('data-literal', st.code > 0);
       n.querySelector('.f3').textContent = st.code > 0 ? '482 913'.slice(0, Math.round(7 * st.code)) : 'second-check code';
       n.querySelector('.cp').style.opacity = st.red; } });
 
@@ -163,13 +164,13 @@ export default function (K) {
   W(S('idea2')); fadeIn(name, go(0.6), 0.6, { shift: [0, 0.15] });
   // the relay: you -> fake page -> attacker -> real site, while the code is still valid
   const node = (ic, s, c) => `<div class="col center" style="align-items:center;gap:6px"><span style="font-size:${P(46, 42)}px">${ic}</span><span class="hd" style="font-size:${P(13, 15)}px;color:${c}">${s}</span></div>`;
-  const arr = `<span style="font-size:${P(30, 26)}px;color:${COL.gold}">→</span>`;
-  const relay = el(`<div class="lbl" style="gap:${P(26, 12)}px">${node('🧑‍💼', 'You', COL.ink)}${arr}${node('📄', 'Fake page', COL.red)}${arr}${node('🕵️', 'Attacker', COL.red)}${arr}${node('🏢', 'Real site', COL.green)}</div>`,
-    { u: 0, v: P(0.2, 1.4), z: 31, s: P(1, 1.15) });
-  const timer = el('', { u: 0, v: P(-1.5, -0.4), z: 31, props: { k: 0 }, fn: (tt, st, n) => {
-    const left = Math.max(0, Math.ceil(30 - 30 * st.k)); n.innerHTML = `<span class="lbl ui" style="font-size:${P(21, 23)}px">🔢 code <b class="num" style="color:${left ? COL.gold : COL.muted}">482 913</b> · still valid for <b class="num" style="color:${COL.gold}">${left}s</b></span>`; } , cls: 'chip s-gold' });
+  const arr = `<span style="font-size:${P(30, 26)}px;color:${COL.gold}">${K.rtl ? P('←', '↓') : '→'}</span>`;
+  const relay = el(`<div class="lbl relay" style="gap:${P(26, 12)}px">${node('🧑‍💼', 'You', COL.ink)}${arr}${node('📄', 'Fake page', COL.red)}${arr}${node('🕵️', 'Attacker', COL.red)}${arr}${node('🏢', 'Real site', COL.green)}</div>`,
+    { u: 0, v: P(0.2, K.rtl ? 0.9 : 1.4), z: 31, s: P(1, K.rtl ? 1 : 1.15) });
+  const timer = el('', { u: 0, v: P(-1.5, K.rtl ? -2.6 : -0.4), z: 31, props: { k: 0 }, fn: (tt, st, n) => {
+    const left = Math.max(0, Math.ceil(30 - 30 * st.k)); n.innerHTML = `<span class="lbl ui" style="font-size:${P(21, 23)}px">🔢 code <b class="num" style="color:${left ? COL.gold : COL.muted}" data-literal>482 913</b> · still valid for <b class="num" style="color:${COL.gold}">${left}s</b></span>`; } , cls: 'chip s-gold' });
   W(S('idea3') + 0.1); t = go(0.6); fadeIn(relay, t, 0.5, { scale: 0.9 }); fadeIn(timer, t + 0.5, 0.4); to(timer, t + 0.5, dur('idea3') + dur('idea4'), { k: 1 }, 'linear');
-  const smsCode = el(`<span class="ui" style="font-size:${P(21, 23)}px">📱 Codes by text or by an app can be stolen this way.</span>`, { u: 0, v: P(-2.6, -1.7), z: 31 });
+  const smsCode = el(`<span class="ui" style="font-size:${P(21, 23)}px">📱 Codes by text or by an app can be stolen this way.</span>`, { u: 0, v: P(-2.6, K.rtl ? -3.9 : -1.7), z: 31 });
   W(S('idea4') + 0.1); fadeIn(smsCode, go(0.5), 0.5);
   const key = el(`<div class="col center" style="align-items:center;gap:10px;white-space:normal;width:${P(1000, 700)}px;text-align:center"><span class="hd" style="font-size:${P(16, 20)}px;color:${COL.gold}">CISA · 2022</span><span class="ui" style="font-size:${P(23, 24)}px">🔑 Checks that resist phishing, like <b>security keys</b>: they only work on the real site.</span></div>`,
     { u: 0, v: P(-0.4, -0.4), cls: 'chip s-gold', z: 31 });

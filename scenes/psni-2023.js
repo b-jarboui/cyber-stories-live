@@ -1,5 +1,6 @@
 // psni-2023 "The Hidden Sheet". Form: minute by minute. Facts: lessons/psni-2023/facts.md
 // (ICO penalty notice; PSNI statements; independent review). No names are shown anywhere: the list is drawn blurred.
+import { arDate } from '../arabic.js';
 import { kit } from '../kit.js';
 
 export default function (K) {
@@ -32,7 +33,7 @@ export default function (K) {
   const SIDE = P([-4.3, 0.1], [0, 3.4]), SW = P(4.6, 7.4);
   const side = (html, dv = 0) => el(`<div class="col${P('', ' center')}" style="gap:12px;white-space:normal;width:${SW * 100}px;${P('', 'align-items:center;text-align:center')}">${html}</div>`, { u: SIDE[0], v: SIDE[1] + dv, z: 31 });
   const clock = (u, v) => el('', { u, v, z: 33, props: { m: 14 * 60 + 30, d: 8 }, fn: (tt, st, n) => {
-    n.innerHTML = `<div class="col center" style="align-items:center;gap:2px"><span class="hd" style="font-size:${P(13, 16)}px;color:${COL.muted}">${Math.round(st.d)} August 2023</span><span class="num" style="font-size:${P(54, 56)}px">${hm(st.m)}</span></div>`; } });
+    n.innerHTML = `<div class="col center" style="align-items:center;gap:2px"><span class="hd" style="font-size:${P(13, 16)}px;color:${COL.muted}">${K.rtl ? arDate(new Date(Date.UTC(2023, 7, Math.round(st.d)))) : `${Math.round(st.d)} August 2023`}</span><span class="num" style="font-size:${P(54, 56)}px">${hm(st.m)}</span></div>`; } });
 
   // =====================================================================  1. THE NUMBER
   const num = el('', { u: 0, v: P(1.4, 2.4), cls: 'num', z: 30, style: `font-size:${P(120, 96)}px;color:${COL.gold}`,
@@ -62,7 +63,7 @@ export default function (K) {
   W(S('req2') - 0.2); t = go(0.6); [niPin, secret, st1].forEach(x => fadeOut(x, t, 0.4)); to(back, t, 0.6, { o: 1 }); fadeIn(form, t + 0.3, 0.5, { shift: [0, 0.15] });
   // the staff records office: big list -> small table
   const big = el(`<div class="col center" style="align-items:center;gap:8px"><span style="font-size:${P(64, 60)}px">🗂️</span><span class="ui" style="font-size:${P(18, 21)}px">big staff list<br>from the system</span></div>`, { u: P(-4.2, -2.0), v: P(-1.9, -2.6), cls: 'chip s-red', z: 31 });
-  const arr = el(`<span style="font-size:40px">→</span>`, { u: P(-2.3, 0), v: P(-1.9, -2.6), z: 31 });
+  const arr = el(`<span style="font-size:40px">${K.rtl ? '←' : '→'}</span>`, { u: P(-2.3, 0), v: P(-1.9, -2.6), z: 31 });
   W(S('req4') + 0.2); t = go(0.8); fadeIn(big, t, 0.5, { scale: 0.85 }); fadeIn(arr, t + 0.4, 0.3);
   W(S('req4') + dur('req4') * 0.6); t = go(0.6); fadeOut(form, t, 0.4); if (K.portrait) { fadeOut(big, t, 0.3); fadeOut(arr, t, 0.3); } set(sheet, t, { tabs: 0, dots: 1 }); fadeIn(sheet, t, 0.5, { scale: 0.9 });
 
