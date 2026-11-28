@@ -35,8 +35,15 @@
 const LESSONS = [
   { id: '1.1', n: 'Lesson 1', title: 'The New Bank Account', text: 'One email changed where a university sent its money. Twenty-eight payments went to a thief.', meta: 'San Diego, 2018 · Payment diversion' },
   { id: 'arup-2024', n: 'Lesson 2', title: 'The Meeting Where Everyone Was Fake', text: 'A worker joined a video call with the boss and colleagues. Every face except his own was fake.', meta: 'Hong Kong, 2024 · Deepfake boss fraud' },
+  { id: 'lastpass-2024', n: 'Lesson 3', title: "The Boss's Voice", text: "The chief executive's voice called an employee on a chat app. It was a computer copy, and the employee said no.", meta: 'LastPass, 2024 · Voice clone' },
+  { id: 'twilio-cloudflare-2022', n: 'Lesson 4', title: 'Same Trick, Two Endings', text: 'Two companies got the same fake text message. One lost customer data. The other stopped it in minutes.', meta: 'Twilio and Cloudflare, 2022 · Smishing' },
+  { id: 'uber-2022', n: 'Lesson 5', title: 'Approve? Approve? Approve?', text: 'A stranger had the password. Only one thing was missing: a yes on the phone. So he kept asking.', meta: 'Uber, 2022 · Push fatigue' },
+  { id: 'knowbe4-2024', n: 'Lesson 6', title: 'The New Colleague', text: 'Every hiring check said yes. Twenty-five minutes after an alarm, the new colleague was cut off.', meta: 'KnowBe4, 2024 · Fake job applicant' },
+  { id: 'psni-2023', n: 'Lesson 7', title: 'The Hidden Sheet', text: 'Three small dots on a spreadsheet hid the names of every police officer. It went online.', meta: 'Northern Ireland, 2023 · Data breach by mistake' },
+  { id: 'hse-2021', n: 'Lesson 8', title: 'Eight Quiet Weeks', text: 'One opened file. Eight weeks of missed warnings. Then hospitals across Ireland lost their computers.', meta: 'Ireland, 2021 · Ransomware' },
 ];
-document.getElementById('list').innerHTML = LESSONS.map(l => `<a class="card" href="play.html?l=${l.id}"><span class="n">${l.n}</span><h2>${l.title}</h2><p>${l.text}</p><span class="meta">${l.meta} · about 5 minutes</span><br><span class="go">▶ Watch</span></a>`).join('');
+const SOON = new Set(['psni-2023', 'hse-2021']);   // voice still being recorded
+document.getElementById('list').innerHTML = LESSONS.map(l => SOON.has(l.id) ? `<div class="card" style="opacity:.55"><span class="n">${l.n}</span><h2>${l.title}</h2><p>${l.text}</p><span class="meta">${l.meta} · coming soon</span></div>` : `<a class="card" href="play.html?l=${l.id}"><span class="n">${l.n}</span><h2>${l.title}</h2><p>${l.text}</p><span class="meta">${l.meta} · about 5 minutes</span><br><span class="go">▶ Watch</span></a>`).join('');
 </script>
 </body>
 </html>
