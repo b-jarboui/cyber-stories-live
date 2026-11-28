@@ -1,0 +1,471 @@
+{
+ "id": "twitter-2020",
+ "title": "The Help Desk Call",
+ "kicker": "A TRUE STORY",
+ "chapters": [
+  [
+   "The number",
+   "open1"
+  ],
+  [
+   "Working from home",
+   "place1"
+  ],
+  [
+   "The phone rings",
+   "call1"
+  ],
+  [
+   "The sign-in page",
+   "page1"
+  ],
+  [
+   "Your turn",
+   "turn"
+  ],
+  [
+   "Two days",
+   "act1"
+  ],
+  [
+   "The truth",
+   "rev1"
+  ],
+  [
+   "How it ended",
+   "end1"
+  ],
+  [
+   "The trick",
+   "trick1"
+  ],
+  [
+   "One call back",
+   "back1"
+  ],
+  [
+   "The idea behind it",
+   "idea1"
+  ],
+  [
+   "Remember",
+   "close1"
+  ]
+ ],
+ "q1": {
+  "after": "turn",
+  "reveal": "trick1",
+  "ask": "A caller says: I am from IT. Sign in on this page and approve the request on your phone. What would you do?",
+  "choices": [
+   {
+    "text": "Sign in on the page and approve. It is the IT help desk.",
+    "outcome": "This is what some Twitter employees did. The hackers got in."
+   },
+   {
+    "text": "Ask the caller if the page is safe.",
+    "outcome": "The caller is the hacker. The answer would be: yes, it is safe."
+   },
+   {
+    "text": "Hang up. Call the help desk on the number from the company list, and tell someone.",
+    "outcome": "This is the safe move. One call back ends the trick."
+   }
+  ]
+ },
+ "q2": {
+  "label": "Now you",
+  "situation": "You work in an office. A caller says: \"I am from IT. Your email has a problem. A code has just come to your phone. Please read it to me.\"",
+  "ask": "What do you do?",
+  "choices": [
+   {
+    "text": "Read the code. The caller knows my name.",
+    "ok": false,
+    "why": "The Twitter hackers also knew details about their targets. A name is not proof."
+   },
+   {
+    "text": "Ask the caller to prove it, and read the code if the answer sounds right.",
+    "ok": false,
+    "why": "A thief can give answers that sound right. Do not check on the same call."
+   },
+   {
+    "text": "Hang up. Call IT on the number from the company list, and tell someone.",
+    "ok": true,
+    "why": "Yes. Never read out a code or password on a call you did not start. Check another way."
+   }
+  ]
+ },
+ "rule": "A call about your sign-in? Hang up. Call back on a number you already know.",
+ "source": {
+  "case": "Twitter, 14 and 15 July 2020",
+  "by": "New York State Department of Financial Services, Twitter Investigation Report, October 2020",
+  "url": "https://www.dfs.ny.gov/system/files/documents/2026/07/Twitter-Investigation-Report.pdf",
+  "note": "The phone screens, the sign-in page and the caller's words are rebuilt for this lesson; the real wording was not published. The call back to the help desk at the end is imagined: it shows what you can do.",
+  "concept": "New York State Department of Financial Services report, October 2020: between January and July 2020, about one third of significant cybersecurity incident notices filed with the Department involved phishing or vishing."
+ },
+ "sentences": [
+  "One hundred and thirty accounts.",
+  "In about one day, hackers took control of that many accounts on Twitter, a famous website.",
+  "Forty-five of them posted the same trick, to millions of people.",
+  "The hackers did not need a special computer program. They used the telephone.",
+  "This is a true story.",
+  "Summer, two thousand twenty. Twitter's staff are working from home.",
+  "They connect to the company through a secure link called a VPN. The link often breaks.",
+  "So they often get help from the IT help desk, the team that fixes computer problems.",
+  "On the afternoon of the fourteenth of July, an employee's phone rings.",
+  "A caller says:",
+  "Hello. I am from the IT help desk. I hear your VPN has a problem.",
+  "The caller knows some details about the employee. So the call sounds real.",
+  "To fix it, the caller asks the employee to sign in on a web page.",
+  "The page looks exactly like the real one. But it is a fake.",
+  "The employee types a name and password. At the same moment, the caller types them into the real page.",
+  "Then the employee's phone asks: approve this sign-in? It is the second check when you log in.",
+  "Now stop. Imagine this call comes to you. What would you do?",
+  "Here is what really happened. The hackers called several employees.",
+  "Some reported the calls to Twitter's fraud team. But at least one believed the caller. And some approved the sign-in.",
+  "With the first stolen sign-in, the hackers looked around inside. The next day, they went after employees with more power.",
+  "Those employees had tools that could change any account's email and password.",
+  "On the afternoon of the fifteenth, famous accounts began to post. First digital money companies, then famous people and big companies.",
+  "The posts offered a trick: send bitcoin, a kind of digital money, and get double back.",
+  "The posts reached millions of people.",
+  "But the caller was never the IT help desk.",
+  "The callers were hackers, and the page was theirs. The request on the phone was the hackers signing in.",
+  "No special program. Only a phone, a fake page and a believable story.",
+  "That morning, several employees had already reported strange sign-ins and calls. But once the takeovers began, it took Twitter hours to push the hackers out.",
+  "Twitter stopped many accounts from posting for hours. Even the weather service could not post a tornado alert.",
+  "The hackers took about one hundred and eighteen thousand dollars in bitcoin.",
+  "Bitcoin companies blocked about six thousand more payments, worth over one million dollars.",
+  "The Governor of New York asked the state's money watchdog to investigate. Its report came out in October.",
+  "It said Twitter had added little extra protection when staff began working from home.",
+  "So what was the trick? A call that sounded like normal help.",
+  "That summer, VPN calls were normal. So a help desk call did not seem strange.",
+  "Then the hackers used the employee's own password and own approval to get in.",
+  "Now imagine we could go back to that afternoon.",
+  "The same call comes in, with the same request.",
+  "But this employee says: I will call you back. Then they call the help desk on the usual number.",
+  "Hello. Did you just call me about my VPN?",
+  "No. We did not call you.",
+  "One call back. And the trick is over.",
+  "Now, the idea behind this story.",
+  "This trick is called vishing. Phishing is a trick by email. Vishing is the same trick by voice.",
+  "The hacker pretends to be from your own company, to get your password and your approval.",
+  "The New York watchdog counted the serious cyber problems reported to it from January to July two thousand twenty.",
+  "About one in three of them involved phishing or vishing.",
+  "The trick has four steps.",
+  "One: someone says they are IT, calling about a real problem.",
+  "Two: you are sent to a sign-in page that looks real.",
+  "Three: you type your password and approve the request on your phone.",
+  "Four: the hackers are in, and they use your access.",
+  "The warning signs: a call you did not ask for, and a page to sign in on.",
+  "And a request to approve a sign-in you did not start.",
+  "The report says companies should tell staff: we will never ask for your password by phone.",
+  "The defence: hang up. Call the help desk yourself, on the number from your company's list.",
+  "And report the call. At Twitter, these reports helped the company notice the attack.",
+  "So remember: a voice can say it is your help desk. It may not be.",
+  "If someone calls about your password or a sign-in, hang up, and call back on a number you already know.",
+  "Stop. Check another way. Tell someone."
+ ],
+ "ids": [
+  "open1",
+  "open2",
+  "open3",
+  "open4",
+  "open5",
+  "place1",
+  "place2",
+  "place3",
+  "call1",
+  "call2",
+  "call3",
+  "call4",
+  "page1",
+  "page2",
+  "page3",
+  "page4",
+  "turn",
+  "act1",
+  "act2",
+  "act3",
+  "act4",
+  "act5",
+  "act6",
+  "act7",
+  "rev1",
+  "rev2",
+  "rev3",
+  "end1",
+  "end2",
+  "end3",
+  "end4",
+  "end5",
+  "end6",
+  "trick1",
+  "trick2",
+  "trick3",
+  "back1",
+  "back2",
+  "back3",
+  "back4",
+  "back5",
+  "back6",
+  "idea1",
+  "idea2",
+  "idea3",
+  "idea5",
+  "idea5b",
+  "idea6",
+  "idea7",
+  "idea8",
+  "idea9",
+  "idea10",
+  "idea11",
+  "idea11b",
+  "idea12",
+  "idea13",
+  "idea14",
+  "close1",
+  "close2",
+  "close3"
+ ],
+ "timing": [
+  [
+   0.8,
+   2.31
+  ],
+  [
+   2.86,
+   8.96
+  ],
+  [
+   9.51,
+   13.58
+  ],
+  [
+   14.13,
+   18.77
+  ],
+  [
+   19.32,
+   20.74
+  ],
+  [
+   23.59,
+   27.63
+  ],
+  [
+   28.18,
+   33.3
+  ],
+  [
+   33.85,
+   39.3
+  ],
+  [
+   39.85,
+   43.98
+  ],
+  [
+   44.53,
+   45.49
+  ],
+  [
+   46.04,
+   51.37
+  ],
+  [
+   51.92,
+   56.2
+  ],
+  [
+   56.75,
+   60.68
+  ],
+  [
+   61.23,
+   64.66
+  ],
+  [
+   65.21,
+   71.83
+  ],
+  [
+   72.38,
+   77.86
+  ],
+  [
+   78.41,
+   82.11
+  ],
+  [
+   85.66,
+   89.4
+  ],
+  [
+   89.95,
+   96.66
+  ],
+  [
+   97.21,
+   104.81
+  ],
+  [
+   105.36,
+   109.73
+  ],
+  [
+   110.28,
+   119.85
+  ],
+  [
+   120.4,
+   125.87
+  ],
+  [
+   126.42,
+   128.8
+  ],
+  [
+   129.35,
+   131.9
+  ],
+  [
+   132.45,
+   138.78
+  ],
+  [
+   139.33,
+   144.5
+  ],
+  [
+   145.45,
+   156.0
+  ],
+  [
+   156.55,
+   163.49
+  ],
+  [
+   164.04,
+   167.77
+  ],
+  [
+   168.32,
+   173.93
+  ],
+  [
+   174.48,
+   180.73
+  ],
+  [
+   181.28,
+   186.68
+  ],
+  [
+   187.23,
+   190.55
+  ],
+  [
+   191.1,
+   196.78
+  ],
+  [
+   197.33,
+   202.18
+  ],
+  [
+   202.73,
+   205.39
+  ],
+  [
+   205.94,
+   208.53
+  ],
+  [
+   209.08,
+   214.24
+  ],
+  [
+   214.79,
+   217.75
+  ],
+  [
+   218.3,
+   220.09
+  ],
+  [
+   220.64,
+   223.01
+  ],
+  [
+   224.76,
+   226.7
+  ],
+  [
+   227.25,
+   233.69
+  ],
+  [
+   234.24,
+   239.08
+  ],
+  [
+   239.63,
+   245.99
+  ],
+  [
+   247.04,
+   250.42
+  ],
+  [
+   250.97,
+   252.52
+  ],
+  [
+   253.07,
+   257.3
+  ],
+  [
+   257.85,
+   261.16
+  ],
+  [
+   261.71,
+   265.34
+  ],
+  [
+   265.89,
+   269.35
+  ],
+  [
+   270.4,
+   275.35
+  ],
+  [
+   275.9,
+   279.05
+  ],
+  [
+   279.6,
+   285.06
+  ],
+  [
+   285.61,
+   291.15
+  ],
+  [
+   291.7,
+   296.44
+  ],
+  [
+   296.99,
+   301.82
+  ],
+  [
+   302.37,
+   308.11
+  ],
+  [
+   308.66,
+   311.39
+  ]
+ ],
+ "T": 314.59
+}
