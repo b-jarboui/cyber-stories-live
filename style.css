@@ -233,3 +233,34 @@ body.ar .q .out { border-left-width: 0; border-right-width: 4px; border-right-st
 .sv.ar .tabs span { unicode-bidi: plaintext; }
 .sv.ar [data-literal] { direction: ltr; unicode-bidi: isolate; }
 .sv.ar .closing-reflex { font: 700 30px/1.5 var(--disp); color: var(--gold); }
+
+/* The new bank account · Arabic film typography (800-unit portrait stage). */
+.ar-bank-lesson .sv-stage > .bub { position: absolute; }
+.ar-bank-lesson .arabic-step { text-align: center; }
+.ar-bank-lesson .step-symbol { display: flex; justify-content: center; align-items: center; gap: 20px; color: var(--gold); font: 700 48px/1.5 var(--hud); }
+.ar-bank-lesson .arabic-step .step-copy { font: 700 38px/1.5 var(--disp); }
+.ar-bank-lesson .step-symbol[data-step="3"] svg { transform: scaleX(-1); }
+.ar-bank-lesson .portrait .arabic-step .step-copy { font-size: 44px; }
+.ar-bank-lesson .portrait .closing-reflex { font-size: 40px; }
+.ar-bank-lesson .portrait .mail .body { gap: 4px; }
+.ar-bank-lesson .portrait .mail :is(.who, .sub, .ln, .acct) { font-size: 30px; line-height: 1.45; }
+.ar-bank-lesson .portrait .mail :is(.bar, .note), .ar-bank-lesson .portrait .mail .acct .hd { font-size: 24px !important; line-height: 1.45; }
+.ar-bank-lesson .portrait .bank { --bkf: 29px !important; }
+.ar-bank-lesson .portrait .bank :is(.bk-head, .bk-bar, .bk-top .hd) { font-size: 24px !important; }
+.ar-bank-lesson .portrait :is(.bub, .nb1, .nb2, .form .r) { font-size: 30px !important; line-height: 1.45; }
+.ar-bank-lesson .portrait .it > .col:has(.closing-reflex) > :is(i, div:last-of-type) { font-size: 26px !important; }
+.ar-bank-lesson .portrait .it:has(.closing-reflex) { text-align: center; }
+
+/* Arup's meeting, verification call and warning sequence. */
+.ar-arup .sv-stage > .bub { position: absolute; }
+.ar-arup .arup-step { text-align: center; font-size: 46px; }
+.ar-arup .arup-step-symbol { display: flex; align-items: center; justify-content: center; gap: 20px; color: var(--gold); font: 700 46px/1.5 var(--hud); }
+.ar-arup .portrait :is(.tname, .mbar, .mail .bar, .mail .note, .bk-bar, .bk-head, .bk-top .hd) { font-size: 26px !important; line-height: 1.45; }
+.ar-arup .portrait :is(.mail .who, .mail .sub, .mail .ln, .bub) { font-size: 32px !important; line-height: 1.45; }
+.ar-arup .portrait .bank { --bkf: 29px !important; }
+.ar-arup .portrait :is(.it.hd, .it .hd, .it .ui, .mlab, .it i.em) { font-size: 30px !important; }
+.ar-arup .portrait .it.disp, .ar-arup .portrait .it .disp { font-size: 40px !important; line-height: 1.45 !important; }
+.ar-arup .portrait .it > .col.center > :is(div:last-of-type:not(.disp), i.em) { font-size: 28px !important; }
+.ar-arup .portrait .arup-step .disp { font-size: 48px !important; }
+.ar-arup .portrait .arup-money-flow { flex-direction: column; gap: 8px !important; }
+.ar-arup .portrait .arup-money-flow .flow-path { width: 76px; height: 76px; transform: rotate(90deg); }

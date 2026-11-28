@@ -22,7 +22,7 @@
   <select id="chap" aria-label="Chapters"></select>
 </div>
 <script type="module">
-import { captionPages, digits, prose } from './arabic.js';
+import { captionPages, digits, prose, reflex } from './arabic.js';
 import { createFilm } from './story.js';
 const qs = new URLSearchParams(location.search);
 const id = qs.get('l') || 'arup-2024';
@@ -34,6 +34,8 @@ const UI = AR ? { back: '→ العودة إلى الدروس', watch: '▶ شا
   : { back: '← Lessons', watch: '▶ Watch the story', stop: 'Stop', seeWhat: 'See what really happened ▶', now: 'Now you', remember: 'Remember:', again: 'Watch again', kick: 'A TRUE STORY' };
 if (AR) {
   document.documentElement.lang = 'ar'; document.documentElement.dir = 'rtl'; document.body.classList.add('ar');
+  if (id === '1.1') document.body.classList.add('ar-bank-lesson');
+  if (id === 'arup-2024') document.body.classList.add('ar-arup');
   const f = document.createElement('link'); f.rel = 'stylesheet';
   f.href = 'https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap';
   document.head.append(f);
@@ -111,7 +113,7 @@ function askQ2() {
     const c = q.choices[+b.dataset.i];
     $('qcard').querySelectorAll('.ch').forEach(x => x.classList.toggle('pick', x === b));
     $('qo').innerHTML = `<div class="out ${c.ok ? 'ok' : 'no'}">${display(c.why)}</div>` +
-      (c.ok ? `<div class="out ok"><b>${UI.remember}</b> ${display(lesson.rule)}</div><button class="go" id="again">${UI.again}</button>` : '');
+      (c.ok ? `<div class="out ok"><b>${UI.remember}</b> ${display(lesson.rule)}${AR && (id === '1.1' || id === 'arup-2024') ? '<p>' + reflex.join(' ') + '</p>' : ''}</div><button class="go" id="again">${UI.again}</button>` : '');
     if (c.ok) $('again').onclick = () => { closeCard(); seek(0); audio.play(); };
   });
 }
