@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Real Stories of Cyber Risk</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><a href="index.html" style="color:var(--muted);text-decoration:none;font:600 14px var(--ui);white-space:nowrap">← Lessons</a><span class="k" id="kick">A TRUE STORY</span><h1 id="title"></h1></header>
+<div id="mount">
+  <button class="startbtn" id="start">▶ Watch the story</button>
+  <div class="q" id="q"><div class="card" id="qcard"></div></div>
+</div>
+<div class="cap" id="cap"></div>
+<div class="ctl">
+  <button id="back" aria-label="Back 10 seconds">↺10</button>
+  <button id="play" class="main" aria-label="Play">▶</button>
+  <button id="fwd" aria-label="Forward 10 seconds">10↻</button>
+  <div class="bar"><input type="range" id="bar" min="0" max="100" step="0.1" value="0"><div class="ticks" id="ticks"></div></div>
+  <span class="time" id="time">0:00</span>
+  <select id="chap" aria-label="Chapters"></select>
+</div>
+<script type="module">
+import { createFilm } from './story.js';
+const qs = new URLSearchParams(location.search);
+const id = qs.get('l') || 'arup-2024';
+const $ = s => document.getElementById(s);
+const [lesson, map, mod] = await Promise.all([
+  fetch(`lessons/${id}.json`).then(r => r.json()),
+  fetch('data/map.json').then(r => r.json()),
+  import(`./scenes/${id}.js`),
+]);
+document.title = lesson.title;
+$('title').textContent = lesson.title;
+$('kick').textContent = lesson.kicker || 'A TRUE STORY';
+const film = await createFilm({ mount: $('mount'), lesson, scene: mod.default, map });
+const audio = new Audio(`audio/${id}.mp3`);
+audio.preload = 'auto';
+const idx = {}; lesson.ids.forEach((k, i) => { idx[k] = i; });
+const S = k => lesson.timing[idx[k]][0], E = k => lesson.timing[idx[k]][1];
+const T = () => (Number.isFinite(audio.duration) ? audio.duration : lesson.T);
+const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
+// chapters
+for (const [name, at] of lesson.chapters) {
+  const o = document.createElement('option'); o.value = S(at); o.textContent = name; $('chap').append(o);
+}
+function ticks() {
+  $('ticks').innerHTML = lesson.chapters.map(([, at]) => `<i style="left:${(100 * S(at) / T()).toFixed(2)}%"></i>`).join('');
+}
+ticks(); audio.addEventListener('durationchange', ticks);
+
+// question 1: the film stops after "what would you do?" and the learner chooses
+const q1 = lesson.q1, Q1_AT = q1 ? E(q1.after) + 3.1 : Infinity;
+let q1Done = false, started = false, raf = null;
+function card(html) { $('qcard').innerHTML = html; $('q').classList.add('on'); }
+function closeCard() { $('q').classList.remove('on'); }
+function askQ1() {
+  audio.pause(); q1Done = true;
+  card(`<span class="lab">Stop</span><p>${q1.ask}</p>` + q1.choices.map((c, i) => `<button class="ch" data-i="${i}">${c.text}</button>`).join('') + '<div id="qo"></div>');
+  $('qcard').querySelectorAll('.ch').forEach(b => b.onclick = () => {
+    $('qcard').querySelectorAll('.ch').forEach(x => x.classList.toggle('pick', x === b));
+    $('qo').innerHTML = `<div class="out">${q1.choices[+b.dataset.i].outcome}</div><button class="go" id="cont">See what really happened ▶</button>`;
+    $('cont').onclick = () => { closeCard(); audio.play(); };
+  });
+}
+function askQ2() {
+  const q = lesson.q2; if (!q) return;
+  card(`<span class="lab now">${q.label || 'Now you'}</span><p>${q.situation}</p><h2>${q.ask}</h2>` +
+    q.choices.map((c, i) => `<button class="ch" data-i="${i}">${c.text}</button>`).join('') + '<div id="qo"></div>');
+  $('qcard').querySelectorAll('.ch').forEach(b => b.onclick = () => {
+    const c = q.choices[+b.dataset.i];
+    $('qcard').querySelectorAll('.ch').forEach(x => x.classList.toggle('pick', x === b));
+    $('qo').innerHTML = `<div class="out ${c.ok ? 'ok' : 'no'}">${c.why}</div>` +
+      (c.ok ? `<div class="out ok"><b>Remember:</b> ${lesson.rule}</div><button class="go" id="again">Watch again</button>` : '');
+    if (c.ok) $('again').onclick = () => { closeCard(); seek(0); audio.play(); };
+  });
+}
+
+function caption(t) {
+  let i = -1; lesson.timing.forEach(([a], n) => { if (t >= a - 0.05) i = n; });
+  const s = i >= 0 && t < lesson.timing[i][1] + 0.35 ? lesson.sentences[i] : '';
+  if ($('cap').textContent !== s) $('cap').textContent = s;
+}
+function ui() {
+  const t = audio.currentTime;
+  $('bar').max = T().toFixed(1); if (!dragging) $('bar').value = t;
+  $('time').textContent = `${mmss(t)} / ${mmss(T())}`;
+  $('play').textContent = audio.paused ? '▶' : '❚❚';
+  let c = 0; [...$('chap').options].forEach((o, i) => { if (t >= +o.value - 0.05) c = i; }); $('chap').selectedIndex = c;
+}
+function frame() {
+  raf = null;
+  const t = audio.currentTime;
+  if (!q1Done && t >= Q1_AT) { askQ1(); }
+  film.draw(t); caption(t); ui();
+  if (!audio.paused) raf = requestAnimationFrame(frame);
+}
+const kick = () => { if (raf === null) raf = requestAnimationFrame(frame); };
+function seek(t) {
+  t = Math.max(0, Math.min(T(), t));
+  audio.currentTime = t;
+  if (t < Q1_AT - 0.5) q1Done = false; else q1Done = true;
+  closeCard(); film.draw(t); caption(t); ui();
+}
+function start() { if (!started) { started = true; $('start').remove(); } audio.play(); }
+let dragging = false;
+audio.addEventListener('play', kick);
+audio.addEventListener('pause', () => { film.draw(audio.currentTime); ui(); });
+audio.addEventListener('ended', () => { ui(); askQ2(); });
+audio.addEventListener('seeked', () => { film.draw(audio.currentTime); ui(); });
+$('start').onclick = start;
+$('play').onclick = () => (audio.paused ? start() : audio.pause());
+$('back').onclick = () => seek(audio.currentTime - 10);
+$('fwd').onclick = () => seek(audio.currentTime + 10);
+$('bar').oninput = () => { dragging = true; film.draw(+$('bar').value); caption(+$('bar').value); };
+$('bar').onchange = () => { dragging = false; seek(+$('bar').value); };
+$('chap').onchange = () => { seek(+$('chap').value); if (!started) start(); };
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'SELECT') return;
+  if (e.code === 'Space') { e.preventDefault(); $('play').click(); }
+  if (e.code === 'ArrowLeft') seek(audio.currentTime - 5);
+  if (e.code === 'ArrowRight') seek(audio.currentTime + 5);
+});
+// still poster before play
+const poster = qs.has('t') ? +qs.get('t') : 13.6;
+film.draw(poster); if (qs.has('t')) { audio.currentTime = poster; caption(poster); }
+window.__film = { draw: t => { film.draw(t); caption(t); }, lesson };   // for checks
+ui();
+</script>
+</body>
+</html>

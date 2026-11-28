@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Real Stories of Cyber Risk</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body { overflow: auto; height: auto; min-height: 100dvh; display: block; }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 18px 60px; }
+  .k { font: 700 12px var(--hud); letter-spacing: .16em; color: var(--navy); background: var(--gold); padding: 3px 8px; border-radius: 4px; }
+  h1 { font: 700 clamp(28px, 5vw, 44px)/1.15 var(--disp); margin: 14px 0 8px; }
+  .lead { color: var(--muted); font: 17px/1.5 var(--ui); max-width: 640px; margin: 0 0 26px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  a.card { display: block; text-decoration: none; color: var(--ink); background: #0f1a2c; border: 1px solid #2a3b57; border-radius: 16px; padding: 20px; }
+  a.card:hover { border-color: var(--gold); }
+  .card .n { font: 700 12px var(--hud); letter-spacing: .14em; color: var(--gold); }
+  .card h2 { font: 700 22px/1.25 var(--disp); margin: 8px 0 6px; }
+  .card p { margin: 0 0 12px; color: var(--muted); font: 15px/1.45 var(--ui); }
+  .card .meta { font: 13px var(--hud); color: var(--muted); letter-spacing: .06em; }
+  .card .go { display: inline-block; margin-top: 12px; background: var(--gold); color: var(--navy); border-radius: 10px; padding: 8px 14px; font: 700 15px var(--ui); }
+  .reflex { margin-top: 34px; font: 700 20px var(--disp); }
+  .reflex b:nth-child(1) { color: var(--red); } .reflex b:nth-child(2) { color: var(--gold); } .reflex b:nth-child(3) { color: var(--green); }
+</style>
+</head>
+<body>
+<main>
+  <span class="k">A TRUE STORY IN EVERY LESSON</span>
+  <h1>Real Stories of Cyber Risk</h1>
+  <p class="lead">Each lesson tells a real event in about three minutes, then explains the idea behind it in about one minute. You choose what you would do, and you learn the move that stops the trick.</p>
+  <div class="grid" id="list"></div>
+  <p class="reflex">One reflex for every story: <b>Stop.</b> <b>Check another way.</b> <b>Tell someone.</b></p>
+</main>
+<script>
+const LESSONS = [
+  { id: '1.1', n: 'Lesson 1', title: 'The New Bank Account', text: 'One email changed where a university sent its money. Twenty-eight payments went to a thief.', meta: 'San Diego, 2018 · Payment diversion' },
+  { id: 'arup-2024', n: 'Lesson 2', title: 'The Meeting Where Everyone Was Fake', text: 'A worker joined a video call with the boss and colleagues. Every face except his own was fake.', meta: 'Hong Kong, 2024 · Deepfake boss fraud' },
+];
+document.getElementById('list').innerHTML = LESSONS.map(l => `<a class="card" href="play.html?l=${l.id}"><span class="n">${l.n}</span><h2>${l.title}</h2><p>${l.text}</p><span class="meta">${l.meta} · about 5 minutes</span><br><span class="go">▶ Watch</span></a>`).join('');
+</script>
+</body>
+</html>
