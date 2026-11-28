@@ -126,7 +126,8 @@ export default function (K) {
     `<div class="r f-new" style="color:#b7791f">The new account <span class="lbl" style="gap:6px;font-size:15px;color:#15803d">${check('#15803d', 18)}saved</span></div>`,
     { u: WIN[0], v: WIN[1] - P(1.2, 1.3), w: WIN_W - 0.7, cls: 'form', z: 17, props: { strike: 0, fnew: 0 },
       fn: (tt, st, n) => { n.querySelector('.strike').style.width = st.strike * 100 + '%'; n.querySelector('.f-new').style.opacity = st.fnew; } });
-  W(S('act1') + 2.3); fadeIn(form, go(0.5), 0.5, { shift: [0, 0.2] });
+  W(S('act1') + 2.3); if (K.rtl) fadeOut(M1, X.now, 0.25);
+  fadeIn(form, go(0.5), 0.5, { shift: [0, 0.2] });
   W(S('act1') + 4.9); to(form, go(0.35), 0.35, { strike: 1 });
   to(form, go(0.45), 0.45, { fnew: 1 });
   // out of the office: the money road swings away from Dell
@@ -313,7 +314,7 @@ export default function (K) {
   const regMN3 = region('minnesota', COL.red);
   [sdP3, txP3, mnP3, swing2, labU3, labD3].forEach(x => set(x, t, { o: 1 })); set(regMN3, t, { o: 0.9, f: 0.12 });
   const imag = P(hud(`<span class="hd" style="font-size:15px">Imagine</span>`, 'UR', { cls: 'chip small f-green' }),
-    el('Imagine', { u: 0, v: VH / 2 - 0.75, cls: 'chip small f-green hd', z: 40, style: 'font-size:14px' }));
+    el('Imagine', { u: 0, v: VH / 2 - (K.rtl ? 2.4 : 0.75), cls: 'chip small f-green hd', z: 40, style: 'font-size:14px' }));
   W(S('back1') + 0.2); fadeIn(imag, go(0.4), 0.4, { scale: 1.4 });
   // rewind: the date runs back, the payments return
   const tR = S('back1') + 1.0;
@@ -337,9 +338,10 @@ export default function (K) {
   to(ph, go(0.7), 0.7, { wv: 1 }, 'linear');
   const nb = el(`<div class="r nb1" style="background:#fdecec;border:3px solid ${COL.red};border-radius:12px;padding:12px 18px;position:relative">${cross(COL.red, 22)}<span>The number in the email</span><i class="s2" style="position:absolute;left:52px;top:50%;height:4px;background:${COL.red};width:0"></i></div>` +
     `<div class="r nb2" style="background:#eafaf0;border:3px solid ${COL.green};border-radius:12px;padding:12px 18px">${check(COL.green, 24)}<span>The number we already have</span></div>`,
-    { u: WIN[0], v: WIN[1] - P(2.95, 3.5), w: WIN_W - 0.8, z: 17, cls: 'col', style: 'gap:12px;color:#1f2a37;font:700 19px var(--ui);white-space:normal', props: { n1: 0, s2: 0, n2: 0 },
+    { u: WIN[0], v: K.rtl ? WIN[1] : WIN[1] - P(2.95, 3.5), w: WIN_W - 0.8, z: 17, cls: 'col', style: 'gap:12px;color:#1f2a37;font:700 19px var(--ui);white-space:normal', props: { n1: 0, s2: 0, n2: 0 },
       fn: (tt, st, n) => { n.querySelector('.nb1').style.opacity = st.n1; n.querySelector('.nb2').style.opacity = st.n2; n.querySelector('.s2').style.width = `calc(${st.s2 * 100}% - 70px)`; } });
-  W(S('back3') + 0.2); t = go(0.4); set(nb, t, { o: 1 }); to(nb, t, 0.4, { n1: 1 });
+  W(S('back3') + 0.2); if (K.rtl) fadeOut(M3, go(0.25), 0.25);
+  t = go(0.4); set(nb, t, { o: 1 }); to(nb, t, 0.4, { n1: 1 });
   to(nb, go(0.3), 0.3, { s2: 1 });
   W(S('back3') + dur('back3') * 0.42); to(nb, go(0.4), 0.4, { n2: 1 });
   // the call, seen from above
@@ -407,7 +409,9 @@ export default function (K) {
     ['3', 'Every payment after that goes to the thief, often for weeks', `<svg width="44" height="44" viewBox="0 0 44 44"><path d="M4 22 H34" stroke="${COL.red}" stroke-width="4"/><path d="M28 12 L40 22 L28 32" stroke="${COL.red}" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`],
   ];
   const cw = P(3.9, 7.2), chh = P(2.3, 1.5);
-  const stepIt = STEPS.map(([n, s, ic], i) => el(
+  const stepIt = STEPS.map(([n, s, ic], i) => K.rtl ? el(
+    `<div class="step-symbol" data-step="${n}"><b>${n}</b>${ic}</div><div class="step-copy">${s}</div>`,
+    { u: 0, v: 0, w: P(8, 6.8), cls: 'arabic-step', z: 31 }) : el(
     `<div class="${P('col', 'lbl')}" style="${P('align-items:center;text-align:center;', '')}gap:${P(12, 16)}px;white-space:normal;width:${cw * 100 - 40}px">` +
     `<span class="lbl" style="gap:10px"><span class="num" style="font-size:26px;color:${COL.gold}">${n}</span>${ic}</span>` +
     `<span class="ui" style="font-size:${P(19, 26)}px;line-height:1.3">${s}</span></div>`,
@@ -415,7 +419,11 @@ export default function (K) {
       fn: (tt, st, nn) => { nn.style.borderColor = st.warn > 0.5 ? COL.red : COL.ice; } }));
   const stepT = el(`<span class="hd" style="font-size:${P(16, 22)}px">The three steps of the trick</span>`, { u: 0, v: P(1.9, 4.2), z: 31 });
   W(S('idea7')); t = go(0.5); [rank, name].forEach(x => fadeOut(x, t, 0.4)); fadeIn(stepT, t + 0.2, 0.4);
-  ['idea8', 'idea9', 'idea10'].forEach((id, i) => { W(S(id) + 0.1); fadeIn(stepIt[i], go(0.45), 0.45, { shift: [0, 0.15] }); });
+  ['idea8', 'idea9', 'idea10'].forEach((id, i) => {
+    W(S(id) + 0.1);
+    if (K.rtl && i) fadeOut(stepIt[i - 1], go(0.2), 0.2);
+    fadeIn(stepIt[i], go(0.45), 0.45, { shift: [0, 0.15] });
+  });
   // the warning sign
   const sign = el(`<span class="lbl" style="gap:12px">${svgEnv(34, COL.red)}Any change of bank details</span>`, { u: 0, v: P(-2.2, -3.6), cls: 'chip f-red hd', z: 32, style: `font-size:${P(17, 22)}px` });
   W(S('idea11') + 0.4); t = go(0.4); fadeIn(sign, t, 0.4, { scale: 1.5 }); to(stepIt[0], t, 0.2, { warn: 1 });
@@ -427,7 +435,7 @@ export default function (K) {
     `<span class="disp" style="font-size:${P(30, 34)}px;line-height:1.25">Call the supplier on a number you already have. Never the one in the message.</span></div></div>`, { u: 0, v: P(0.6, 1.6), z: 31 });
   const def2 = el(`<span class="lbl ui" style="font-size:${P(21, 27)}px;white-space:normal;width:${P(640, 660)}px">${check(COL.green)}A second person checks every change of bank details.</span>`,
     { u: 0, v: P(-1.7, -2.4), cls: 'chip s-green', z: 31 });
-  W(S('idea13') - 0.2); t = go(0.5); [stepT, ...stepIt, sign, looks].forEach(x => fadeOut(x, t, 0.4)); fadeIn(def1, t + 0.3, 0.5, { shift: [0, 0.15] });
+  W(S('idea13') - 0.2); t = go(0.5); [stepT, ...(K.rtl ? stepIt.slice(-1) : stepIt), sign, looks].forEach(x => fadeOut(x, t, 0.4)); fadeIn(def1, t + 0.3, 0.5, { shift: [0, 0.15] });
   W(S('idea14')); fadeIn(def2, go(0.5), 0.5, { shift: [0, 0.15] });
 
   // =====================================================================  11. REMEMBER

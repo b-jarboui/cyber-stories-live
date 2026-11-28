@@ -191,13 +191,13 @@ export default function (K) {
   const srcPin = pin(HK, COL.teal), labSrc = label(HK, '', 'DOWN', 's-teal');   // (not shown in this version)
   const pdim = cover(1, 24);
   const rowsA = Array.from({ length: NPAY }, (_, i) => K.rtl ? [`دفعة ${i + 1}`, `حساب ${i % 5 + 1} · هونغ كونغ`] : [`Payment ${i + 1}`, `Account ${i % 5 + 1} · Hong Kong`]);
-  const bk = X.bank({ cols: ['Payment', 'To'], rows: rowsA, u: P(2.75, 0), v: P(-0.25, -2.35), w: P(7.3, 7.4), z: 30, show: P(6, 6),
+  const bk = X.bank({ cols: ['Payment', 'To'], rows: rowsA, u: P(2.75, 0), v: P(-0.25, -2.35), w: P(7.3, 7.4), z: 30, show: K.rtl && K.portrait ? 3 : 6,
     top: k => `<span class="num" style="font-size:44px;color:#b45309">${k}</span><span class="hd" style="font-size:13px;color:#6b7785;line-height:1.4">${K.rtl ? 'من ١٥ دفعة<br>إلى ٥ حسابات مصرفية في هونغ كونغ' : 'of 15 payments<br>to 5 bank accounts in Hong Kong'}</span>` });
   t = go(0.6); to(pdim, t, 0.6, { o: 0.45 }); fadeIn(bk, t, 0.6, { shift: [0, 0.2] });
   const tPay = Math.max(now, S('act2') + 0.3), rt = Math.max(2.5, S('act3') - tPay - 0.2);
   to(bk, tPay, rt, { n: NPAY }, 'linear');
   const busy = el(`<div class="lbl" style="gap:18px">${svgEnv(40, COL.ice)}${svgPhone(46, COL.ice)}${svgMon(46)}<span class="ui" style="font-size:${P(17, 22)}px;white-space:normal;width:${P(300, 420)}px">More emails, messages and one-to-one video calls</span></div>`,
-    { u: P(2.75, 0), v: P(3.35, -5.6), cls: 'chip s-ice', z: 31 });
+    { u: P(2.75, 0), v: P(3.35, K.rtl ? -5.95 : -5.6), cls: 'chip s-ice', z: 31 });
   W(S('act3') + 0.3); fadeIn(busy, go(0.6), 0.6, { shift: [0, 0.15] });
   const veil = cover(1, 44);
   const big = el(fmt(TOTAL), { u: 0, v: P(0.4, 0.6), cls: 'num', z: 45, style: `font-size:${K.rtl ? P(69, 42) : P(81, 47)}px;color:${COL.gold}` });
@@ -288,7 +288,7 @@ export default function (K) {
   s1a.init.v += 0.4; s1b.init.v -= 0.4;
   const s2 = side(line('Workers rarely', COL.ink, fs) + line('interrupt a boss.', COL.red, fs));
   const s3 = side(line('A video call', COL.ink, P(36, 30)) + line('is not proof.', COL.red, P(36, 30)));
-  const s3c = el(line('Only a real check is.', COL.green, P(27, 22), true), { u: SIDE[0], v: SIDE[1] - P(1.0, 0.9), z: 30 });
+  const s3c = el(line('Only a real check is.', COL.green, P(27, 22), true), { u: SIDE[0], v: SIDE[1] - (K.rtl ? P(1.65, 1.6) : P(1.0, 0.9)), z: 30 });
   const tb = now; talk(boss, tb, S('trick3') + dur('trick3') * 0.4, 0.3);
   W(S('trick1') + dur('trick1') * 0.45); fadeIn(s1a, go(0.5), 0.5, { shift: [0, 0.12] });
   fadeIn(s1b, go(0.5), 0.5, { shift: [0, 0.12] });
@@ -327,11 +327,11 @@ export default function (K) {
   t = go(0.6); set(callArc, t, { o: 1 }); to(callArc, t, 0.6, { p: 1 });
   const typing = (it, t0, d, text) => { it.fn = (tt, st, n) => { n.querySelector('.tx').textContent = K.reveal(text, (tt - t0) / d); }; };
   const q1 = 'Did the finance chief really ask for a secret payment?';
-  const b1 = el(`<span class="tx"></span>`, { u: P(-1.0, 0), v: P(-1.6, -2.2), cls: 'bub', z: 42, style: `border-color:${COL.green};width:${P(420, 360)}px;min-height:${P(80, 76)}px;font-size:${P(19, 17)}px` });
+  const b1 = el(`<span class="tx"></span>`, { u: K.rtl ? P(2.25, 0.9) : P(-1.0, 0), v: K.rtl ? P(1.65, 2.0) : P(-1.6, -2.2), cls: K.rtl ? 'bub r' : 'bub', z: 42, style: `border-color:${COL.green};width:${P(420, K.rtl ? 540 : 360)}px;min-height:${P(80, 76)}px;font-size:${P(19, 17)}px` });
   W(S('back4') - 0.1); fadeIn(b1, go(0.3), 0.3, { scale: 0.9 });
   t = go(Math.max(0.8, dur('back4') - 0.4)); typing(b1, t, now - t, q1);
   const q2 = 'No. Nobody asked for that.';
-  const b2 = el(`<span class="tx"></span>`, { u: P(2.0, 0), v: P(1.4, 2.6), cls: 'bub r', z: 42, style: `border-color:${COL.ice};width:${P(330, 320)}px;font-size:${P(20, 18)}px` });
+  const b2 = el(`<span class="tx"></span>`, { u: K.rtl ? P(-2.25, -0.9) : P(2.0, 0), v: K.rtl ? P(-1.65, -2.0) : P(1.4, 2.6), cls: K.rtl ? 'bub' : 'bub r', z: 42, style: `border-color:${COL.ice};width:${P(330, 320)}px;font-size:${P(20, 18)}px` });
   W(S('back5') - 0.15); fadeIn(b2, go(0.3), 0.3, { scale: 0.9 });
   t = go(Math.max(0.5, dur('back5') - 0.3)); typing(b2, t, now - t, q2);
   const zero = hud(`<div class="col center"><span class="hd" style="font-size:12px;color:${COL.muted}">lost</span><span class="num" style="font-size:${P(44, 37)}px;color:${COL.green}">HK$0</span></div>`,
@@ -361,11 +361,11 @@ export default function (K) {
   W(S('idea3') + dur('idea3') * 0.55); t = go(0.9); fadeIn(pret, t, 0.4);
   glitch(fakeBoss, t, 0.9); glitch(fakeSup, t + 0.15, 0.9);
   // the goal: money
-  const goal = el(`<div class="lbl" style="gap:18px"><span class="hd" style="font-size:${P(17, 15)}px">You</span>` +
+  const goal = el(`<div class="lbl${K.rtl ? ' arup-money-flow' : ''}" style="gap:18px"><span class="hd" style="font-size:${P(17, 15)}px">You</span>` +
     `<svg class="flow-path" width="${P(170, 110)}" height="24" viewBox="0 0 170 24"><path d="M2 12 H158" stroke="${COL.gold}" stroke-width="4"/><path d="M150 3 L166 12 L150 21 Z" fill="${COL.gold}"/></svg>` +
     `<span class="num" style="font-size:${P(32, 26)}px;color:${COL.gold}">$ $ $</span>` +
     `<svg class="flow-path" width="${P(170, 110)}" height="24" viewBox="0 0 170 24"><path d="M2 12 H158" stroke="${COL.gold}" stroke-width="4"/><path d="M150 3 L166 12 L150 21 Z" fill="${COL.gold}"/></svg>` +
-    `<span class="hd" style="font-size:${P(17, 15)}px;color:${COL.red}">Thief</span></div>`, { u: 0, v: P(-1.0, 0.4), z: 31 });
+    `<span class="hd" style="font-size:${P(17, 15)}px;color:${COL.red}">Thief</span></div>`, { u: 0, v: P(-1.0, K.rtl ? -1.1 : 0.4), z: 31 });
   W(S('idea4')); t = go(0.5); [fakeBoss, fakeSup, pret].forEach(x => fadeOut(x, t, 0.4)); fadeIn(goal, t + 0.3, 0.5, { shift: [-0.3, 0] });
   // how big: FBI numbers for 2024
   const LOSS = 2770000000;
@@ -397,20 +397,24 @@ export default function (K) {
     ['4', 'The money moves fast, hard to get back', `<svg width="44" height="44" viewBox="0 0 44 44"><path d="M4 22 H34" stroke="${COL.red}" stroke-width="4"/><path d="M28 12 L40 22 L28 32" stroke="${COL.red}" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M4 12 H16 M4 32 H16" stroke="${COL.red}" stroke-width="3" opacity=".6"/></svg>`],
   ];
   const cw = P(2.95, 7.2), chh = P(2.3, 1.4);
-  const stepIt = STEPS.map(([n, s, ic], i) => el(
+  const stepIt = K.rtl ? STEPS.map(([n, label, icon]) =>
+    el(`<div class="arup-step-symbol">${n} ${icon}</div><div class="disp">${label}</div>`,
+      { u: 0, v: 0.4, w: P(8, 6.8), z: 31, cls: 'arup-step' })) : STEPS.map(([n, s, ic], i) => el(
     `<div class="${P('col', 'lbl')}" style="${P('align-items:center;text-align:center;', '')}gap:${P(12, 16)}px;white-space:normal;width:${cw * 100 - 40}px">` +
     `<span class="lbl" style="gap:10px"><span class="num" style="font-size:26px;color:${COL.gold}">${n}</span>${ic}</span>` +
     `<span class="ui" style="font-size:${P(20, 27)}px;line-height:1.3">${s}</span></div>`,
     { u: P(-4.65 + i * 3.1, 0), v: P(0.2, 2.6 - i * 1.5), cls: 'chip s-ice step-card', z: 31, style: `height:${chh * 100}px;display:flex;align-items:center;justify-content:center`, props: { warn: 0 },
       fn: (tt, st, nn) => { nn.style.borderColor = st.warn > 0.5 ? COL.red : COL.ice; } }));
-  const stepT = el(`<span class="hd" style="font-size:${P(16, 22)}px">The four steps of the trick</span>`, { u: 0, v: P(2.0, 4.3), z: 31 });
+  const stepT = el(`<span class="hd" style="font-size:${P(16, 22)}px">The four steps of the trick</span>`, { u: 0, v: K.rtl ? P(2.3, 3.1) : P(2.0, 4.3), z: 31 });
   W(S('idea7')); t = go(0.5); [...aiV, aiArrow, aiFake, aiLab, name].forEach(x => fadeOut(x, t, 0.4)); fadeIn(stepT, t + 0.2, 0.4);
-  ['idea8', 'idea9', 'idea10', 'idea11'].forEach((id, i) => { W(S(id) + 0.1); fadeIn(stepIt[i], go(0.45), 0.45, { shift: [0, 0.15] }); });
+  ['idea8', 'idea9', 'idea10', 'idea11'].forEach((id, i) => { W(S(id) + 0.1); if (K.rtl && i) fadeOut(stepIt[i - 1], now - 0.2, 0.2); fadeIn(stepIt[i], go(0.45), 0.45, { shift: [0, 0.15] }); });
   // warning signs
   const signs = ['Urgent', 'Secret', 'New account', 'Skip the rules'];
-  const signIt = signs.map((s, i) => el(s, { u: P(-4.65 + i * 3.1, (i % 2 ? 1.8 : -1.8)), v: P(-1.65, i < 2 ? -4.0 : -4.9), cls: 'chip small f-red hd', z: 32, style: `font-size:${P(15, 22)}px` }));
+  const signIt = signs.map((s, i) => el(s, { u: K.rtl ? 0 : P(-4.65 + i * 3.1, (i % 2 ? 1.8 : -1.8)), v: K.rtl ? 0.2 : P(-1.65, i < 2 ? -4.0 : -4.9), cls: 'chip small f-red hd', z: 32, style: `font-size:${P(15, 22)}px` }));
   W(S('idea12')); go(0);
-  signIt.forEach((x, i) => { const tt = S('idea12') + dur('idea12') * (0.3 + i * 0.17); fadeIn(x, tt, 0.35, { scale: 1.5 }); to(stepIt[i], tt, 0.2, { warn: 1 }); });
+  signIt.forEach((x, i) => { const tt = S('idea12') + dur('idea12') * (0.3 + i * 0.17); if (K.rtl) fadeOut(i ? signIt[i - 1] : stepIt[3], tt - 0.2, 0.2);
+    fadeIn(x, tt, 0.35, { scale: 1.5 });
+    if (!K.rtl) to(stepIt[i], tt, 0.2, { warn: 1 }); });
   // the defence
   const def1 = el(`<div class="lbl" style="gap:22px">${svgPhone(P(84, 70))}<div class="col" style="white-space:normal;width:${P(580, 560)}px">` +
     `<span class="hd" style="font-size:${P(16, 22)}px;color:${COL.green}">The defence</span>` +
