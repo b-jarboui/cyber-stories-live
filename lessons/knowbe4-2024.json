@@ -1,0 +1,447 @@
+{
+ "id": "knowbe4-2024",
+ "title": "The New Colleague",
+ "kicker": "A TRUE STORY",
+ "chapters": [
+  [
+   "Nine fifty-five",
+   "open1"
+  ],
+  [
+   "The hiring",
+   "fuse1"
+  ],
+  [
+   "Every check green",
+   "fuse4"
+  ],
+  [
+   "Your turn",
+   "turn"
+  ],
+  [
+   "The evening",
+   "act1"
+  ],
+  [
+   "Ten twenty",
+   "act9"
+  ],
+  [
+   "The truth",
+   "rev1"
+  ],
+  [
+   "How it ended",
+   "end1"
+  ],
+  [
+   "The trick",
+   "trick1"
+  ],
+  [
+   "Before the laptop leaves",
+   "back1"
+  ],
+  [
+   "The idea behind it",
+   "idea1"
+  ],
+  [
+   "Remember",
+   "close1"
+  ]
+ ],
+ "q1": {
+  "after": "turn",
+  "reveal": "trick1",
+  "ask": "Every check is green. The new hire gave an address for the laptop. What would you do?",
+  "choices": [
+   {
+    "text": "Send the laptop. Every check passed.",
+    "outcome": "This is what happened. The laptop went to the address given, and the company says it began to load malware as soon as it was received."
+   },
+   {
+    "text": "Send an email to the new hire asking if the address is right.",
+    "outcome": "Your email goes to the same person. He would say: yes, it is right."
+   },
+   {
+    "text": "Hold the laptop. Phone the references and check the person another way, and tell the security team.",
+    "outcome": "This is the safe move. A second kind of check can show what the first checks missed."
+   }
+  ]
+ },
+ "q2": {
+  "label": "Now you",
+  "situation": "You work in H R. A candidate has good interviews. Every reference answered by email, with warm words. Then the candidate asks you to send the laptop to a different address from the one on the application.",
+  "ask": "What do you do?",
+  "choices": [
+   {
+    "text": "Send the laptop to the new address. The references are warm.",
+    "ok": false,
+    "why": "A different address is a warning sign. Email answers can be written by anyone."
+   },
+   {
+    "text": "Email the candidate and ask if the new address is right.",
+    "ok": false,
+    "why": "Your question goes to the same person, who will say yes."
+   },
+   {
+    "text": "Hold the laptop. Phone the references, and tell the security team about the new address.",
+    "ok": true,
+    "why": "Yes. Check another way, and tell someone, before the laptop leaves."
+   }
+  ]
+ },
+ "rule": "Every check green? Phone the references and check the identity card before the laptop leaves.",
+ "source": {
+  "case": "KnowBe4, July 2024",
+  "by": "KnowBe4 blog, founder and executive chairman, 23 July 2024 (updated 19 October 2024), with a follow-up FAQ of 25 July 2024",
+  "url": "https://blog.knowbe4.com/how-a-north-korean-fake-it-worker-tried-to-infiltrate-us",
+  "note": "The office scenes, the clock and the screens are rebuilt for this lesson. The words the new hire said are summarised, not quoted. The hiring-office rewind at the end is imagined: it shows what you can do.",
+  "concept": "FBI, State and Treasury guidance on North Korean IT workers, May 2022; FBI public service announcement I-012325-PSA, 23 January 2025 (data theft and extortion)."
+ },
+ "sentences": [
+  "Nine fifty-five in the evening.",
+  "An alarm goes off in a company's computer system. It is about a brand new employee.",
+  "About twenty-five minutes later, his laptop is cut off. The new colleague was not who he said he was.",
+  "This is a true story. It started in the hiring office.",
+  "A company called KnowBe4 needed a new software engineer. That is a person who builds computer programs.",
+  "The hiring team, the people in H R, posted the job. Job applications arrived.",
+  "Then came four video interviews, on separate occasions.",
+  "Each time, the face on the screen matched the photo on the application.",
+  "The background check, which looks at a person's past, came back clear.",
+  "The references, people who speak well of a worker, were checked by email.",
+  "Every step passed. The company hired him, and sent a laptop to the address he gave.",
+  "Now stop. You work in H R. Every check is green. What would you do?",
+  "Back to that evening. Nine fifty-five.",
+  "Security software notices strange activity on the new employee's account.",
+  "The security team calls him and asks if he needs help.",
+  "He says he was following a guide to fix his internet speed.",
+  "It sounds believable. But the team does not accept it.",
+  "On the laptop, someone is changing records and running programs nobody approved.",
+  "A tiny computer is downloading harmful software, called malware.",
+  "The team asks for a phone call. He says he is not available. Then he stops answering.",
+  "About ten twenty, the team cuts the laptop off. The malware was blocked and never ran.",
+  "So who was he? The company says a skilled worker from North Korea.",
+  "He used the stolen identity of a real person. The photo was that person's, changed with artificial intelligence.",
+  "The company does not say the video was faked. The face matched the photo.",
+  "The background check was clear, because the stolen identity was real.",
+  "The company says the laptop went to a laptop farm, a place that receives laptops for someone else.",
+  "The attack was stopped in time. No company data was taken.",
+  "The company shared what it found with a security firm, Mandiant, and with the F B I.",
+  "They confirmed it: a fake worker from North Korea.",
+  "The company told the world on the twenty-third of July, two thousand twenty-four.",
+  "Now, in the United States, new laptops are sent to a nearby delivery shop.",
+  "There, the person must show a photo identity card. And every reference gets a phone call.",
+  "So what was the trick?",
+  "He did not break in. He came in through the hiring door.",
+  "Every check looked at one small thing, and every check passed.",
+  "Now imagine we go back to the hiring office, before the laptop is sent.",
+  "This time, the team phones every reference. It does not trust email alone.",
+  "It looks at the person's public pages on social media. Empty ones are a warning sign.",
+  "The laptop goes only where someone checks the person's photo identity card.",
+  "Now a doubt has time to appear before the laptop leaves, not after the alarm.",
+  "Now, the idea behind this story.",
+  "This trick is called a fake job applicant. The attacker does not break in. They apply for a job.",
+  "Often it is a remote job, done from home, with interviews only on video.",
+  "They use a stolen identity, a real person's name and past, and a photo changed with artificial intelligence.",
+  "Once hired, they receive a laptop, an account, and the trust of their colleagues.",
+  "The FBI has warned about North Korean workers using false identities since twenty twenty-two.",
+  "In January twenty twenty-five, it warned that some of them steal company data, and then ask for money to give it back.",
+  "The warning signs for H R come in small pieces.",
+  "References only by email. Phone numbers that work over the internet. Almost nothing about the person online.",
+  "A delivery address that is not the home address. And a camera that stays off, or a blurred background.",
+  "The defence: phone every reference. Check the identity card against the face.",
+  "Send equipment only to a checked address, after every check is done.",
+  "And if one small thing feels wrong, tell the security team before the first day.",
+  "So remember this story.",
+  "When every check says yes, you can still be wrong.",
+  "Stop. Check another way. Tell someone."
+ ],
+ "ids": [
+  "open1",
+  "open2",
+  "open3",
+  "open4",
+  "fuse1",
+  "fuse2",
+  "fuse3",
+  "fuse4",
+  "fuse5",
+  "fuse6",
+  "fuse7",
+  "turn",
+  "act1",
+  "act2",
+  "act3",
+  "act4",
+  "act5",
+  "act6",
+  "act7",
+  "act8",
+  "act9",
+  "rev1",
+  "rev2",
+  "rev3",
+  "rev4",
+  "rev5",
+  "end1",
+  "end2",
+  "end3",
+  "end4",
+  "end5",
+  "end6",
+  "trick1",
+  "trick2",
+  "trick3",
+  "back1",
+  "back2",
+  "back3",
+  "back4",
+  "back5",
+  "idea1",
+  "idea2",
+  "idea3",
+  "idea4",
+  "idea5",
+  "idea6",
+  "idea7",
+  "idea8",
+  "idea9",
+  "idea10",
+  "idea11",
+  "idea12",
+  "idea13",
+  "close1",
+  "close2",
+  "close3"
+ ],
+ "timing": [
+  [
+   0.8,
+   2.58
+  ],
+  [
+   3.13,
+   8.04
+  ],
+  [
+   8.59,
+   14.95
+  ],
+  [
+   15.5,
+   18.88
+  ],
+  [
+   19.43,
+   26.34
+  ],
+  [
+   26.89,
+   32.33
+  ],
+  [
+   32.88,
+   37.24
+  ],
+  [
+   37.79,
+   42.09
+  ],
+  [
+   42.64,
+   46.65
+  ],
+  [
+   47.2,
+   52.1
+  ],
+  [
+   52.65,
+   58.15
+  ],
+  [
+   58.7,
+   63.52
+  ],
+  [
+   67.07,
+   69.51
+  ],
+  [
+   70.06,
+   75.31
+  ],
+  [
+   75.86,
+   79.16
+  ],
+  [
+   79.71,
+   83.0
+  ],
+  [
+   83.55,
+   86.77
+  ],
+  [
+   87.32,
+   92.52
+  ],
+  [
+   93.07,
+   97.34
+  ],
+  [
+   97.89,
+   102.56
+  ],
+  [
+   103.11,
+   109.03
+  ],
+  [
+   109.58,
+   113.46
+  ],
+  [
+   114.01,
+   121.25
+  ],
+  [
+   121.8,
+   126.58
+  ],
+  [
+   127.13,
+   130.98
+  ],
+  [
+   131.53,
+   137.51
+  ],
+  [
+   138.06,
+   141.52
+  ],
+  [
+   142.07,
+   147.53
+  ],
+  [
+   148.08,
+   151.18
+  ],
+  [
+   151.73,
+   155.94
+  ],
+  [
+   156.49,
+   160.91
+  ],
+  [
+   161.46,
+   166.61
+  ],
+  [
+   167.16,
+   168.06
+  ],
+  [
+   168.61,
+   171.7
+  ],
+  [
+   172.25,
+   176.1
+  ],
+  [
+   176.65,
+   180.9
+  ],
+  [
+   181.45,
+   186.63
+  ],
+  [
+   187.18,
+   192.42
+  ],
+  [
+   192.97,
+   197.32
+  ],
+  [
+   197.87,
+   202.53
+  ],
+  [
+   204.28,
+   206.22
+  ],
+  [
+   206.77,
+   212.78
+  ],
+  [
+   213.33,
+   218.29
+  ],
+  [
+   218.84,
+   226.2
+  ],
+  [
+   226.75,
+   231.68
+  ],
+  [
+   232.23,
+   238.13
+  ],
+  [
+   238.68,
+   245.98
+  ],
+  [
+   247.03,
+   250.21
+  ],
+  [
+   250.76,
+   257.76
+  ],
+  [
+   258.31,
+   264.43
+  ],
+  [
+   264.98,
+   270.68
+  ],
+  [
+   271.23,
+   275.86
+  ],
+  [
+   276.41,
+   281.19
+  ],
+  [
+   281.74,
+   282.85
+  ],
+  [
+   283.4,
+   286.14
+  ],
+  [
+   286.69,
+   289.42
+  ]
+ ],
+ "T": 292.62
+}

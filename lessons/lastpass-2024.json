@@ -1,0 +1,371 @@
+{
+ "id": "lastpass-2024",
+ "title": "The Boss's Voice",
+ "kicker": "A TRUE STORY",
+ "chapters": [
+  [
+   "The voice",
+   "open1"
+  ],
+  [
+   "The company",
+   "place1"
+  ],
+  [
+   "The calls",
+   "call1"
+  ],
+  [
+   "Your turn",
+   "turn"
+  ],
+  [
+   "What the employee did",
+   "act1"
+  ],
+  [
+   "The truth",
+   "rev1"
+  ],
+  [
+   "Telling others",
+   "end1"
+  ],
+  [
+   "The trick",
+   "trick1"
+  ],
+  [
+   "Now imagine",
+   "back1"
+  ],
+  [
+   "The idea behind it",
+   "idea1"
+  ],
+  [
+   "Remember",
+   "close1"
+  ]
+ ],
+ "q1": {
+  "after": "turn",
+  "reveal": "rev1",
+  "ask": "Your phone shows calls, texts and a voicemail from the chief executive, on WhatsApp. The company never uses it this way. What do you do?",
+  "choices": [
+   {
+    "text": "Answer. It is the boss, and it sounds urgent.",
+    "outcome": "That is risky. The voice could be a computer copy, and you would be talking to a stranger."
+   },
+   {
+    "text": "Reply on WhatsApp and ask if it is really the boss.",
+    "outcome": "Your reply goes to whoever is behind the messages. They would say: yes, it is me."
+   },
+   {
+    "text": "Ignore the messages and tell the security team.",
+    "outcome": "This is what the employee did. The company said there was no harm, and it could warn others."
+   }
+  ]
+ },
+ "q2": {
+  "label": "Now you",
+  "situation": "You work in an office. On your personal phone, a voice message arrives from someone who sounds like your director: \"I am in a meeting. I need this done now. Do not tell anyone.\"",
+  "ask": "What do you do?",
+  "choices": [
+   {
+    "text": "Do what the voice asks. I know my director's voice.",
+    "why": "A voice can be copied by a computer. Urgency and secrecy are signs of a trick.",
+    "ok": false
+   },
+   {
+    "text": "Reply to the voice message and ask if it is really my director.",
+    "why": "Your reply goes to whoever sent the message. A trickster would say yes.",
+    "ok": false
+   },
+   {
+    "text": "Do not reply. Check with my director another way, and tell the security team.",
+    "why": "Yes. Judge the strange way it came and the hurry, not the voice. Check another way, and tell someone.",
+    "ok": true
+   }
+  ]
+ },
+ "rule": "A boss's voice in a hurry, in a strange app? Stop. Check another way. Tell someone.",
+ "source": {
+  "case": "LastPass, attempted audio deepfake call to an employee, April 2024",
+  "by": "LastPass blog, \"Attempted Audio Deepfake Call Targets LastPass Employee\", 10 April 2024",
+  "url": "https://blog.lastpass.com/posts/attempted-audio-deepfake-call-targets-lastpass-employee",
+  "note": "The phone screens are rebuilt for this lesson. The words of the voice, the time and the place were not published, so none are shown. The ending, where you check another way, is imagined: it shows what you can do.",
+  "concept": "FBI public service announcement I-051525-PSA, 15 May 2025: text and AI-generated voice messages impersonating senior US officials, asking targets to move to another messaging platform."
+ },
+ "sentences": [
+  "The voice on the phone was the boss's voice. But it was not the boss.",
+  "It was a copy of that voice, made by a computer.",
+  "In the end, the trick did no harm. Because one employee did not play along.",
+  "This is a true story.",
+  "April, two thousand twenty-four.",
+  "A company called LastPass. It works in cyber security, the work of keeping computers and information safe.",
+  "One of its employees gets calls on the phone. And texts. And at least one voicemail, a spoken message left on the phone.",
+  "They come on WhatsApp, an app for calls and texts.",
+  "They seem to come from the chief executive, the head of the whole company.",
+  "The company has not shared what the voice said, so we will not guess.",
+  "But two things are strange. The company does not normally talk to its staff this way. And the messages push the employee to hurry.",
+  "Now stop. Imagine this was your boss, on your phone. What would you do?",
+  "Here is what really happened. The employee ignored the messages.",
+  "Then the employee told the company's security team, the people who keep it safe from attacks.",
+  "The company said the trick did no harm to it at all.",
+  "But who was calling? Not the chief executive.",
+  "It was a deepfake: a voice copied by a computer, so that it sounds like a real person.",
+  "Someone was using it, pretending to be the chief executive.",
+  "The company has not said what the caller wanted.",
+  "Then the company told the public about it, to warn others. It also works with other security companies.",
+  "So what was the trick? A voice you know, and a reason to hurry.",
+  "The signs the company named were the strange way it arrived, and the pressure. Not how the voice sounded.",
+  "Computers can now copy voices. So a voice alone is never proof.",
+  "Now imagine you are the one holding the phone.",
+  "A voice you know. An app you never use for work. And a message that says: hurry.",
+  "You do not answer. You do not play along.",
+  "You check with your boss another way, one the company already uses to talk to its staff.",
+  "And you tell the security team. One quiet no, and the trick is over.",
+  "Now, the idea behind this story.",
+  "A trick done by phone is called voice phishing, or vishing. With a copied voice, it is a voice clone.",
+  "A computer can copy a person's voice from a short recording, like a video posted online.",
+  "Then the thief calls, or leaves voice messages, pretending to be someone you trust.",
+  "In twenty twenty-five, the FBI warned that criminals were sending computer-made voice messages that pretended to be senior American officials.",
+  "Those messages often asked people to move the talk to another app.",
+  "The trick has three steps.",
+  "One: a voice you know contacts you, often in an app you do not use for work.",
+  "Two: it says it is urgent, and often secret.",
+  "Three: it asks you to act before you can check. To pay, to share a code, or to open a link.",
+  "So the warning signs are a strange channel, a hurry, and a secret. Not how the voice sounds. A good copy sounds real.",
+  "The defence: do not answer the pressure. Check with the person on a channel your company already uses.",
+  "And tell your security team, even if nothing happened. Your report can protect others.",
+  "So remember this story.",
+  "A boss's voice, in a strange app, in a hurry?",
+  "Stop. Check another way. Tell someone."
+ ],
+ "ids": [
+  "open1",
+  "open2",
+  "open3",
+  "open4",
+  "place1",
+  "place2",
+  "call1",
+  "call2",
+  "call3",
+  "call4",
+  "call5",
+  "turn",
+  "act1",
+  "act2",
+  "act3",
+  "rev1",
+  "rev2",
+  "rev3",
+  "rev4",
+  "end1",
+  "trick1",
+  "trick2",
+  "trick3",
+  "back1",
+  "back2",
+  "back3",
+  "back4",
+  "back5",
+  "idea1",
+  "idea2",
+  "idea3",
+  "idea4",
+  "idea5",
+  "idea6",
+  "idea7",
+  "idea8",
+  "idea9",
+  "idea10",
+  "idea11",
+  "idea12",
+  "idea13",
+  "close1",
+  "close2",
+  "close3"
+ ],
+ "timing": [
+  [
+   0.8,
+   4.62
+  ],
+  [
+   5.17,
+   7.97
+  ],
+  [
+   8.52,
+   13.21
+  ],
+  [
+   13.76,
+   15.17
+  ],
+  [
+   17.72,
+   19.77
+  ],
+  [
+   20.32,
+   27.43
+  ],
+  [
+   27.98,
+   35.59
+  ],
+  [
+   36.14,
+   38.93
+  ],
+  [
+   39.48,
+   43.28
+  ],
+  [
+   43.83,
+   47.51
+  ],
+  [
+   48.06,
+   56.02
+  ],
+  [
+   56.57,
+   61.0
+  ],
+  [
+   64.55,
+   68.34
+  ],
+  [
+   68.89,
+   74.04
+  ],
+  [
+   74.59,
+   77.31
+  ],
+  [
+   77.86,
+   80.74
+  ],
+  [
+   81.29,
+   86.9
+  ],
+  [
+   87.95,
+   91.55
+  ],
+  [
+   92.1,
+   94.49
+  ],
+  [
+   95.04,
+   100.86
+  ],
+  [
+   101.41,
+   104.95
+  ],
+  [
+   105.5,
+   111.65
+  ],
+  [
+   112.2,
+   116.75
+  ],
+  [
+   117.3,
+   119.62
+  ],
+  [
+   120.17,
+   125.5
+  ],
+  [
+   126.05,
+   128.34
+  ],
+  [
+   128.89,
+   133.9
+  ],
+  [
+   134.45,
+   138.65
+  ],
+  [
+   140.4,
+   142.34
+  ],
+  [
+   142.89,
+   149.73
+  ],
+  [
+   150.28,
+   155.74
+  ],
+  [
+   156.29,
+   161.31
+  ],
+  [
+   161.86,
+   170.76
+  ],
+  [
+   171.31,
+   175.38
+  ],
+  [
+   176.43,
+   178.26
+  ],
+  [
+   178.81,
+   183.45
+  ],
+  [
+   184.0,
+   187.61
+  ],
+  [
+   188.16,
+   194.36
+  ],
+  [
+   195.41,
+   203.44
+  ],
+  [
+   203.99,
+   210.6
+  ],
+  [
+   211.15,
+   216.48
+  ],
+  [
+   217.03,
+   218.14
+  ],
+  [
+   218.69,
+   222.39
+  ],
+  [
+   222.94,
+   225.68
+  ]
+ ],
+ "T": 228.88
+}

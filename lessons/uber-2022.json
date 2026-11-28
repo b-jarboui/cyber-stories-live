@@ -1,0 +1,419 @@
+{
+ "id": "uber-2022",
+ "title": "Approve? Approve? Approve?",
+ "kicker": "A TRUE STORY",
+ "chapters": [
+  [
+   "The question",
+   "open1"
+  ],
+  [
+   "A normal login",
+   "place1"
+  ],
+  [
+   "The password",
+   "steal1"
+  ],
+  [
+   "Again and again",
+   "count1"
+  ],
+  [
+   "Your turn",
+   "turn"
+  ],
+  [
+   "One tap, and inside",
+   "act1"
+  ],
+  [
+   "How it ended",
+   "end1"
+  ],
+  [
+   "The trick",
+   "trick1"
+  ],
+  [
+   "One tap on no",
+   "back1"
+  ],
+  [
+   "The idea behind it",
+   "idea1"
+  ],
+  [
+   "Remember",
+   "close1"
+  ]
+ ],
+ "q1": {
+  "after": "turn",
+  "reveal": "trick1",
+  "ask": "Your phone shows: Approve this login? You are not logging in. What would you do?",
+  "choices": [
+   {
+    "text": "Tap Approve to make the message go away.",
+    "outcome": "This is what happened in the story. Uber says the contractor eventually accepted one, and the stranger got in."
+   },
+   {
+    "text": "Ignore it. It will stop on its own.",
+    "outcome": "Ignoring it leaves the stranger free to keep asking. And nobody knows it is happening."
+   },
+   {
+    "text": "Tap Deny, then tell the security team.",
+    "outcome": "This is the safe move. A request you did not start is a warning, and the team can lock the account."
+   }
+  ]
+ },
+ "q2": {
+  "label": "Now you",
+  "situation": "You are at your desk. Your phone shows: Approve this login? You did not try to sign in. A minute later, it shows the same question again.",
+  "ask": "What do you do?",
+  "choices": [
+   {
+    "text": "Approve one, so the requests stop.",
+    "ok": false,
+    "why": "That one yes is all a stranger needs. Never approve a login you did not start."
+   },
+   {
+    "text": "Deny each one, and say nothing. It is not my business.",
+    "ok": false,
+    "why": "Denying is good, but the security team needs to know. Someone has your password."
+   },
+   {
+    "text": "Deny it, then call the security team on a number I already know.",
+    "ok": true,
+    "why": "Yes. Stop. Check another way. Tell someone. A request you did not start means someone else has your password."
+   }
+  ]
+ },
+ "rule": "A login request you did not start? Do not approve it. Tell the security team.",
+ "source": {
+  "case": "Uber, September 2022",
+  "by": "Uber Newsroom, Security update, 16 September 2022 (updated 19 September 2022)",
+  "url": "https://www.uber.com/newsroom/security-update",
+  "note": "The phone screen and the counter are rebuilt for this lesson; the number of requests was not published, so the counter shows no final number. The phone call to the security team is imagined: it shows what you can do.",
+  "concept": "CISA fact sheet 'Implementing Number Matching in MFA Applications', October 2022 (against push fatigue)."
+ },
+ "sentences": [
+  "Approve this login?",
+  "A phone shows this question. Then it shows it again. And again.",
+  "Each time, one tap on the wrong button can let a stranger in.",
+  "This is a true story.",
+  "September, two thousand twenty-two. The company is Uber, the ride company.",
+  "Uber works with contractors. A contractor does work for a company, but is not on its staff.",
+  "One contractor has an account to sign in to Uber's work tools.",
+  "Uber asks for a second check at log in. A request comes to your phone: Approve this login?",
+  "But a stranger now has the contractor's password.",
+  "Uber says the stranger very likely bought it on the dark web, where criminals sell stolen things.",
+  "A password alone is not enough. So the stranger tries to log in.",
+  "Approve this login?",
+  "Each time, a request came to the contractor's phone. At first, it blocked the stranger.",
+  "The stranger tried again, and again.",
+  "Approve this login?",
+  "Now stop. Imagine this is your phone. You are not logging in. What would you do?",
+  "Here is what really happened. Uber says: eventually, the contractor accepted one.",
+  "We do not know why. Uber does not say. But the stranger was in.",
+  "The stranger reached other staff accounts. They gained more powers in work tools, like a chat tool called Slack.",
+  "Then the stranger wrote in a chat group for the whole company. Uber says many staff saw it.",
+  "The stranger also changed a company setting. A shocking picture then showed on some of Uber's own web pages.",
+  "Uber switched off many internal tools to be safe. Then it brought them back.",
+  "It changed the secret codes its computer systems use, and made staff log in again.",
+  "Uber says it saw no sign that the stranger reached card numbers or trip history.",
+  "It says some staff chat messages, and some information from a tool for bills, were downloaded.",
+  "Uber believes the stranger is linked to a hacking group called Lapsus.",
+  "It is working with the American police, and is making its second checks stronger.",
+  "So what was the trick? It was very simple.",
+  "The stranger had the password. Only one thing was missing: a yes from the phone.",
+  "So the stranger kept asking, until a yes came.",
+  "Now imagine we could go back, to the very first request.",
+  "The phone lights up. But the contractor did not start this login.",
+  "So the contractor taps Deny. Then calls the security team, on a number the company already has.",
+  "Thank you for telling us. We will lock that account now.",
+  "One tap on no. One phone call. And the stranger stays outside.",
+  "Now, the idea behind this story.",
+  "This trick is called push fatigue, or push bombing. Push means the request your phone shows.",
+  "The thief already has your password. They need only one more thing: your yes.",
+  "So they try to log in again and again, and your phone keeps asking: approve?",
+  "Some thieves also send a message or call, pretending to be the IT team: just approve it, and it will stop.",
+  "After many requests, a tired person may tap yes, just to make it stop.",
+  "In twenty twenty-two, America's cyber defence agency, CISA, advised number matching against this trick.",
+  "With number matching, you must type the number shown on the login screen. A blind yes is no longer possible.",
+  "The warning signs: a login request you did not start, many requests in a row, and someone pushing you to approve.",
+  "The defence is simple: if you did not start the login, tap Deny. Every time.",
+  "Then tell your security team at once. Many requests mean that someone has your password.",
+  "And change that password, the way your company tells you.",
+  "So remember this story.",
+  "A login request you did not start? Stop. Do not tap Approve.",
+  "Check another way: ask the security team, on a number you already know.",
+  "And tell someone, even if it only happened once.",
+  "Stop. Check another way. Tell someone."
+ ],
+ "ids": [
+  "open1",
+  "open2",
+  "open3",
+  "open4",
+  "place1",
+  "place2",
+  "place3",
+  "place4",
+  "steal1",
+  "steal2",
+  "count1",
+  "count2",
+  "count3",
+  "count4",
+  "count5",
+  "turn",
+  "act1",
+  "act2",
+  "act3",
+  "rev1",
+  "rev2",
+  "end1",
+  "end2",
+  "end3",
+  "end4",
+  "end5",
+  "end6",
+  "trick1",
+  "trick2",
+  "trick3",
+  "back1",
+  "back2",
+  "back3",
+  "back4",
+  "back5",
+  "idea1",
+  "idea2",
+  "idea3",
+  "idea4",
+  "idea5",
+  "idea6",
+  "idea7",
+  "idea8",
+  "idea9",
+  "idea10",
+  "idea11",
+  "idea12",
+  "close1",
+  "close2",
+  "close3",
+  "close4",
+  "close5"
+ ],
+ "timing": [
+  [
+   0.8,
+   2.09
+  ],
+  [
+   3.64,
+   7.48
+  ],
+  [
+   8.03,
+   11.53
+  ],
+  [
+   12.08,
+   13.49
+  ],
+  [
+   14.04,
+   19.11
+  ],
+  [
+   19.66,
+   25.25
+  ],
+  [
+   25.8,
+   29.98
+  ],
+  [
+   30.53,
+   36.28
+  ],
+  [
+   36.83,
+   39.91
+  ],
+  [
+   40.46,
+   47.14
+  ],
+  [
+   47.69,
+   52.42
+  ],
+  [
+   52.97,
+   54.27
+  ],
+  [
+   54.82,
+   60.35
+  ],
+  [
+   60.9,
+   63.12
+  ],
+  [
+   63.67,
+   64.96
+  ],
+  [
+   66.11,
+   71.01
+  ],
+  [
+   74.56,
+   80.69
+  ],
+  [
+   81.24,
+   85.12
+  ],
+  [
+   85.67,
+   93.07
+  ],
+  [
+   93.62,
+   98.94
+  ],
+  [
+   99.49,
+   106.73
+  ],
+  [
+   107.28,
+   111.75
+  ],
+  [
+   112.3,
+   117.58
+  ],
+  [
+   118.13,
+   122.79
+  ],
+  [
+   123.34,
+   129.65
+  ],
+  [
+   130.2,
+   134.45
+  ],
+  [
+   135.0,
+   139.54
+  ],
+  [
+   140.09,
+   142.57
+  ],
+  [
+   143.12,
+   147.66
+  ],
+  [
+   148.21,
+   151.35
+  ],
+  [
+   151.9,
+   155.66
+  ],
+  [
+   156.21,
+   160.02
+  ],
+  [
+   160.57,
+   166.55
+  ],
+  [
+   167.1,
+   170.6
+  ],
+  [
+   171.15,
+   175.4
+  ],
+  [
+   177.15,
+   179.09
+  ],
+  [
+   179.64,
+   184.87
+  ],
+  [
+   185.42,
+   189.91
+  ],
+  [
+   190.46,
+   195.48
+  ],
+  [
+   196.03,
+   202.9
+  ],
+  [
+   203.45,
+   207.95
+  ],
+  [
+   209.0,
+   216.45
+  ],
+  [
+   217.0,
+   223.12
+  ],
+  [
+   223.67,
+   231.07
+  ],
+  [
+   231.62,
+   236.74
+  ],
+  [
+   237.29,
+   242.45
+  ],
+  [
+   243.0,
+   246.03
+  ],
+  [
+   246.58,
+   247.7
+  ],
+  [
+   248.25,
+   252.46
+  ],
+  [
+   253.01,
+   257.5
+  ],
+  [
+   258.05,
+   261.08
+  ],
+  [
+   261.63,
+   264.37
+  ]
+ ],
+ "T": 267.57
+}

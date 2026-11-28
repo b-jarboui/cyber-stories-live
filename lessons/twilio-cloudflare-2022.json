@@ -1,0 +1,413 @@
+{
+ "id": "twilio-cloudflare-2022",
+ "title": "Same Trick, Two Endings",
+ "kicker": "A TRUE STORY",
+ "chapters": [
+  [
+   "The number",
+   "open1"
+  ],
+  [
+   "Two companies",
+   "place1"
+  ],
+  [
+   "The text",
+   "text1"
+  ],
+  [
+   "Your turn",
+   "turn"
+  ],
+  [
+   "Ending one: Twilio",
+   "tw1"
+  ],
+  [
+   "Ending two: Cloudflare",
+   "cf1"
+  ],
+  [
+   "Why a password was not enough",
+   "cf6"
+  ],
+  [
+   "The trick",
+   "tr1"
+  ],
+  [
+   "One report",
+   "back1"
+  ],
+  [
+   "The idea behind it",
+   "idea1"
+  ],
+  [
+   "Remember",
+   "close1"
+  ]
+ ],
+ "q1": {
+  "after": "turn",
+  "reveal": "tr1",
+  "ask": "A text says your password has expired. Tap the link to sign in. What would you do?",
+  "choices": [
+   {
+    "text": "Tap the link and sign in. It comes from IT.",
+    "outcome": "This is what some employees did. At Twilio, outsiders used the passwords to reach customer accounts."
+   },
+   {
+    "text": "Reply to the text and ask if it is real.",
+    "outcome": "Your reply goes to whoever sent the text. They could simply say yes."
+   },
+   {
+    "text": "Open the sign-in page yourself, and report the text.",
+    "outcome": "This is the safe move. At Cloudflare, staff reported within a minute, and the fake site was blocked soon after."
+   }
+  ]
+ },
+ "q2": {
+  "label": "Now you",
+  "situation": "At your desk, an email arrives that looks like it comes from your IT team: \"Your mailbox is full. Click here to sign in and fix it.\"",
+  "ask": "What do you do?",
+  "choices": [
+   {
+    "text": "Click the link and sign in. It looks like it comes from IT.",
+    "ok": false,
+    "why": "A link in a message can lead to a fake sign-in page. This is the trick from the story."
+   },
+   {
+    "text": "Reply to the email and ask if it is real.",
+    "ok": false,
+    "why": "Your reply goes to whoever sent the email. They would say yes."
+   },
+   {
+    "text": "Open the sign-in page yourself, and report the email to IT.",
+    "ok": true,
+    "why": "Yes. Never sign in from a link in a message. Report it, so others are warned."
+   }
+  ]
+ },
+ "rule": "A message says sign in? Open the page yourself, and report the message.",
+ "source": {
+  "case": "Twilio and Cloudflare, July and August 2022",
+  "by": "Cloudflare, 9 August 2022; Twilio, August 2022 incident report, final update 27 October 2022",
+  "url": "https://blog.cloudflare.com/2022-07-sms-phishing-attacks/ ; https://www.twilio.com/en-us/blog/august-2022-social-engineering-attack",
+  "note": "The text message on screen is rebuilt for this lesson. Its real wording was not published. The report to the security team at the end is imagined: it shows what you can do.",
+  "concept": "FBI Internet Crime Complaint Center, 2024 Internet Crime Report: phishing/spoofing the most reported crime type (about 193,000 complaints)."
+ },
+ "sentences": [
+  "Two hundred and nine.",
+  "That is how many customers of one company had their accounts reached by outsiders, in two thousand twenty-two.",
+  "Another company got the same kind of text message. There, a careful check found no sign that anyone got in.",
+  "One trick. Two endings. This is a true story.",
+  "Two companies, Twilio and Cloudflare. Summer, two thousand twenty-two.",
+  "At both, staff sign in with a password to do their work.",
+  "Then phones begin to buzz. At Twilio, hundreds of texts reach current and former employees.",
+  "They look as if they come from the company's own computer team, called IT. The exact words are not known. It was something like:",
+  "Your password has expired. Please sign in here.",
+  "Each message holds a link to a fake sign-in page.",
+  "At Cloudflare, more than one hundred staff and family members get texts too.",
+  "Now stop. Imagine this text came to you. Your password has expired. Tap to sign in. What would you do?",
+  "Here is the first ending, at Twilio. Some employees typed their passwords into the fake page.",
+  "The attackers used them to get into the company's own work tools, and then into customer information.",
+  "On the fourth of August, Twilio found out that outsiders had entered customer accounts.",
+  "The count kept growing, from about one hundred and twenty-five customers to two hundred and nine. Twilio told them, and said sorry.",
+  "Now the second ending, at Cloudflare.",
+  "It is the twentieth of July. The texts arrive.",
+  "One minute later, staff are already reporting them. At least seventy-six people got the text in under a minute.",
+  "Three minutes after the texts, the fake site is blocked on company computers.",
+  "Thirty-seven minutes after the first text, the fake site is taken down.",
+  "Three employees had still typed their passwords. The fake page passed them to the attacker at once.",
+  "But it was no use. Every Cloudflare employee has a security key, a small real object. It only works with the real sign-in page.",
+  "Cloudflare found no sign that anyone got in. The three employees were not blamed.",
+  "So what was the trick?",
+  "A text that seems to come from your own company, with a link to a fake sign-in page.",
+  "Both companies got such texts. What differed was what came next.",
+  "At Cloudflare, people reported within a minute, and a password alone was not enough.",
+  "Now imagine we could go back to the first text.",
+  "You do not tap the link. You open the sign-in page yourself, the way you always do.",
+  "I got a text saying my password has expired. Is it real?",
+  "No. Thank you. We are warning everyone now.",
+  "One report, and the warning goes out in minutes.",
+  "Now, the idea behind this story.",
+  "A fake message that tries to steal your password is called phishing. When it comes by text message, it is called smishing.",
+  "The message pretends to come from someone you trust, often your own company.",
+  "It sends you to a fake sign-in page that looks exactly like the real one.",
+  "Whatever you type there goes straight to the thief.",
+  "In twenty twenty-four, phishing was the crime reported most often to the FBI: almost two hundred thousand complaints.",
+  "The trick has three steps.",
+  "One: a message says something is wrong with your account.",
+  "Two: it says hurry, and gives you a link.",
+  "Three: the link opens a fake page that asks for your password, and sometimes a code.",
+  "The warning signs: a link in a message about your password, a rush, and an address that is almost right.",
+  "The defence: never sign in from a link in a message. Open the page yourself, the way you always do.",
+  "Use the strongest second check your company gives you. A security key cannot be fooled by a fake page.",
+  "And if you already typed your password, report it at once. Fast reports save companies.",
+  "So remember this story.",
+  "A text says to sign in? Never use its link. Open the page yourself, and report the message.",
+  "Even if you already typed, tell someone at once. At Cloudflare, nobody was blamed.",
+  "Stop. Check another way. Tell someone."
+ ],
+ "ids": [
+  "open1",
+  "open2",
+  "open3",
+  "open4",
+  "place1",
+  "place2",
+  "text1",
+  "text2",
+  "text3",
+  "text4",
+  "text5",
+  "turn",
+  "tw1",
+  "tw2",
+  "tw3",
+  "tw4",
+  "cf1",
+  "cf2",
+  "cf3",
+  "cf4",
+  "cf5",
+  "cf6",
+  "cf7",
+  "cf8",
+  "tr1",
+  "tr2",
+  "tr3",
+  "tr4",
+  "back1",
+  "back2",
+  "back3",
+  "back4",
+  "back5",
+  "idea1",
+  "idea2",
+  "idea3",
+  "idea4",
+  "idea5",
+  "idea6",
+  "idea7",
+  "idea8",
+  "idea9",
+  "idea10",
+  "idea11",
+  "idea12",
+  "idea13",
+  "idea14",
+  "close1",
+  "close2",
+  "close3",
+  "close4"
+ ],
+ "timing": [
+  [
+   0.8,
+   1.61
+  ],
+  [
+   2.16,
+   8.67
+  ],
+  [
+   9.22,
+   16.03
+  ],
+  [
+   16.58,
+   20.3
+  ],
+  [
+   23.15,
+   28.09
+  ],
+  [
+   28.64,
+   32.13
+  ],
+  [
+   32.68,
+   39.1
+  ],
+  [
+   39.65,
+   47.32
+  ],
+  [
+   47.87,
+   51.18
+  ],
+  [
+   51.73,
+   55.04
+  ],
+  [
+   55.59,
+   60.11
+  ],
+  [
+   60.66,
+   67.61
+  ],
+  [
+   71.16,
+   77.65
+  ],
+  [
+   78.2,
+   84.12
+  ],
+  [
+   84.67,
+   89.88
+  ],
+  [
+   90.43,
+   98.45
+  ],
+  [
+   99.0,
+   101.19
+  ],
+  [
+   101.74,
+   104.49
+  ],
+  [
+   105.04,
+   111.87
+  ],
+  [
+   112.42,
+   117.38
+  ],
+  [
+   117.93,
+   122.6
+  ],
+  [
+   123.15,
+   128.88
+  ],
+  [
+   129.43,
+   138.11
+  ],
+  [
+   138.66,
+   143.54
+  ],
+  [
+   144.09,
+   144.99
+  ],
+  [
+   145.54,
+   150.22
+  ],
+  [
+   150.77,
+   154.49
+  ],
+  [
+   155.04,
+   160.56
+  ],
+  [
+   161.11,
+   163.82
+  ],
+  [
+   164.37,
+   169.49
+  ],
+  [
+   170.04,
+   173.97
+  ],
+  [
+   174.52,
+   177.89
+  ],
+  [
+   178.44,
+   181.15
+  ],
+  [
+   182.9,
+   184.84
+  ],
+  [
+   185.39,
+   192.57
+  ],
+  [
+   193.12,
+   197.21
+  ],
+  [
+   197.76,
+   202.13
+  ],
+  [
+   202.68,
+   205.22
+  ],
+  [
+   205.77,
+   213.18
+  ],
+  [
+   214.23,
+   216.06
+  ],
+  [
+   216.61,
+   219.71
+  ],
+  [
+   220.26,
+   223.05
+  ],
+  [
+   223.6,
+   228.9
+  ],
+  [
+   229.95,
+   237.06
+  ],
+  [
+   237.61,
+   243.93
+  ],
+  [
+   244.48,
+   250.64
+  ],
+  [
+   251.19,
+   256.78
+  ],
+  [
+   257.33,
+   258.45
+  ],
+  [
+   259.0,
+   264.95
+  ],
+  [
+   265.5,
+   270.69
+  ],
+  [
+   271.24,
+   273.97
+  ]
+ ],
+ "T": 277.17
+}
