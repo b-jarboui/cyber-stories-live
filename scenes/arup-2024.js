@@ -1,9 +1,10 @@
 // arup-2024 "The Meeting Where Everyone Was Fake", film form "The meeting". Facts: lessons/arup-2024/facts.md.
 // Browser version of lessons/arup-2024/scene.py (same beats, same times).
 import { money } from '../arabic.js';
-import { kit } from '../kit.js';
+import { kit, trackItems } from '../kit.js';
 
 export default function (K) {
+  const tracked = trackItems(K);
   const X = kit(K);
   const { S, E, dur, P, VW, VH, COL, merc, el, to, set, fadeIn, fadeOut, cam, pin, arc, coin, tile, talk, glitch, meeting, cover, dip, art } = K;
   const HK = merc(114.17, 22.32), LN = merc(-0.13, 51.5);
@@ -49,8 +50,9 @@ export default function (K) {
   fadeIn(usd, S('open2') + 0.3, 0.7, { shift: [0, 0.15] });
   W(S('open3'));
   const tTop = go(0.8), TOPV = P(2.9, 5.0);
-  to(num, tTop, 0.8, { s: 0.55, v: TOPV });
-  to(usd, tTop, 0.8, { s: 0.55, v: TOPV - P(1.3, 1.0) * 0.55 });
+  const SS = K.rtl && K.portrait ? 1 : 0.55;
+  to(num, tTop, 0.8, { s: SS, v: TOPV });
+  to(usd, tTop, 0.8, { s: SS, v: TOPV - P(1.3, 1.0) * SS });
   const m0 = call('Video call', 0, -P(0.4, 0.9), { z: 31 });
   set(m0.it, 0, { o: 0 }); fadeIn(m0.it, go(0.6), 0.6, { scale: 0.92 });
   const g0 = S('open4') + dur('open4') * 0.45;
@@ -113,7 +115,7 @@ export default function (K) {
   cam(t, 2.0, ...V_STAGE);
   [hkPin, labHK, lnPin, labLN1, tie].forEach(x => fadeOut(x, t, 0.8));
   set(office, t, { o: 0, s: 0.05 }); to(office, t, 2.0, { o: 1, s: 1 });
-  const tag = el(`<div class="col"><span class="hd" style="font-size:12px;color:${COL.gold}">Hong Kong</span><span class="hd" style="font-size:16px">Finance office</span></div>`,
+  const tag = el(`<div class="col" style=""><span class="hd" style="font-size:12px;color:${COL.gold}">Hong Kong</span><span class="hd" style="font-size:16px">Finance office</span></div>`,
     { u: -VW / 2 + 0.4, v: VH / 2 - P(0.4, 0.75), anchor: 'tl', cls: 'chip', z: 16 });
   fadeIn(tag, go(0.3), 0.3);
   const WIN = P([3.55, 0.2], [0.0, -2.1]), WIN_W = P(6.3, 7.2);
@@ -138,7 +140,7 @@ export default function (K) {
   W(S('mail2') + 0.2); to(mail, go(0.5), 0.5, { sub: 1 });
   for (let j = 0; j < 4; j++) to(mail, go(0.3), 0.3, { ['l' + j]: 1 });
   to(mail, go(0.2), 0.2, { note: 1 });
-  const doubt = el('Is this a trick?', { u: HEAD[0] + P(-0.43, 0.43), v: HEAD[1] + P(0.85, 0.3), anchor: P('bl', 'br'), cls: 'bub paper' + P('', ' r'), z: 17,
+  const doubt = el('Is this a trick?', { u: HEAD[0] + P(-0.43, 0.43), v: HEAD[1] + P(0.85, K.rtl ? -0.7 : 0.3), anchor: P('bl', 'br'), cls: 'bub paper' + P('', ' r'), z: 17,
     style: `border-color:${COL.red};font-size:${P(18, 16)}px` });
   W(S('mail3') + dur('mail3') * 0.35); t = go(0.5); fadeIn(doubt, t, 0.5, { scale: 0.8 }); office.pose(t + 0.25, 3);
 
@@ -152,8 +154,8 @@ export default function (K) {
   W(S('vid2') + 0.5); to(m1.tiles[0], go(0.5), 0.5, { ring: 1 });
   const ok = (s) => `<span class="lbl ui" style="font-size:15px">${check(COL.green)}${s}</span>`;
   const okV = m1.bottom - P(0.45, 0.55);
-  const ok1 = el(ok('Looks real'), { u: P(-1.3, -1.6), v: okV, cls: 'chip small s-green', z: 34 });
-  const ok2 = el(ok('Sounds real'), { u: P(1.3, 1.6), v: okV, cls: 'chip small s-green', z: 34 });
+  const ok1 = el(ok('Looks real'), { u: P(-1.3, K.rtl ? 0 : -1.6), v: okV, cls: 'chip small s-green', z: 34 });
+  const ok2 = el(ok('Sounds real'), { u: P(1.3, K.rtl ? 0 : 1.6), v: K.rtl && K.portrait ? okV - 0.95 : okV, cls: 'chip small s-green', z: 34 });
   W(S('vid3') + 0.2); t = go(0.4); fadeIn(ok1, t, 0.4, { scale: 0.8 }); to(m1.tiles[0], t, 0.4, { ring: 0 });
   W(S('vid3') + dur('vid3') * 0.55); fadeIn(ok2, go(0.4), 0.4, { scale: 0.8 });
   W(S('vid4') + 0.1); t = go(0.5); fadeOut(doubt, t, 0.5, { scale: 0.6 }); office.pose(t + 0.25, 1);
@@ -191,13 +193,13 @@ export default function (K) {
   const srcPin = pin(HK, COL.teal), labSrc = label(HK, '', 'DOWN', 's-teal');   // (not shown in this version)
   const pdim = cover(1, 24);
   const rowsA = Array.from({ length: NPAY }, (_, i) => K.rtl ? [`دفعة ${i + 1}`, `حساب ${i % 5 + 1} · هونغ كونغ`] : [`Payment ${i + 1}`, `Account ${i % 5 + 1} · Hong Kong`]);
-  const bk = X.bank({ cols: ['Payment', 'To'], rows: rowsA, u: P(2.75, 0), v: P(-0.25, -2.35), w: P(7.3, 7.4), z: 30, show: K.rtl && K.portrait ? 3 : 6,
-    top: k => `<span class="num" style="font-size:44px;color:#b45309">${k}</span><span class="hd" style="font-size:13px;color:#6b7785;line-height:1.4">${K.rtl ? 'من ١٥ دفعة<br>إلى ٥ حسابات مصرفية في هونغ كونغ' : 'of 15 payments<br>to 5 bank accounts in Hong Kong'}</span>` });
+  const bk = X.bank({ cols: ['Payment', 'To'], rows: rowsA, u: P(2.75, 0), v: P(-0.25, K.rtl ? -0.8 : -2.35), w: P(7.3, 7.4), z: 30, show: K.rtl && K.portrait ? 3 : 6,
+    top: k => `<span class="num" style="font-size:44px;color:#b45309">${k}</span><span class="hd" style="font-size:13px;color:#6b7785;line-height:1.4">${K.rtl ? 'من 15 دفعة<br>إلى 5 حسابات مصرفية في هونغ كونغ' : 'of 15 payments<br>to 5 bank accounts in Hong Kong'}</span>` });
   t = go(0.6); to(pdim, t, 0.6, { o: 0.45 }); fadeIn(bk, t, 0.6, { shift: [0, 0.2] });
   const tPay = Math.max(now, S('act2') + 0.3), rt = Math.max(2.5, S('act3') - tPay - 0.2);
   to(bk, tPay, rt, { n: NPAY }, 'linear');
   const busy = el(`<div class="lbl" style="gap:18px">${svgEnv(40, COL.ice)}${svgPhone(46, COL.ice)}${svgMon(46)}<span class="ui" style="font-size:${P(17, 22)}px;white-space:normal;width:${P(300, 420)}px">More emails, messages and one-to-one video calls</span></div>`,
-    { u: P(2.75, 0), v: P(3.35, K.rtl ? -5.95 : -5.6), cls: 'chip s-ice', z: 31 });
+    { u: P(2.75, 0), v: P(3.35, K.rtl ? -5.55 : -5.6), cls: 'chip s-ice', z: 31 });
   W(S('act3') + 0.3); fadeIn(busy, go(0.6), 0.6, { shift: [0, 0.15] });
   const veil = cover(1, 44);
   const big = el(fmt(TOTAL), { u: 0, v: P(0.4, 0.6), cls: 'num', z: 45, style: `font-size:${K.rtl ? P(69, 42) : P(81, 47)}px;color:${COL.gold}` });
@@ -241,7 +243,7 @@ export default function (K) {
   [vidsT, ...vids].forEach((x, i) => fadeIn(x, t + i * 0.25, 0.5, { shift: [0, 0.2] }));
   const strip = el(`<div class="col" style="align-items:center;gap:22px"><div class="lbl" style="gap:8px">${'<i style="display:block;width:90px;height:60px;border:2px solid #eef2f7;border-radius:5px;background:#1b2738"></i>'.repeat(6)}</div>` +
     `<span class="lbl hd" style="font-size:14px"><i style="display:block;width:20px;height:20px;border-radius:50%;background:${COL.red}"></i>Recorded before the call</span></div>`,
-    { u: 0, v: P(-0.4, -0.6), z: 34, s: P(1.4, 1.15) });
+    { u: 0, v: P(-0.4, K.rtl ? -2.4 : -0.6), z: 34, s: P(1.4, 1.15) });
   W(S('rev6') + 0.2); t = go(0.6); [vidsT, ...vids].forEach(x => fadeOut(x, t, 0.5)); fadeIn(strip, t + 0.1, 0.6, { shift: [-0.5, 0] });
   go(0.4);
 
@@ -455,4 +457,5 @@ export default function (K) {
     { u: 0, v: 0, z: 30 });
   t = go(0.4); words.forEach(w => fadeOut(w, t, 0.4));
   fadeIn(endc, go(0.7), 0.7, { shift: [0, 0.1] });
+  X.floorText(tracked);   // Arabic phone: only the truly tiny texts are raised
 }

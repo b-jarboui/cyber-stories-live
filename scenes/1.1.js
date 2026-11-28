@@ -1,9 +1,10 @@
 // 1.1 "The New Bank Account": UC San Diego, 2018 (facts: lessons/1.1/facts.md, US Department of Justice, 1 August 2019).
 // Browser version of lessons/1.1/scene.py, plus the one-minute concept part "The idea behind it".
 import { arDate, reflex } from '../arabic.js';
-import { kit } from '../kit.js';
+import { kit, trackItems } from '../kit.js';
 
 export default function (K) {
+  const tracked = trackItems(K);
   const { S, E, dur, P, VW, VH, COL, merc, el, to, set, fadeIn, fadeOut, cam, pin, arc, coin, region, swingArc, follow, arcPath,
     tile, talk, glitch, cover, dip, art } = K;
   const X = kit(K), { W, go, fmt, hud, label, mlab, dateCard, backdrop, svgEnv, svgPhone, svgMon, svgBld, check, cross } = X;
@@ -33,7 +34,7 @@ export default function (K) {
   const env = el(svgEnv(P(170, 140)), { u: 0, v: P(-1.0, -1.6), z: 30 });
   const one = el('<i class="em" style="color:#eef2f7">One email was enough.</i>', { u: 0, v: P(-2.55, -3.2), z: 30, style: `font-size:${P(28, 22)}px` });
   W(S('open3')); t = go(0.9);
-  to(num, t, 0.9, { s: 0.5, v: NUM_V + P(1.75, 2.6), o: 0.6 }); to(cap, t, 0.9, { s: 0.5, v: NUM_V - P(1.75, 1.3) * 0.5 + P(1.75, 2.6), o: 0.6 });
+    to(num, t, 0.9, { s: K.rtl && K.portrait ? 1 : 0.5, v: NUM_V + P(1.75, 2.6), o: 0.6 }); to(cap, t, 0.9, { s: K.rtl && K.portrait ? 1 : 0.5, v: NUM_V - P(1.75, 1.3) * 0.5 + P(1.75, 2.6), o: 0.6 });
   W(S('open3') + 2.1); fadeIn(env, go(0.5), 0.5, { scale: 0.5 });
   fadeIn(one, go(0.5), 0.5, { shift: [0, 0.12] });
   const tc = el(`<div class="col center" style="align-items:center;gap:18px"><span class="chip small f-gold hd" style="font-size:15px">A true story</span>` +
@@ -135,7 +136,7 @@ export default function (K) {
   W(Math.max(X.now + 0.5, E('act1') - 0.2)); t = go(1.9);
   cam(t, 1.9, ...V_USA); [M1, trust, form, day2].forEach(x => fadeOut(x, t, 0.8)); to(off, t, 1.1, { o: 0, s: 0.05 }, 'in');
   fadeIn(sdP2, t, 1.9); fadeIn(txP2, t, 1.9);
-  const labU = label(SD, mlab('The university', 16), P('DL', 'DOWN'), 's-teal'), labD = label(TX, mlab('Dell', 16), P('DR', 'DOWN'), 's-teal');
+  const labU = label(SD, mlab('The university', 16), K.rtl && K.portrait ? 'UP' : P('DL', 'DOWN'), 's-teal'), labD = label(TX, mlab('Dell', 16), K.rtl && K.portrait ? 'DOWN' : P('DR', 'DOWN'), 's-teal');
   const swing = swingArc(SD, TX, MN, { color0: COL.teal, color1: COL.gold });
   t = go(0.3); fadeIn(labU, t, 0.3); fadeIn(labD, t, 0.3); set(swing, t, { o: 1 });
   const mnPin = pin(MN, COL.gold), labMN = label(MN, `<span class="hd" style="font-size:13px;color:${COL.gold}">The new account</span>`, 'LEFT', 's-gold');
@@ -156,7 +157,7 @@ export default function (K) {
     fn: (tt, st, n) => { const d = new Date(Date.UTC(2018, 7, 8) + Math.round(35 * Math.min(1, uAt(tt))) * 864e5); n.querySelector('.dd').textContent = dstr(d); } });
   const cnt = hud(`<div class="lbl" style="gap:40px;align-items:flex-start"><div class="col"><span class="hd" style="font-size:11px;color:${COL.muted}">payments</span><span class="num n1" style="font-size:${P(34, 30)}px">0</span></div>` +
     `<div class="col"><span class="hd" style="font-size:11px;color:${COL.muted}">sent</span><span class="num n2" style="font-size:${P(34, 30)}px;color:${COL.gold}">$0</span></div></div>`,
-    P('UL', 'DL'), { dy: P(1.05, 0), fn: (tt, st, n) => { n.querySelector('.n1').textContent = arrived(tt); n.querySelector('.n2').textContent = fmt(TOTAL * frac(tt)); } });
+    K.rtl ? 'UL' : P('UL', 'DL'), { dy: P(1.05, K.rtl ? 1.7 : 0), fn: (tt, st, n) => { n.querySelector('.n1').textContent = arrived(tt); n.querySelector('.n2').textContent = fmt(TOTAL * frac(tt)); } });
   // the bank screen: every payment that leaves for "the new account" (the map stays behind, dimmed)
   const pdim = cover(1, 24);
   const bk = X.bank({ title: 'University bank · Payments to Dell', cols: ['Date', 'To'], show: P(5, 6),
@@ -209,7 +210,7 @@ export default function (K) {
   W(S('end1') - 0.5); t = go(0.35) + 0.35; go(0.35);
   dip(t, ...V_USA);
   hideAt([sent, mailIc, ghost, back1, kePin, labKE, reg.kenya], t);
-  const tot = hud(`<span class="lbl" style="gap:22px"><span class="num" style="font-size:${P(22, 19)}px">28 payments</span><span class="num" style="font-size:${P(22, 19)}px;color:${COL.gold}">${fmt(TOTAL)}</span></span>`, P('UR', 'DL'));
+  const tot = hud(`<span class="lbl" style="gap:22px"><span class="num" style="font-size:${P(22, 19)}px">28 payments</span><span class="num" style="font-size:${P(22, 19)}px;color:${COL.gold}">${fmt(TOTAL)}</span></span>`, K.rtl ? 'UR' : P('UR', 'DL'));
   set(tot, t, { o: 1 });
   const mid = mPath.pts[Math.round(mPath.pts.length * 0.22)];
   const bar = el(cross(COL.red, 34), { world: mid, z: 13 });
@@ -310,7 +311,7 @@ export default function (K) {
   hideAt([back, M2, s4, s4c], t);
   const sdP3 = pin(SD, COL.teal), txP3 = pin(TX, COL.teal), mnP3 = pin(MN, COL.red);
   const swing2 = swingArc(SD, TX, MN, { color0: COL.teal, color1: COL.red }); set(swing2, 0, { m: 1 });
-  const labU3 = label(SD, mlab('The university', 16), P('DL', 'DOWN'), 's-teal'), labD3 = label(TX, mlab('Dell', 16), P('DR', 'DOWN'), 's-teal');
+  const labU3 = label(SD, mlab('The university', 16), K.rtl && K.portrait ? 'UP' : P('DL', 'DOWN'), 's-teal'), labD3 = label(TX, mlab('Dell', 16), K.rtl && K.portrait ? 'DOWN' : P('DR', 'DOWN'), 's-teal');
   const regMN3 = region('minnesota', COL.red);
   [sdP3, txP3, mnP3, swing2, labU3, labD3].forEach(x => set(x, t, { o: 1 })); set(regMN3, t, { o: 0.9, f: 0.12 });
   const imag = P(hud(`<span class="hd" style="font-size:15px">Imagine</span>`, 'UR', { cls: 'chip small f-green' }),
@@ -471,4 +472,5 @@ export default function (K) {
     { u: 0, v: 0, z: 30 });
   t = go(0.4); [clk, l1, l2, l3].forEach(x => fadeOut(x, t, 0.4));
   fadeIn(endc, go(0.7), 0.7, { shift: [0, 0.1] });
+  X.floorText(tracked);   // Arabic phone: only the truly tiny texts are raised
 }
