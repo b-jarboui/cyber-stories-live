@@ -1,0 +1,424 @@
+{
+ "id": "hse-2021",
+ "title": "Eight Quiet Weeks",
+ "kicker": "A TRUE STORY",
+ "chapters": [
+  [
+   "The number",
+   "open1"
+  ],
+  [
+   "An ordinary March",
+   "place1"
+  ],
+  [
+   "The calendar",
+   "wk1"
+  ],
+  [
+   "May",
+   "wk4"
+  ],
+  [
+   "Your turn",
+   "turn"
+  ],
+  [
+   "Friday morning",
+   "f1"
+  ],
+  [
+   "How it ended",
+   "e1"
+  ],
+  [
+   "The review",
+   "t1"
+  ],
+  [
+   "Go back",
+   "b1"
+  ],
+  [
+   "The idea behind it",
+   "idea1"
+  ],
+  [
+   "Remember",
+   "close1"
+  ]
+ ],
+ "q1": {
+  "after": "turn",
+  "reveal": "f1",
+  "ask": "A warning says dangerous tools are on the computers. Some people say the risk is low. What would you do?",
+  "choices": [
+   {
+    "text": "Run a scan, see nothing wrong, and carry on.",
+    "outcome": "This is close to what the HSE did. Scans were run, but the attacker stayed inside."
+   },
+   {
+    "text": "Decide that the hospital that warned us must be the problem.",
+    "outcome": "This is what the HSE wrongly decided. The danger was inside the HSE."
+   },
+   {
+    "text": "Tell the security team, ask for outside experts, and keep telling until someone acts.",
+    "outcome": "This is the safe move. The Department of Health did something like it on the thirteenth of May, and most of its systems were saved."
+   }
+  ]
+ },
+ "q2": {
+  "label": "Now you",
+  "situation": "You work in an office. An email arrives from a name you do not know, with a spreadsheet called \"invoice\". You were not expecting any invoice.",
+  "ask": "What do you do?",
+  "choices": [
+   {
+    "text": "Open it quickly, to see what it is.",
+    "ok": false,
+    "why": "Opening the file is what can let the harmful software in. Think before you open."
+   },
+   {
+    "text": "Forward it to my team, so someone else can look.",
+    "ok": false,
+    "why": "This spreads the risk to more people. Tell the security team, not everyone."
+   },
+   {
+    "text": "Do not open it. Ask the sender another way, and tell the security team.",
+    "ok": true,
+    "why": "Yes. Think before you open, check another way, and tell someone."
+   }
+  ]
+ },
+ "rule": "An unexpected file? Think before you open it. A warning? Tell someone, and keep telling until someone acts.",
+ "source": {
+  "case": "Health Service Executive (HSE), Ireland, 2021",
+  "by": "PwC, Conti cyber attack on the HSE: Independent post incident review, 3 December 2021; Office of the Comptroller and Auditor General, Report on the Accounts of the Public Services 2021, chapter 12",
+  "url": "https://about.hse.ie/publications/conti-cyber-attack-on-the-hse-independent-post-incident-review/",
+  "note": "The email, the calendar and the office scenes are rebuilt for this lesson. The wording of the real email was not published. The warning messages are rebuilt from the review. The two safe moves at the end are imagined: they show what you can do."
+ },
+ "sentences": [
+  "Eight weeks.",
+  "That is how long a criminal group hid inside Ireland's health service computers.",
+  "Then, one Friday morning, hospitals across Ireland lost their computers.",
+  "This is a true story.",
+  "Ireland, March two thousand twenty-one.",
+  "The health service, the HSE, cares for about five million people, with fifty-four big hospitals.",
+  "On Tuesday the sixteenth of March, an email arrives for one office worker.",
+  "It is a fake email, with an Excel file attached.",
+  "Four times since December, the same worker got a fake email like it. Nothing happened.",
+  "On Thursday the eighteenth, the worker opens the file.",
+  "The file hides harmful software. The computer is infected, and the calendar starts to turn.",
+  "On the thirty-first of March, the antivirus, a program that hunts harmful software, raises a warning.",
+  "But nobody properly looks into it.",
+  "On the seventh of May, six central computers raise warnings. Again, nobody acts properly.",
+  "On the tenth of May, a hospital asks its security company if it should worry. The answer: the risk is low.",
+  "On the twelfth, the security software company emails the HSE: threat not handled.",
+  "That evening, a hospital warns the HSE: our network was broken into, and it seems to come from you.",
+  "The HSE wrongly decides the hospital is the problem.",
+  "No outside experts are called.",
+  "Now stop. A warning says dangerous tools are on your computers. What would you do?",
+  "On Friday the fourteenth of May, at about one in the morning, the attacker starts ransomware.",
+  "Ransomware locks computer files so nobody can use them.",
+  "At ten to three, hospitals start calling the national help desk: systems are down.",
+  "The HSE switches off its systems. Email and phones are gone.",
+  "Staff go back to pen and paper.",
+  "Thirty-one of fifty-four hospitals cancel some services. Cancer treatment with radiation stops at five centres.",
+  "But on the thirteenth of May, the Department of Health got a warning too. It called the country's cyber experts that same day.",
+  "Most of its systems were saved.",
+  "One report says the attacker demanded almost twenty million dollars. The HSE did not pay.",
+  "Getting back to normal took more than four months.",
+  "In two thousand twenty-one alone, the HSE spent about fifty-one million euros on the attack. The full cost is not known.",
+  "An independent review looked mostly at what happened after the file was opened.",
+  "It named the organisation's weak points: too little cyber expertise, and no clear plan for warnings.",
+  "For eight weeks, warnings were missed, and one opened file became an attack on the whole health service.",
+  "Now imagine we could go back to the sixteenth of March.",
+  "This time the worker stops, thinks, and tells the security team before opening the file.",
+  "Now imagine the thirteenth of May, and a hospital warns the HSE again.",
+  "This time, someone tells the security team, and keeps telling until someone acts.",
+  "Now, the idea behind this story.",
+  "This attack is called ransomware: harmful software that locks an organisation's files, and then asks for money.",
+  "It often starts small: one email, one file, one click.",
+  "Then the attacker hides, sometimes for weeks, and quietly spreads to more computers.",
+  "When they are ready, they lock everything at once, and ask for a ransom, a payment to unlock it.",
+  "Many groups also steal copies of the files, and threaten to publish them.",
+  "In twenty twenty-four, health care reported more ransomware to the FBI than any other part of the country's vital services.",
+  "The warning signs: an email you did not expect, with a file to open, or a button asking you to enable content.",
+  "And later, security warnings about strange tools on the computers.",
+  "The defence: do not open files you did not expect. Ask first.",
+  "Treat every security warning as real, until someone has checked it.",
+  "And keep paper plans ready, so that care can go on without computers.",
+  "Remember two things: think before you open a file you did not expect.",
+  "And when a warning appears, tell someone, and keep telling until someone acts.",
+  "Stop. Check another way. Tell someone."
+ ],
+ "ids": [
+  "open1",
+  "open2",
+  "open3",
+  "open4",
+  "place1",
+  "place2",
+  "mail1",
+  "mail2",
+  "mail3",
+  "mail4",
+  "wk1",
+  "wk2",
+  "wk3",
+  "wk4",
+  "wk5",
+  "wk6",
+  "wk7",
+  "wk8",
+  "wk9",
+  "turn",
+  "f1",
+  "f2",
+  "f3",
+  "f4",
+  "f5",
+  "f6",
+  "c1",
+  "c2",
+  "e1",
+  "e2",
+  "e3",
+  "t1",
+  "t2",
+  "t3",
+  "b1",
+  "b2",
+  "b3",
+  "b4",
+  "idea1",
+  "idea2",
+  "idea3",
+  "idea4",
+  "idea5",
+  "idea6",
+  "idea7",
+  "idea8",
+  "idea9",
+  "idea10",
+  "idea11",
+  "idea12",
+  "close1",
+  "close2",
+  "close3"
+ ],
+ "timing": [
+  [
+   0.8,
+   1.54
+  ],
+  [
+   2.09,
+   6.91
+  ],
+  [
+   7.46,
+   12.39
+  ],
+  [
+   12.94,
+   14.35
+  ],
+  [
+   17.2,
+   19.81
+  ],
+  [
+   20.36,
+   27.16
+  ],
+  [
+   27.71,
+   32.66
+  ],
+  [
+   33.21,
+   36.29
+  ],
+  [
+   36.84,
+   41.89
+  ],
+  [
+   42.44,
+   45.88
+  ],
+  [
+   46.43,
+   52.14
+  ],
+  [
+   52.69,
+   59.63
+  ],
+  [
+   60.18,
+   61.96
+  ],
+  [
+   62.51,
+   69.07
+  ],
+  [
+   69.62,
+   76.88
+  ],
+  [
+   77.43,
+   83.36
+  ],
+  [
+   83.91,
+   90.58
+  ],
+  [
+   91.13,
+   94.9
+  ],
+  [
+   95.45,
+   97.0
+  ],
+  [
+   97.55,
+   102.84
+  ],
+  [
+   106.39,
+   112.54
+  ],
+  [
+   113.09,
+   116.41
+  ],
+  [
+   116.96,
+   122.45
+  ],
+  [
+   123.0,
+   127.15
+  ],
+  [
+   127.7,
+   129.33
+  ],
+  [
+   129.88,
+   137.93
+  ],
+  [
+   138.48,
+   145.35
+  ],
+  [
+   145.9,
+   147.74
+  ],
+  [
+   148.69,
+   155.14
+  ],
+  [
+   155.69,
+   158.44
+  ],
+  [
+   158.99,
+   166.78
+  ],
+  [
+   167.33,
+   172.06
+  ],
+  [
+   172.61,
+   179.19
+  ],
+  [
+   179.74,
+   185.78
+  ],
+  [
+   186.33,
+   189.67
+  ],
+  [
+   190.22,
+   195.06
+  ],
+  [
+   195.61,
+   200.6
+  ],
+  [
+   201.15,
+   206.98
+  ],
+  [
+   208.73,
+   210.67
+  ],
+  [
+   211.22,
+   218.14
+  ],
+  [
+   218.69,
+   222.62
+  ],
+  [
+   223.17,
+   229.0
+  ],
+  [
+   229.55,
+   235.81
+  ],
+  [
+   236.36,
+   241.17
+  ],
+  [
+   241.72,
+   249.68
+  ],
+  [
+   250.23,
+   257.75
+  ],
+  [
+   258.3,
+   262.55
+  ],
+  [
+   263.1,
+   267.32
+  ],
+  [
+   267.87,
+   272.18
+  ],
+  [
+   272.73,
+   277.28
+  ],
+  [
+   277.83,
+   281.88
+  ],
+  [
+   282.43,
+   287.52
+  ],
+  [
+   288.07,
+   290.8
+  ]
+ ],
+ "T": 294.0
+}

@@ -1,0 +1,432 @@
+{
+ "id": "reddit-2023",
+ "title": "The Mistake That Was Reported",
+ "kicker": "A TRUE STORY",
+ "chapters": [
+  [
+   "One mistake",
+   "open1"
+  ],
+  [
+   "A Sunday evening",
+   "place1"
+  ],
+  [
+   "The messages",
+   "mail1"
+  ],
+  [
+   "Your turn",
+   "turn"
+  ],
+  [
+   "The report",
+   "act1"
+  ],
+  [
+   "What was reached",
+   "rev1"
+  ],
+  [
+   "How it ended",
+   "end1"
+  ],
+  [
+   "The trick",
+   "trick1"
+  ],
+  [
+   "Imagine",
+   "back1"
+  ],
+  [
+   "The idea behind it",
+   "idea1"
+  ],
+  [
+   "Remember",
+   "close1"
+  ]
+ ],
+ "q1": {
+  "after": "turn",
+  "reveal": "trick1",
+  "ask": "You have just typed your password into a page, and something feels wrong. What would you do?",
+  "choices": [
+   {
+    "text": "Say nothing. Maybe it was nothing.",
+    "outcome": "Nobody at the company would know. And the attacker could use your details for longer."
+   },
+   {
+    "text": "Change my password, and tell nobody.",
+    "outcome": "A new password helps. But the security team still does not know, so they cannot look for the attacker."
+   },
+   {
+    "text": "Tell the security team now.",
+    "outcome": "This is what the employee did. The team removed the attacker's access and began to find out what had happened."
+   }
+  ]
+ },
+ "q2": {
+  "label": "Now you",
+  "situation": "A message says: \"Your work account will close today. Sign in here to keep it.\" It has a link. You are not sure.",
+  "ask": "What do you do?",
+  "choices": [
+   {
+    "text": "Sign in quickly, so the account does not close.",
+    "ok": false,
+    "why": "The link may lead to a copy of the real page. Anything you type goes to the sender."
+   },
+   {
+    "text": "Close the message and forget it.",
+    "ok": false,
+    "why": "You stay safe, but your colleagues may get the same message. Nobody can warn them."
+   },
+   {
+    "text": "Do not use the link. Open the sign-in page the usual way, and tell the IT team about the message.",
+    "ok": true,
+    "why": "Yes. You checked another way, and you told someone."
+   }
+  ]
+ },
+ "rule": "A surprise sign-in message? Do not use its link. Check another way, and tell someone.",
+ "source": {
+  "case": "Reddit, February 2023",
+  "by": "Reddit's chief technology officer, 9 February 2023, as quoted by The Register, TechCrunch, BleepingComputer, Malwarebytes and KnowBe4",
+  "url": "https://www.theregister.com/2023/02/10/reddit_security_incident/",
+  "note": "The company notice itself could not be opened when the facts were gathered, so every fact comes from news reports that quote it. The company notice must be re-read in a browser before the film is produced. The wording of the messages is not known and is not shown. The scene of the employee and the security team is rebuilt. The rewind at the end is imagined: it shows what you can do.",
+  "concept": "CISA fact sheet 'Implementing Phishing-Resistant MFA', October 2022.",
+  "checked_2026_11_28": "Reddit's own post could not be opened (reddit.com blocked for the tools); core facts checked in BleepingComputer, Duo Decipher and Sophos coverage of the post."
+ },
+ "sentences": [
+  "One employee typed a password into a fake page.",
+  "Then that person told the company, soon after.",
+  "It happened at Reddit, in February two thousand twenty-three.",
+  "This is a true story.",
+  "Sunday, the fifth of February. Late in the evening.",
+  "Reddit staff reach the company's inside network, called the intranet, through one sign-in page.",
+  "You type your password, then a short code as a second check.",
+  "That evening, Reddit says, a clever phishing attack targeted its employees.",
+  "Phishing is a trick to make you give away secrets, like passwords and codes.",
+  "The messages sounded believable, and they led to a website.",
+  "The website looked like Reddit's own sign-in page, but it was a copy.",
+  "One employee typed in their details.",
+  "Now stop. Imagine you are that employee, and something feels wrong. What would you do?",
+  "Here is what really happened.",
+  "The employee told the security team.",
+  "Reddit says the employee told them soon after being tricked.",
+  "The security team answered quickly.",
+  "They removed the intruder's access and began to find out what had happened.",
+  "But the attacker had already got in.",
+  "With one employee's password, the attacker reached some inside documents and some computer code.",
+  "Code is the set of instructions that makes a website work.",
+  "The attacker also reached some inside work screens and business tools.",
+  "Some contact details were reached too, of company contacts and hundreds of past and present staff.",
+  "So was some information about companies that pay for ads on Reddit.",
+  "Reddit found no sign that its users' passwords or accounts were reached.",
+  "So the story is not perfect: the attacker still reached some inside files.",
+  "Four days later, Reddit's top technology boss told everyone what had happened.",
+  "Someone online asked if anyone was fired. He said he saw it as paying for one employee's safety lessons.",
+  "One report says Reddit did not fire the employee.",
+  "So what was the trick?",
+  "The attackers copied a page the staff already trust: the company's own sign-in page.",
+  "A fake page can look exactly right.",
+  "The technology boss said people are often the weakest part of the security chain.",
+  "But Reddit says the employee reported it themselves.",
+  "Now imagine we could go back, to that Sunday evening.",
+  "The same message arrives, but the employee stops before typing anything.",
+  "They do not use the link. They ask the security team first.",
+  "Did you send this message?",
+  "No. Please do not use the link. Send it to us.",
+  "Now, the idea behind this story.",
+  "This was phishing that steals the password and the code together, in real time.",
+  "The fake page passes what you type to the attacker at once. So the code still works for a few seconds.",
+  "That is why a code sent by text or by an app can be stolen.",
+  "In twenty twenty-two, America's cyber defence agency, CISA, advised checks that resist phishing, like security keys. They only work on the real site.",
+  "The other half of the idea is about people.",
+  "Anyone can be tricked once. What matters is what happens next.",
+  "Every minute counts. The sooner a mistake is reported, the less the attacker can reach.",
+  "That is why good companies do not punish people who report quickly.",
+  "The warning signs: a sign-in link in a message, an address that is almost right, and a feeling that something was off.",
+  "The defence: open sign-in pages yourself, never from a link in a message.",
+  "And if you already typed something, tell the security team at once. No shame. Just speed.",
+  "So remember this story.",
+  "If you typed something into a page and it feels wrong, tell the security team right away.",
+  "Stop. Check another way. Tell someone."
+ ],
+ "ids": [
+  "open1",
+  "open2",
+  "open3",
+  "open4",
+  "place1",
+  "place2",
+  "place3",
+  "mail1",
+  "mail2",
+  "mail3",
+  "mail4",
+  "mail5",
+  "turn",
+  "act1",
+  "act2",
+  "act3",
+  "act4",
+  "act5",
+  "rev1",
+  "rev2",
+  "rev3",
+  "rev4",
+  "rev5",
+  "rev6",
+  "rev7",
+  "rev8",
+  "end1",
+  "end2",
+  "end3",
+  "trick1",
+  "trick2",
+  "trick3",
+  "trick4",
+  "trick5",
+  "back1",
+  "back2",
+  "back3",
+  "back4",
+  "back5",
+  "idea1",
+  "idea2",
+  "idea3",
+  "idea4",
+  "idea5",
+  "idea6",
+  "idea7",
+  "idea8",
+  "idea9",
+  "idea10",
+  "idea11",
+  "idea12",
+  "close1",
+  "close2",
+  "close3"
+ ],
+ "timing": [
+  [
+   0.8,
+   3.96
+  ],
+  [
+   4.51,
+   7.12
+  ],
+  [
+   7.67,
+   11.25
+  ],
+  [
+   11.8,
+   13.22
+  ],
+  [
+   16.07,
+   19.71
+  ],
+  [
+   20.26,
+   26.39
+  ],
+  [
+   26.94,
+   30.59
+  ],
+  [
+   31.14,
+   35.97
+  ],
+  [
+   36.52,
+   41.15
+  ],
+  [
+   41.7,
+   45.68
+  ],
+  [
+   46.23,
+   50.47
+  ],
+  [
+   51.02,
+   52.99
+  ],
+  [
+   53.54,
+   59.15
+  ],
+  [
+   62.7,
+   63.86
+  ],
+  [
+   64.41,
+   66.38
+  ],
+  [
+   66.93,
+   69.96
+  ],
+  [
+   70.51,
+   72.75
+  ],
+  [
+   73.3,
+   77.27
+  ],
+  [
+   77.82,
+   79.8
+  ],
+  [
+   80.35,
+   86.26
+  ],
+  [
+   86.81,
+   90.68
+  ],
+  [
+   91.23,
+   95.9
+  ],
+  [
+   96.45,
+   103.85
+  ],
+  [
+   104.4,
+   107.59
+  ],
+  [
+   108.14,
+   112.6
+  ],
+  [
+   113.15,
+   118.18
+  ],
+  [
+   118.73,
+   123.53
+  ],
+  [
+   124.08,
+   130.75
+  ],
+  [
+   131.3,
+   134.32
+  ],
+  [
+   134.87,
+   135.77
+  ],
+  [
+   136.32,
+   142.24
+  ],
+  [
+   142.79,
+   145.11
+  ],
+  [
+   145.66,
+   150.63
+  ],
+  [
+   151.18,
+   154.12
+  ],
+  [
+   154.67,
+   157.73
+  ],
+  [
+   158.28,
+   162.54
+  ],
+  [
+   163.09,
+   166.78
+  ],
+  [
+   167.33,
+   168.78
+  ],
+  [
+   169.33,
+   173.16
+  ],
+  [
+   174.91,
+   176.85
+  ],
+  [
+   177.4,
+   181.86
+  ],
+  [
+   182.41,
+   188.43
+  ],
+  [
+   188.98,
+   192.31
+  ],
+  [
+   192.86,
+   203.04
+  ],
+  [
+   204.09,
+   206.77
+  ],
+  [
+   207.32,
+   211.12
+  ],
+  [
+   211.67,
+   217.46
+  ],
+  [
+   218.01,
+   221.71
+  ],
+  [
+   222.26,
+   230.38
+  ],
+  [
+   230.93,
+   236.3
+  ],
+  [
+   236.85,
+   242.5
+  ],
+  [
+   243.05,
+   244.16
+  ],
+  [
+   244.71,
+   250.01
+  ],
+  [
+   250.56,
+   253.29
+  ]
+ ],
+ "T": 256.49
+}
