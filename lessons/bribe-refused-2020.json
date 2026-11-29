@@ -1,0 +1,451 @@
+{
+ "id": "bribe-refused-2020",
+ "title": "One Million Dollars to Say Yes",
+ "kicker": "A TRUE STORY",
+ "chapters": [
+  [
+   "The number",
+   "open1"
+  ],
+  [
+   "A visitor in Nevada",
+   "place1"
+  ],
+  [
+   "The offer",
+   "offer1"
+  ],
+  [
+   "Your turn",
+   "turn"
+  ],
+  [
+   "The report",
+   "act1"
+  ],
+  [
+   "How it ended",
+   "end1"
+  ],
+  [
+   "The trick",
+   "trick1"
+  ],
+  [
+   "One report",
+   "back1"
+  ],
+  [
+   "The idea behind it",
+   "idea1"
+  ],
+  [
+   "Remember",
+   "close1"
+  ]
+ ],
+ "q1": {
+  "after": "turn",
+  "reveal": "act1",
+  "ask": "A stranger offers you one million dollars to help put a program on your company's computers. What would you do?",
+  "choices": [
+   {
+    "text": "Take the phone and the offer, and keep it secret.",
+    "outcome": "This is what the stranger hoped for. The program would open the company's network, and its data could be held for ransom."
+   },
+   {
+    "text": "Refuse, and tell nobody.",
+    "outcome": "You stay out of it, but the company never learns that a stranger is after its network. Nobody can stop him."
+   },
+   {
+    "text": "Do not take the money. Tell the company at once.",
+    "outcome": "This is what the employee did: told the company. The company called the FBI, and the plan was stopped."
+   }
+  ]
+ },
+ "q2": {
+  "label": "Now you",
+  "situation": "You work in an office. A man you met last week sends you a message. He will pay you five hundred dollars to plug a small memory stick into your work computer \"for a quick test\". He says to keep it between the two of you.",
+  "ask": "What do you do?",
+  "choices": [
+   {
+    "text": "Plug it in. It is only a quick test, and it is a good price.",
+    "ok": false,
+    "why": "An unknown stick can carry a harmful program. A reward and a secret are warning signs."
+   },
+   {
+    "text": "Say no, delete the message, and tell nobody.",
+    "ok": false,
+    "why": "You are safe, but your company does not know a stranger is trying to get in. Tell someone."
+   },
+   {
+    "text": "Plug nothing in. Show the message to my manager or the security team today.",
+    "ok": true,
+    "why": "Yes. Stop, do not do the favour, and tell someone the same day. That is how the plan in this story was stopped."
+   }
+  ]
+ },
+ "rule": "A stranger offers you money to touch the company's computers? Stop. Do nothing. Tell someone the same day.",
+ "source": {
+  "case": "A company in Nevada, July to August 2020 (the company was never named)",
+  "by": "US Department of Justice press releases: 25 August 2020 (arrest), 4 September 2020 (indictment), 18 March 2021 (guilty plea)",
+  "url": "https://www.justice.gov/archives/opa/pr/russian-national-pleads-guilty-conspiracy-introduce-malware-us-company-s-computer-network",
+  "note": "The office, the meeting table and the people are rebuilt for this lesson: the Department of Justice does not say where the meetings took place or what was said, and the company and employee are not named. The release says only that the employee reported to the company; the scene with a manager is rebuilt. The part after 'Now imagine this happens to you' is imagined: it shows what you can do.",
+  "concept": "Number: FBI Internet Crime Complaint Center, 2024 IC3 Annual Report (3,156 ransomware complaints in 2024). Insider: CISA, Defining Insider Threats (cisa.gov/defining-insider-threats). Ransomware as steal-then-demand: as DOJ describes this plan. The advice to report the same day is this lesson's own."
+ },
+ "sentences": [
+  "One million dollars.",
+  "A stranger promised it to an employee of a company in Nevada.",
+  "The job was to help put a harmful program on the company's computers.",
+  "The employee told the company.",
+  "This is a true story.",
+  "Nevada, in the United States. July, twenty twenty.",
+  "A company there keeps its data on its computer network.",
+  "The United States Department of Justice, the government's law office, never named the company. So we will not name it either.",
+  "The stranger was a citizen of Russia. He came as a tourist.",
+  "He travelled from Russia to New York, and then to California.",
+  "In August, he travelled from California to Nevada again and again, to win the employee over.",
+  "He met the employee many times.",
+  "He wanted a harmful program, called malware, put on the company's computer network.",
+  "Malware is software made to damage a computer, or to do things its owner does not want.",
+  "With it, his group could copy the company's data. Then they would threaten to make it public, unless the company paid.",
+  "For this, he promised the employee one million dollars, to be paid after the program was in.",
+  "He also offered to pay in Bitcoin, a form of digital money.",
+  "He also gave the employee a spare phone. He said to keep it in airplane mode until the money was sent.",
+  "Now stop. Imagine you are the employee. A stranger offers you one million dollars to help with a program. What would you do?",
+  "Here is what really happened. After meeting him, the employee told the company.",
+  "The company promptly called the FBI, the American agency that investigates serious crimes.",
+  "The FBI then stopped the plan.",
+  "A leader of the FBI in Las Vegas said this was before any damage could happen.",
+  "When the FBI got in touch with him, the stranger ran.",
+  "He drove overnight from Reno, Nevada, to Los Angeles, California, and asked an acquaintance to buy him a plane ticket.",
+  "He never left. He was arrested in Los Angeles on the twenty-second of August.",
+  "On the fourth of September, a group of citizens in Nevada, called a grand jury, charged him.",
+  "In March twenty twenty-one, he pleaded guilty.",
+  "A Justice Department leader said the quick response of the company and the FBI stopped the plan at its start.",
+  "He added that it is important for companies to come forward to the police.",
+  "So what was the plan? To get into the company through a person, not through a weakness in a computer.",
+  "An employee already has a way into the company's systems.",
+  "So a very large reward was offered to the one person who had that way in.",
+  "That is why a report from that person mattered so much.",
+  "Now imagine this happens to you. This part is imagined.",
+  "A man you hardly know offers you a lot of money. All you must do is install a small program on a work computer.",
+  "You do not take the money, and you do not install anything.",
+  "The same day, you go to your manager, or to the person in charge of security.",
+  "A stranger offered me money to install a program on our computers.",
+  "Thank you for telling us. We will call the right people.",
+  "One report. Before any program is installed. And the plan is over.",
+  "Now, the idea behind this story.",
+  "Experts talk about insiders. An insider is someone allowed into a company's systems, like an employee.",
+  "Here, the attacker tried to pay an insider to do the harm.",
+  "Ransomware works like this: criminals take a company's data, then demand money.",
+  "In twenty twenty-four, the FBI received three thousand, one hundred and fifty-six complaints about ransomware.",
+  "Here, the harmful program was meant to come in through a person.",
+  "In this story, there were four steps.",
+  "One: a stranger meets you again and again.",
+  "Two: he offers a huge reward for a small action on your work computer.",
+  "Three: he gives you ways to hide it, like a spare phone.",
+  "Four: the program opens the door, and the company is asked to pay.",
+  "The warning signs: a stranger, a huge reward, a small action, and secrecy.",
+  "The defence: never install or plug in anything for a stranger, whatever the pay.",
+  "And tell your manager or the security team the same day.",
+  "So remember: one employee who spoke up made the difference.",
+  "If someone offers you money to touch work computers, do not keep it to yourself.",
+  "Stop. Check another way. Tell someone."
+ ],
+ "ids": [
+  "open1",
+  "open2",
+  "open3",
+  "open4",
+  "open5",
+  "place1",
+  "place2",
+  "place3",
+  "meet1",
+  "meet2",
+  "meet3",
+  "meet4",
+  "offer1",
+  "offer2",
+  "offer3",
+  "offer4",
+  "offer5",
+  "offer6",
+  "turn",
+  "act1",
+  "act2",
+  "act3",
+  "act4",
+  "flee1",
+  "flee2",
+  "flee3",
+  "end1",
+  "end2",
+  "end3",
+  "end4",
+  "trick1",
+  "trick2",
+  "trick3",
+  "trick4",
+  "back1",
+  "back2",
+  "back3",
+  "back4",
+  "back5",
+  "back6",
+  "back7",
+  "idea1",
+  "idea2",
+  "idea3",
+  "idea4",
+  "idea5",
+  "idea6",
+  "idea7",
+  "idea8",
+  "idea9",
+  "idea10",
+  "idea11",
+  "idea12",
+  "idea13",
+  "idea14",
+  "close1",
+  "close2",
+  "close3"
+ ],
+ "timing": [
+  [
+   0.8,
+   1.97
+  ],
+  [
+   2.52,
+   6.24
+  ],
+  [
+   6.79,
+   10.79
+  ],
+  [
+   11.34,
+   12.92
+  ],
+  [
+   13.47,
+   14.88
+  ],
+  [
+   15.43,
+   19.45
+  ],
+  [
+   20.0,
+   22.97
+  ],
+  [
+   23.52,
+   30.48
+  ],
+  [
+   31.03,
+   34.4
+  ],
+  [
+   34.95,
+   38.48
+  ],
+  [
+   39.03,
+   45.35
+  ],
+  [
+   45.9,
+   47.7
+  ],
+  [
+   48.25,
+   53.02
+  ],
+  [
+   53.57,
+   58.82
+  ],
+  [
+   59.37,
+   66.33
+  ],
+  [
+   66.88,
+   72.66
+  ],
+  [
+   73.21,
+   76.77
+  ],
+  [
+   77.32,
+   83.08
+  ],
+  [
+   83.63,
+   91.69
+  ],
+  [
+   92.24,
+   96.87
+  ],
+  [
+   97.42,
+   103.31
+  ],
+  [
+   103.86,
+   105.82
+  ],
+  [
+   106.37,
+   111.96
+  ],
+  [
+   112.51,
+   115.45
+  ],
+  [
+   116.0,
+   123.75
+  ],
+  [
+   124.3,
+   128.96
+  ],
+  [
+   129.51,
+   135.66
+  ],
+  [
+   136.21,
+   139.06
+  ],
+  [
+   139.61,
+   146.15
+  ],
+  [
+   146.7,
+   151.45
+  ],
+  [
+   152.0,
+   158.14
+  ],
+  [
+   158.69,
+   161.91
+  ],
+  [
+   162.46,
+   167.11
+  ],
+  [
+   167.66,
+   170.51
+  ],
+  [
+   171.06,
+   174.29
+  ],
+  [
+   174.84,
+   181.21
+  ],
+  [
+   181.76,
+   184.8
+  ],
+  [
+   185.35,
+   190.29
+  ],
+  [
+   190.84,
+   194.73
+  ],
+  [
+   195.28,
+   198.66
+  ],
+  [
+   199.21,
+   203.84
+  ],
+  [
+   204.39,
+   206.33
+  ],
+  [
+   206.88,
+   213.6
+  ],
+  [
+   214.15,
+   217.88
+  ],
+  [
+   218.43,
+   223.61
+  ],
+  [
+   224.16,
+   231.26
+  ],
+  [
+   231.81,
+   236.09
+  ],
+  [
+   236.64,
+   238.59
+  ],
+  [
+   239.14,
+   242.1
+  ],
+  [
+   242.65,
+   247.05
+  ],
+  [
+   247.6,
+   250.71
+  ],
+  [
+   251.26,
+   255.56
+  ],
+  [
+   256.11,
+   262.63
+  ],
+  [
+   263.18,
+   268.8
+  ],
+  [
+   269.35,
+   272.5
+  ],
+  [
+   273.05,
+   276.61
+  ],
+  [
+   277.16,
+   281.53
+  ],
+  [
+   282.08,
+   284.82
+  ]
+ ],
+ "T": 288.02
+}

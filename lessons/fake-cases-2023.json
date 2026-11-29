@@ -1,0 +1,461 @@
+{
+ "id": "fake-cases-2023",
+ "title": "The Cases That Did Not Exist",
+ "kicker": "A TRUE STORY",
+ "chapters": [
+  [
+   "The number",
+   "open1"
+  ],
+  [
+   "A small law firm",
+   "place1"
+  ],
+  [
+   "The chat box",
+   "chat1"
+  ],
+  [
+   "Your turn",
+   "turn"
+  ],
+  [
+   "The court",
+   "court1"
+  ],
+  [
+   "The truth",
+   "rev1"
+  ],
+  [
+   "How it ended",
+   "end1"
+  ],
+  [
+   "What went wrong",
+   "trick1"
+  ],
+  [
+   "One real source",
+   "back1"
+  ],
+  [
+   "The idea behind it",
+   "idea1"
+  ],
+  [
+   "Remember",
+   "close1"
+  ]
+ ],
+ "q1": {
+  "after": "turn",
+  "reveal": "rev2",
+  "ask": "The lawyer cannot find the case the chatbot gave him. What would you do?",
+  "choices": [
+   {
+    "text": "Use it anyway. The chatbot sounded sure.",
+    "outcome": "This is what the lawyer did. He put it in the paper, and it went to the judge."
+   },
+   {
+    "text": "Ask the chatbot if the case is real.",
+    "outcome": "The chatbot said yes. It can say yes even when the case does not exist."
+   },
+   {
+    "text": "Do not use it. Check another way, and tell someone.",
+    "outcome": "This is the safe move. If the real source does not have it, it cannot be used."
+   }
+  ]
+ },
+ "q2": {
+  "label": "Now you",
+  "situation": "You ask an AI chat for help with a note to your manager. It gives a rule number and a quotation from a government website. It looks perfect.",
+  "ask": "What do you do?",
+  "choices": [
+   {
+    "text": "Paste it into the note. It looks perfect.",
+    "ok": false,
+    "why": "A perfect look is not proof. The lawyer's fake cases looked perfect too."
+   },
+   {
+    "text": "Ask the AI: are you sure? Then paste it.",
+    "ok": false,
+    "why": "The AI can say yes again. It is not a second source."
+   },
+   {
+    "text": "Open the government website, find the rule and the quotation myself. If I cannot find them, I do not use them.",
+    "ok": true,
+    "why": "Yes. Check it in the real source, and tell your manager if it was not there."
+   }
+  ]
+ },
+ "rule": "An answer from an AI? Stop. Check it in the real source before you use it.",
+ "source": {
+  "case": "Mata v. Avianca, US District Court, Southern District of New York, 2023",
+  "by": "The court's Opinion and Order on Sanctions, 22 June 2023 (case 22-cv-1461)",
+  "url": "https://www.nhd.uscourts.gov/sites/default/files/pdf/Mata-v-Avianca-sanctions-order.PDF",
+  "note": "The chat box, the offices and the court scenes are rebuilt for this lesson; the chatbot's real answers were not read in full. The lawyers are shown by role only. The free-website search at the end is imagined: it shows what you can do.",
+  "concept": "NIST AI 600-1, Generative AI Profile, July 2024, section 2.2 on confabulation. NIST gives no count and says the scale is hard to estimate."
+ },
+ "sentences": [
+  "Six court cases. Not one of them was real.",
+  "A chatbot made them up. Then two lawyers gave them to a judge.",
+  "The judge looked for them. Several could not be found.",
+  "This is a true story.",
+  "A man flies from El Salvador to New York. He says a metal serving cart hits his knee on the plane.",
+  "In two thousand twenty-two, he takes the airline, called Avianca, to court in New York.",
+  "One lawyer at a small firm does the work. Another signs the papers, because the first is not allowed in this court.",
+  "In January two thousand twenty-three, the airline says: it is too late to sue.",
+  "The first lawyer must answer. But his firm's search service has few cases from this court.",
+  "He has heard of a new website called ChatGPT. He thinks it is like a super search engine.",
+  "He types in the chat box, and asks for cases that help his side.",
+  "Show me more cases.",
+  "The chatbot gives him many. Each has a name, a judge and a story. It all sounds real.",
+  "He tries to find one case in full. He cannot find it.",
+  "He uses it anyway.",
+  "Now stop. Imagine you are the lawyer. The case will not open. What would you do?",
+  "On the first of March, the papers go to the judge. The second lawyer signs without reading any of the cases.",
+  "Two weeks later, the airline's lawyers write: we cannot find these cases. The first lawyer thinks: the chatbot must have found them somewhere.",
+  "In April, the judge orders copies of the cases.",
+  "A letter asks for more time, saying one lawyer is on holiday. The judge later finds this was false.",
+  "On the twenty-fifth of April, they send only pieces of the cases. Still nobody tells the truth.",
+  "On the fourth of May, the judge demands an explanation.",
+  "On the twenty-fifth of May, the truth comes out. The cases came from ChatGPT.",
+  "The first lawyer had asked the chatbot if a case was real. It said yes.",
+  "The judge reads one fake case, and says its legal reasoning is gibberish.",
+  "Six of the cases, the lawyers admit, do not exist.",
+  "At the hearing, the first lawyer tells the judge:",
+  "I just never thought it could be made up.",
+  "On the twenty-second of June, the judge gives his order.",
+  "The two lawyers and their firm must pay five thousand dollars to the court.",
+  "They must also write to the passenger, and to each judge whose name was put on a fake case.",
+  "The judge says a trusted AI helper is not wrong in itself. But the person who files the paper must check it.",
+  "So what went wrong? A chatbot writes words that sound right. Sometimes those words are false.",
+  "It can even make up the proof, like names and case numbers, and sound very sure.",
+  "Even when you ask, are you sure, it can say yes.",
+  "Now imagine we go back to that desk in New York.",
+  "The chatbot gives the lawyer a case. He types its name into a free law website.",
+  "Nothing. The case is not there.",
+  "This time he stops. He does not use it. He tells his colleague.",
+  "I cannot find this case. So I cannot use it.",
+  "One search, in the real source. And the fake case never reaches the judge.",
+  "Now, the idea behind this story.",
+  "NIST, a United States standards institute, calls it confabulation: making things up, and sounding sure.",
+  "The chatbot is not lying on purpose. It writes words that sound right, even when they are false.",
+  "NIST warns that people believe false answers because the chatbot sounds so confident.",
+  "It also warns that a chatbot can invent sources, so its answer looks proven.",
+  "How often does it happen? NIST says it is hard to count. In this one court case, six cases were fake.",
+  "It works in three steps.",
+  "One: you ask a chatbot for facts, numbers or sources.",
+  "Two: the answer sounds sure, with names and details that look real.",
+  "Three: you use it without checking, and the mistake becomes yours.",
+  "The warning signs: a very sure tone, and a source you cannot open.",
+  "Even asking the chatbot, is this real, is not a check. It can say yes.",
+  "The defence: look up the name, the number and the quote in the real source.",
+  "If you cannot find it, do not use it. The person who signs the paper is the one who answers for it.",
+  "So remember this story.",
+  "An answer that sounds sure is not proof.",
+  "If you cannot find it in the real source, do not use it.",
+  "Stop. Check another way. Tell someone."
+ ],
+ "ids": [
+  "open1",
+  "open2",
+  "open3",
+  "open4",
+  "place1",
+  "place2",
+  "place3",
+  "place4",
+  "place5",
+  "chat1",
+  "chat2",
+  "chat3",
+  "chat4",
+  "chat5",
+  "chat6",
+  "turn",
+  "court1",
+  "court2",
+  "court3",
+  "court4",
+  "court5",
+  "rev1",
+  "rev2",
+  "rev3",
+  "rev4",
+  "rev5",
+  "rev6",
+  "rev7",
+  "end1",
+  "end2",
+  "end3",
+  "end4",
+  "trick1",
+  "trick2",
+  "trick3",
+  "back1",
+  "back2",
+  "back3",
+  "back4",
+  "back5",
+  "back6",
+  "idea1",
+  "idea2",
+  "idea3",
+  "idea4",
+  "idea5",
+  "idea6",
+  "idea7",
+  "idea8",
+  "idea9",
+  "idea10",
+  "idea11",
+  "idea12",
+  "idea13",
+  "idea14",
+  "close1",
+  "close2",
+  "close3",
+  "close4"
+ ],
+ "timing": [
+  [
+   0.8,
+   3.46
+  ],
+  [
+   4.01,
+   8.18
+  ],
+  [
+   8.73,
+   11.59
+  ],
+  [
+   12.14,
+   13.56
+  ],
+  [
+   16.41,
+   22.7
+  ],
+  [
+   23.25,
+   28.83
+  ],
+  [
+   29.38,
+   36.72
+  ],
+  [
+   37.27,
+   42.99
+  ],
+  [
+   43.54,
+   48.65
+  ],
+  [
+   49.2,
+   54.34
+  ],
+  [
+   54.89,
+   58.43
+  ],
+  [
+   58.98,
+   60.32
+  ],
+  [
+   60.87,
+   66.77
+  ],
+  [
+   67.32,
+   70.72
+  ],
+  [
+   71.27,
+   72.34
+  ],
+  [
+   72.89,
+   77.76
+  ],
+  [
+   81.31,
+   88.22
+  ],
+  [
+   88.77,
+   97.43
+  ],
+  [
+   97.98,
+   101.24
+  ],
+  [
+   101.79,
+   108.3
+  ],
+  [
+   108.85,
+   115.13
+  ],
+  [
+   115.68,
+   119.12
+  ],
+  [
+   119.67,
+   124.91
+  ],
+  [
+   125.46,
+   129.53
+  ],
+  [
+   130.08,
+   135.31
+  ],
+  [
+   135.86,
+   139.38
+  ],
+  [
+   139.93,
+   142.75
+  ],
+  [
+   143.3,
+   145.47
+  ],
+  [
+   146.42,
+   149.66
+  ],
+  [
+   150.21,
+   154.9
+  ],
+  [
+   155.45,
+   160.99
+  ],
+  [
+   161.54,
+   168.94
+  ],
+  [
+   169.49,
+   174.96
+  ],
+  [
+   175.51,
+   180.01
+  ],
+  [
+   180.56,
+   184.06
+  ],
+  [
+   184.61,
+   187.33
+  ],
+  [
+   187.88,
+   193.11
+  ],
+  [
+   193.66,
+   195.76
+  ],
+  [
+   196.31,
+   200.04
+  ],
+  [
+   200.59,
+   203.75
+  ],
+  [
+   204.3,
+   209.45
+  ],
+  [
+   211.2,
+   213.14
+  ],
+  [
+   213.69,
+   220.7
+  ],
+  [
+   221.25,
+   227.59
+  ],
+  [
+   228.14,
+   233.09
+  ],
+  [
+   233.64,
+   238.31
+  ],
+  [
+   238.86,
+   245.14
+  ],
+  [
+   246.19,
+   247.81
+  ],
+  [
+   248.36,
+   252.37
+  ],
+  [
+   252.92,
+   257.47
+  ],
+  [
+   258.02,
+   262.39
+  ],
+  [
+   263.44,
+   268.46
+  ],
+  [
+   269.01,
+   274.12
+  ],
+  [
+   274.67,
+   279.63
+  ],
+  [
+   280.18,
+   286.04
+  ],
+  [
+   286.59,
+   287.71
+  ],
+  [
+   288.26,
+   290.77
+  ],
+  [
+   291.32,
+   294.27
+  ],
+  [
+   294.82,
+   297.55
+  ]
+ ],
+ "T": 300.75
+}
