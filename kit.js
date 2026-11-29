@@ -58,7 +58,7 @@ export function kit(K) {
       `<div class="sub p-sub">${sub}</div>` +
       lines.map((s, i) => `<div class="ln p-l${i}"><span class="tx">${s}</span></div>`).join('') +
       (acct ? `<div class="acct p-acct"><span class="hd" style="font-size:11px;color:#b7791f">New account</span><b>${acct}</b></div>` : '') +
-      `<div class="note p-note">Rebuilt for this lesson. The real wording was not published.</div></div>`;
+      `<div class="note p-note"${K.rtl ? ' hidden style="display:none"' : ''}>Rebuilt for this lesson. The real wording was not published.</div></div>`;
     const props = { head: 0, tag: 0, sub: 0, acct: 0, note: 0, hl: 0 };
     lines.forEach((_, i) => { props['l' + i] = 0; props['y' + i] = 1; });
     const m = el(html, { u, v, w, z, cls: 'mail', props });
