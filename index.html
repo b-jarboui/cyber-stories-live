@@ -46,6 +46,8 @@ const LESSONS = [
   { id: 'twitter-2020', n: 'Lesson 10', title: 'The Help Desk Call', text: 'A friendly caller from the IT help desk, a sign-in page, one approval. Then famous accounts posted a bitcoin scam.', meta: 'Twitter, 2020 · Fake help-desk call (vishing)' },
   { id: 'fake-cases-2023', n: 'Lesson 11', title: 'The Cases That Did Not Exist', text: 'A lawyer asked a chatbot for court cases and sent them to a judge. The chatbot had made them up.', meta: 'New York court, 2023 · AI chatbot invented facts' },
   { id: 'bribe-refused-2020', n: 'Lesson 12', title: 'One Million Dollars to Say Yes', text: 'A visitor offered an employee one million dollars to help put a program on the company computers. He said no, and told his company.', meta: 'Nevada company, 2020 · Insider bribe offer (ransomware plan)' },
+  { id: 'singapore-cfo-2025', n: 'Lesson 13', title: 'The Second Request', text: 'A finance director joined a video meeting with her bosses and approved a payment. The faces on the screen were not real.', meta: 'Singapore company, 2025 · Deepfake video meeting' },
+  { id: 'ubiquiti-2015', n: 'Lesson 14', title: 'The Mailbox That Moved Forty-Six Million', text: 'A few polite emails from the "boss" and "lawyer" told finance staff to send money abroad. They did, many times.', meta: 'Ubiquiti, 2015 · Fake-executive email (BEC)' },
 ];
 const AR = new URLSearchParams(location.search).get('lang') === 'ar';
 document.querySelector('main').insertAdjacentHTML('afterbegin', `<a href="index.html${AR ? '' : '?lang=ar'}" style="float:${AR ? 'left' : 'right'};color:var(--gold);font:700 16px var(--ui);text-decoration:none;border:1px solid #2a3b57;border-radius:10px;padding:8px 14px">${AR ? 'English' : 'العربية'}</a>`);
