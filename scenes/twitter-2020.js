@@ -12,15 +12,57 @@ export default function (K) {
   const F = (id, f) => S(id) + dur(id) * f;
   const UV = (x, y) => [(x / 100 - 0.5) * VW, (0.5 - y / 100) * VH];
   const BX = (w, h, asp) => { let W = w / 100 * VW * U, H = h / 100 * VH * U; if (asp) { if (W / H > asp) W = H * asp; else H = W / asp; } return [Math.round(W), Math.round(H)]; };
-  let zc = 20;
+  let zc = 200;
   const put = (html, [x, y], o = {}) => { const [u, v] = UV(x, y); return el(html, { u, v, z: ++zc, ...o }); };
   const tx = (s, px, c = TXT, w = 700, extra = '') => `<div style="${FONT}font-weight:${w};font-size:${Math.round(px)}px;line-height:1.18;color:${c};${extra}">${s}</div>`;
-  const CAP = P(54, 70), FIG = P(112, 160), MINF = P(34, 58);
+  const CAP = P(54, 88), FIG = P(112, 160), MINF = P(34, 58);     // caption 6%+ of the frame height, object text 4%+
   const fit = (base, cap) => Math.min(Math.max(base, MINF), cap);
-  const cap = (s, xy, { c = TXT, size = CAP, w = P(86, 88) } = {}) =>
-    put(`<div style="width:${w / 100 * VW * U}px;text-align:center;white-space:normal">${tx(s, size, c)}</div>`, xy);
-  const fig = (num, word, c, xy) => put(`<div style="width:${P(90, 88) / 100 * VW * U}px;text-align:center;white-space:normal;display:flex;flex-direction:${P('row', 'column')};justify-content:center;align-items:baseline;align-items:center;gap:${P(26, 0)}px">` +
-    tx(num, FIG, c, 800) + (word ? tx(word, CAP * P(1.1, 1), c) : '') + '</div>', xy);
+  // every caption sits on a soft dark band, so it reads over the pictures
+  const BAND = `background:rgba(8,14,26,.82);border-radius:${Math.round(CAP * 0.34)}px;box-shadow:0 10px 34px rgba(0,0,0,.4);box-sizing:border-box;max-width:100%`;
+  const cap = (s, xy, { c = TXT, size = CAP, w = P(86, 92), anchor } = {}) =>
+    put(`<div style="width:${w / 100 * VW * U}px;display:flex;justify-content:center;white-space:normal"><div style="${BAND};text-align:center;padding:${Math.round(size * 0.2)}px ${Math.round(size * 0.45)}px ${Math.round(size * 0.24)}px">${tx(s, size, c)}</div></div>`, xy, anchor ? { anchor } : {});
+  const fig = (num, word, c, xy) => put(`<div style="width:${P(90, 92) / 100 * VW * U}px;display:flex;justify-content:center;white-space:normal"><div style="${BAND};text-align:center;display:flex;flex-direction:${P('row', 'column')};justify-content:center;align-items:center;gap:${P(26, 0)}px;padding:${P('4px 40px', '8px 40px')}">` +
+    tx(num, FIG, c, 800) + (word ? tx(word, CAP * P(1.1, 1), c) : '') + '</div></div>', xy);
+
+  // ------------------------------------------------------------ the illustrated scenes (web/art/twitter-2020/scNN.png), full frame, slow push-in or pan
+  // main scenes (sc01 call1, sc02 page4, sc03 rev1, sc04 back4) fill the frame; elsewhere a dimmed crop WITHOUT faces sits behind the objects
+  const IA = 1672 / 941;
+  let pz = 3, curPic = null;
+  function pic(n, init, veil = 0) {
+    const PW = VW * U, PH = VH * U;
+    const it = el(`<div style="position:relative;width:${PW}px;height:${PH}px;overflow:hidden;background:${BG}"><img src="${K.art}twitter-2020/sc${n}.png" style="position:absolute;left:0;top:0;max-width:none;transform-origin:0 0">${veil ? `<div style="position:absolute;inset:0;background:rgba(11,20,38,${veil})"></div>` : ''}</div>`,
+      { u: 0, v: 0, z: ++pz, props: { zm: 1, fx: 0.5, fy: 0.5, ...init } });
+    const img = it.node.querySelector('img');
+    it.fn = (t, st) => {
+      const iw = Math.max(PW, PH * IA) * st.zm, ih = iw / IA;
+      const x = Math.min(0, Math.max(PW - iw, PW / 2 - st.fx * iw)), y = Math.min(0, Math.max(PH - ih, PH / 2 - st.fy * ih));
+      img.style.width = iw + 'px'; img.style.height = ih + 'px'; img.style.transform = `translate(${x}px,${y}px)`;
+    };
+    return it;
+  }
+  function scene(t, it, d = 0.5) { if (curPic) { fadeIn(it, t, d); fadeOut(curPic, t + d + 0.02, 0.05); } else set(it, 0, { o: 1 }); curPic = it; return it; }
+  const drift = (it, t, d, p) => to(it, t, d, p, 'linear');
+  const move = (it, t, d, p) => to(it, t, d, p, 'smooth');
+  // background crops: [picture, laptop crop, phone crop]; none shows a face
+  const B = {
+    win1: ['01', { zm: 2.3, fx: 0.8, fy: 0.35 }, { zm: 1.1, fx: 0.86, fy: 0.42 }],      // her window and curtains
+    winB: ['01', { zm: 1.9, fx: 0.86, fy: 0.55 }, { zm: 1.25, fx: 0.9, fy: 0.6 }],
+    desk1: ['01', { zm: 2.2, fx: 0.8, fy: 0.76 }, { zm: 1.4, fx: 0.8, fy: 0.72 }],      // her laptop on the desk
+    win2: ['02', { zm: 2.1, fx: 0.86, fy: 0.42 }, { zm: 1.15, fx: 0.9, fy: 0.45 }],
+    desk2: ['02', { zm: 2.2, fx: 0.82, fy: 0.78 }, { zm: 1.4, fx: 0.82, fy: 0.72 }],
+    shelf3: ['03', { zm: 2.6, fx: 0.9, fy: 0.4 }, { zm: 1, fx: 0.93, fy: 0.5 }],       // the caller's shelves
+    plant3: ['01', { zm: 3, fx: 0.93, fy: 0.3 }, { zm: 1.5, fx: 0.95, fy: 0.35 }],      // her curtain, close
+  };
+  function bg(t, k, d = 0.5) {
+    const [n, l, p] = B[k], init = P(l, p), it = scene(t, pic(n, init, 0.58), d);
+    drift(it, Math.max(0, t), 9, { zm: init.zm * 1.07 }); return it;
+  }
+  function main(t, n, a, b, len) { const it = scene(t, pic(n, a)); drift(it, t + 0.5, len, b); return it; }
+  // cards on a main picture: beside the people on the laptop, below the faces on the phone
+  const PCXY = P([75, 44], [50, 63]), PCAP = P([50, 97], [50, 97]);
+  const pc = (s, c = TXT) => cap(s, PCAP, { c, anchor: 'b' });
+  const RIGXY = [77, 42], RIGB = [24, 72];
+  const rc = (s, c) => P(cap(s, [33, 97], { c, w: 58, anchor: 'b' }), scap(s, c));   // caption left of the approval phone
 
   // ------------------------------------------------------------ shots: the new object fades in on top, the old one leaves under it
   let cur = [];
@@ -40,8 +82,8 @@ export default function (K) {
   const bars = (n, sw, sh, top, col = '#c3cfdd') => Array.from({ length: n }, (_, i) => `<div style="position:absolute;left:${sw * 0.08}px;top:${top + i * sh * 0.08}px;width:${sw * (0.84 - (i % 3) * 0.14)}px;height:${sh * 0.038}px;border-radius:${sh}px;background:${col}"></div>`).join('');
   const topbar = (sw, sh, title = '', col = '#c9d5e3') => `<div style="position:absolute;left:0;top:0;right:0;height:${sh * 0.12}px;background:${col};display:flex;align-items:center;gap:${sh * 0.018}px;padding:0 ${sw * 0.035}px">${dots(sh * 0.035)}` +
     `<div style="flex:1;margin-left:${sw * 0.03}px;height:${sh * 0.055}px;border-radius:${sh}px;background:#f4f7fc"></div>` + '</div>';
-  const field = (lbl, f) => `<div style="height:${f * 1.6}px;border-radius:${f * 0.25}px;background:#fff;border:${Math.max(2, f * 0.06)}px solid #b8c6d8;display:flex;align-items:center;padding:0 ${f * 0.4}px">${tx(lbl, f * 0.9, '#7b8ba1', 600)}</div>`;
-  const btn = (s, f, bg, c = '#fff', extra = '') => `<div style="height:${f * 1.6}px;border-radius:${f * 0.3}px;background:${bg};display:flex;align-items:center;justify-content:center;${extra}">${tx(s, f * 0.9, c)}</div>`;
+  const field = (lbl, f) => `<div style="height:${f * 1.6}px;border-radius:${f * 0.25}px;background:#fff;border:${Math.max(2, f * 0.06)}px solid #b8c6d8;display:flex;align-items:center;padding:0 ${f * 0.4}px">${tx(lbl, f, '#7b8ba1', 600)}</div>`;
+  const btn = (s, f, bg, c = '#fff', extra = '') => `<div style="height:${f * 1.6}px;border-radius:${f * 0.3}px;background:${bg};display:flex;align-items:center;justify-content:center;${extra}">${tx(s, f, c)}</div>`;
   const mid = (top, w, gap, inner) => `<div style="position:absolute;left:50%;top:${top}px;transform:translate(-50%,-50%);width:${w}px;display:flex;flex-direction:column;gap:${gap}px">${inner}</div>`;
   const silh = (c = '#6d8199') => `<svg viewBox="0 0 40 40" width="100%" height="100%"><circle cx="20" cy="15" r="7.5" fill="${c}"/><path d="M6 40 Q6 24 20 24 Q34 24 34 40 Z" fill="${c}"/></svg>`;
   const handset = (s, c) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="${c}"/></svg>`;
@@ -62,13 +104,14 @@ export default function (K) {
   const scrIncoming = (txt = 'Incoming call') => (sw, sh) => lit(sw, sh) +
     `<div style="position:absolute;left:50%;top:${sh * 0.36}px;transform:translate(-50%,-50%);width:${sw * 0.42}px;height:${sw * 0.42}px;border-radius:50%;background:${AMB};display:grid;place-items:center">${handset(sw * 0.22, INK)}</div>` +
     (txt ? `<div style="position:absolute;left:5%;right:5%;top:${sh * 0.56}px;text-align:center">${tx(txt, sw * 0.145, TXT)}</div>` : '');
-  const scrOnCall = (sw, sh) => lit(sw, sh) +
+  const scrOnCallT = txt => (sw, sh) => lit(sw, sh) +
     `<div style="position:absolute;left:50%;top:${sh * 0.36}px;transform:translate(-50%,-50%);width:${sw * 0.42}px;height:${sw * 0.42}px;border-radius:50%;background:${MINT};display:grid;place-items:center">${handset(sw * 0.22, INK)}</div>` +
-    `<div style="position:absolute;left:6%;right:6%;top:${sh * 0.56}px;text-align:center">${tx('On a call', sw * 0.145, TXT)}</div>`;
+    (txt ? `<div style="position:absolute;left:6%;right:6%;top:${sh * 0.56}px;text-align:center">${tx(txt, sw * 0.145, TXT)}</div>` : '');
+  const scrOnCall = scrOnCallT('On a call');
   const scrApprove = st => (sw, sh) => lit(sw, sh) +
     `<div style="position:absolute;left:5%;right:5%;top:${sh * 0.2}px;text-align:center">${tx('Approve this sign-in?', sw * 0.15, TXT)}</div>` +
     `<div style="position:absolute;left:12%;right:12%;top:${sh * 0.64}px;height:${sh * 0.12}px;border-radius:${sh * 0.06}px;background:${st ? RED : AMB};display:grid;place-items:center">${tx(st ? 'Approved' : 'Approve', sw * 0.135, st ? '#fff' : INK)}</div>`;
-  const scrPost = (sw, sh) => { const f = fit(Math.min(sw * 0.11, sh * 0.1), sw * 0.13); return `<div style="position:absolute;inset:0;background:${SURF}"></div><div style="position:absolute;left:0;right:0;top:0;height:${sh * 0.2}px;background:#3b5573"></div>` +
+  const scrPost = (sw, sh) => { const f = fit(Math.min(sw * 0.11, sh * 0.1), sw * 0.16); return `<div style="position:absolute;inset:0;background:${SURF}"></div><div style="position:absolute;left:0;right:0;top:0;height:${sh * 0.2}px;background:#3b5573"></div>` +
     `<div style="position:absolute;left:${sw * 0.08}px;top:${sh * 0.12}px;width:${f * 1.9}px;height:${f * 1.9}px;border-radius:50%;background:${SEC};border:${f * 0.12}px solid ${SURF}">${silh()}</div>` +
     `<div style="position:absolute;left:7%;right:7%;top:${sh * 0.38}px;border-left:${f * 0.18}px solid ${RED};padding-left:${f * 0.4}px">${tx('Send bitcoin. Get double back.', f, INK)}</div>`; };
   const PHB = P([42, 88], [84, 66]);                          // the phone alone, laptop frame and phone frame
@@ -97,7 +140,7 @@ export default function (K) {
     (st ? `<div style="position:absolute;inset:0;background:rgba(11,20,38,${st === 2 ? 0.25 : 0.62})"></div>
       <div style="position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);width:max-content;max-width:${sw * 0.9}px;padding:${sh * 0.04}px ${sw * 0.05}px;border-radius:${sh * 0.05}px;background:${st === 2 ? SEC : RED};text-align:center">${tx(st === 2 ? 'Reconnecting…' : 'VPN disconnected', fit(Math.min(sw * 0.085, sh * 0.14), sh * 0.15), st === 2 ? INK : '#fff')}</div>` : '');
   const scrSignin = (sw, sh) => { const f = fit(Math.min(sw * 0.055, sh * 0.075), sh / 8.6); return topbar(sw, sh) +
-    mid(sh * 0.57, Math.min(sw * 0.7, f * 11), f * 0.55, tx('Staff sign-in', f * 1.3, INK) + field('Name', f) + field('Password', f) + btn('Sign in', f, '#3b5f8a')); };
+    mid(sh * 0.56, Math.min(sw * 0.7, f * 11), f * 0.55, tx('Staff sign-in', f * 1.3, INK) + field('Name', f) + field('Password', f) + btn('Sign in', f, '#3b5f8a')); };
   const scrGranted = (sw, sh) => { const f = Math.min(sw * 0.09, sh * 0.13); return `<div style="position:absolute;inset:0;background:#0f1a2b"></div>` +
     mid(sh * 0.5, sw * 0.86, f * 0.3, `<div style="text-align:center">${tx('✓', f * 1.4, RED)}${tx('Access granted', f, RED)}</div>`); };
   const scrSession = (sw, sh) => { const f = Math.min(sw * 0.07, sh * 0.1); return topbar(sw, sh) +
@@ -161,10 +204,10 @@ export default function (K) {
 
   // ------------------------------------------------------------ positions
   const BIG = P([50, 45], [50, 41]), CAPB = P([50, 91], [50, 80]);
-  const SIDE = P([30, 50], [50, 40]), SCAP = P([68, 50], [50, 84]), SCW = P(48, 88);
+  const SIDE = P([30, 50], [50, 40]), SCAP = P([72, 50], [50, 84]), SCW = P(40, 88);
   const MIDP = P([50, 45], [50, 40]);
   const bcap = (s, c) => cap(s, CAPB, { c });
-  const scap = (s, c) => cap(s, SCAP, { c, w: SCW, size: P(64, 70) });
+  const scap = (s, c) => cap(s, SCAP, { c, w: SCW, size: P(64, 88) });
   const WINB = P([78, 74], [94, 56]);
   const winIt = (scr, xy = BIG, box = WINB) => { const [W, H] = BX(...box); return put(win(W, H, scr), xy); };
   const LAPB = P([76, 72], [94, 36]), LAPXY = P([50, 44], [50, 42]);
@@ -225,7 +268,8 @@ export default function (K) {
   const WSCAP = P([81, 70], [50, 80]), WSW = P(30, 88);
 
   // =====================================================================  THE NUMBER  open1-open5
-  const prXY = P([50, 40], [50, 36]), prB = P([76, 63], [94, 54]), figXY = P([50, 86], [50, 75]);
+  bg(0, 'win1');
+  const prXY = P([50, 40], [50, 36]), prB = P([76, 63], [94, 54]), figXY = P([50, 86], [50, 78]);
   const prof = o => { const [W, H] = BX(...prB); return put(profile(W, H, o), prXY); };
   const p1 = prof({}), f130 = fig('130', 'accounts', TXT, figXY);
   shot(S('open1') - 0.5, [p1, f130]);
@@ -243,10 +287,10 @@ export default function (K) {
   add(S('open5'), story);
 
   // =====================================================================  WORKING FROM HOME  place1-place3
-  const tb = table(), mug = prop(mugSvg, P([88, 72], [84, 64]));
   const lapDoc = lapIt(scrDoc(0));
   const c1 = bcap('Summer 2020 · working from home');
-  shot(S('place1') - 0.6, [tb, mug, lapDoc, c1]);
+  bg(S('place1') - 0.8, 'desk1');
+  shot(S('place1') - 0.6, [lapDoc, c1]);
   const c2 = bcap('VPN: a secure link to the company');
   swap(S('place2'), c1, c2);
   // the phone frame crops to the laptop screen so "VPN disconnected" fits (Gemini fix 7)
@@ -254,48 +298,49 @@ export default function (K) {
   const vpn = (st) => K.portrait ? winIt(scrDoc(st), scrXY, scrBox) : lapIt(scrDoc(st));
   const lapOff = vpn(1), lapRe = vpn(2), lapOff2 = vpn(1);
   const c3 = bcap('The link often breaks', RED);
-  shot(F('place2', 0.55), K.portrait ? [lapOff, c3] : [tb, mug, lapOff, c3]);
+  shot(F('place2', 0.55), [lapOff, c3]);
   cut(F('place2', 0.74), lapRe); cut(F('place2', 0.88), lapOff2);
-  const it9 = personIt(9, P([30, 50], [50, 38]), P([42, 84], [92, 58]));
-  const itc = put(`<div style="width:${SCW / 100 * VW * U}px;text-align:center;white-space:normal">${tx('IT help desk', CAP * 1.25, AMB)}<div style="height:12px"></div>${tx('fixes computer problems', CAP * 0.85, TXT, 600)}</div>`, P([70, 50], [50, 82]));
-  shot(S('place3') + 0.2, [it9, itc]);
+  // the IT help desk: the colleague at his desk (right half of sc04)
+  const HD = [P({ zm: 2, fx: 0.78, fy: 0.32 }, { zm: 1.1, fx: 0.78, fy: 0.5 }), P({ zm: 2.08, fx: 0.78, fy: 0.3 }, { zm: 1.16, fx: 0.78, fy: 0.46 })];
+  main(S('place3') - 0.2, '04', HD[0], HD[1], dur('place3') + 0.5);
+  shot(S('place3') + 0.2, [pc(`<span style="color:${AMB}">IT help desk:</span> fixes computer problems`)]);
 
-  // =====================================================================  THE PHONE RINGS  call1-call4
-  const tb2 = table();
-  const tel1 = phoneIt(scrIncoming(), SIDE);
-  const ring1 = rings(tel1, S('call1') + 0.6, S('call2'));
-  const cDate = scap('14 July 2020, afternoon');
-  shot(S('call1') - 0.4, [tb2, tel1, ring1, cDate]);
-  const tel2 = phoneIt(scrOnCall, SIDE);
-  shot(S('call2'), [tb2, tel2]);
-  to(tel2, S('call2') + 0.1, 0.5, { dv: 0.25, r: -4 });
-  const cIT = scap('“IT help desk”', AMB);
-  add(S('call3') + 0.3, cIT);
-  const lapOff3 = vpn(1), cVpn = bcap('A real VPN problem', RED);
-  shot(F('call3', 0.58), [lapOff3, cVpn]);
-  // call4: phone top, badge below (Gemini fix 1)
-  const tel3 = phoneIt(scrOnCall, P([24, 50], [50, 30]), P([30, 86], [52, 46]));
-  const [BW, BH] = BX(...P([54, 48], [88, 26]), 1.55);
-  const bdg = put(badge(BW, BH), P([66, 40], [50, 66]));
-  const cKnow = cap('Knows your details', P([66, 76], [50, 84]), { w: P(52, 88), size: P(64, 70) });
-  shot(S('call4') - 0.1, [tel3, bdg, cKnow]);
+  // =====================================================================  THE PHONE RINGS  call1-call4  (sc01: the employee answers, happy)
+  main(S('call1') - 0.5, '01', P({ zm: 1, fx: 0.5, fy: 0.5 }, { zm: 1, fx: 0.42, fy: 0.5 }), P({ zm: 1.08, fx: 0.45, fy: 0.45 }, { zm: 1.07, fx: 0.42, fy: 0.45 }), E('call4') - S('call1') + 0.5);
+  shot(S('call1') - 0.3, [pc('14 July 2020, afternoon', AMB)]);
+  shot(S('call2') - 0.1, [pc('A caller says:')]);
+  shot(S('call3') + 0.2, [pc('“Hello. I am from the IT help desk.”', AMB)]);
+  const vc = winIt(scrDoc(1), PCXY, P([36, 50], [94, 28]));
+  shot(F('call3', 0.58), [vc, pc('A real VPN problem', RED)]);
+  const [BW, BH] = BX(...P([36, 50], [90, 26]), 1.55);
+  const bdg = put(badge(BW, BH), PCXY);
+  shot(S('call4') - 0.1, [bdg, pc('Knows your details')]);
 
   // =====================================================================  THE SIGN-IN PAGE  page1-page4
   const SIGNXY = P([50, 45], [50, 44]), SIGNB = P([78, 74], [94, 62]), SIGNCAP = P([50, 91], [50, 84]);
+  bg(S('page1') - 0.1, 'desk2');
   const sPage = winIt(scrSignin, SIGNXY, SIGNB);
   shot(S('page1') + 0.3, [sPage]);
   const cFake = cap("Not the company's website", SIGNCAP, { c: RED });
   add(F('page2', 0.6), cFake);
+  bg(S('page3') - 0.1, 'win2');
   const dA = desk('#2f4560', 'The employee types'), dB = desk('#0d141e', 'The caller types the same');
   shot(S('page3') + 0.2, [dA]);
   to(dA, S('page3') + 0.6, dur('page3') * 0.9, { n: 9 }, 'linear'); to(dB, S('page3') + 0.6, dur('page3') * 0.9, { n: 9 }, 'linear');
   // one desk at a time: cuts between the two desks (not a split screen)
   { let t = F('page3', 0.4), b = true; while (t < E('page3') - 0.3) { set(dB, t, { o: b ? 1 : 0 }); set(dA, t, { o: b ? 0 : 1 }); b = !b; t += 0.85; }
     set(dA, E('page3') - 0.3, { o: 0 }); set(dB, E('page3') - 0.3, { o: 1 }); cur = [dB]; }
-  const R1 = rig(SIDE);
-  shot(S('page4') - 0.15, [R1.ph, R1.th]);
-  to(R1.th, F('page4', 0.25), E('page4') - F('page4', 0.25) + 0.6, R1.near, 'out');
-  const c2nd = scap('The second check', AMB);
+  // sc02: the employee looks at her phone. Laptop: the approval phone beside her. Phone: the picture first, then the approval phone over a dimmed crop
+  const approve = (t, a, b, len) => {
+    const R = K.portrait ? rig(SIDE) : rig(RIGXY, RIGB);
+    main(t - 0.4, '02', a, b, len);
+    if (K.portrait) { shot(t, []); bg(t + 2, 'desk2'); add(t + 2, R.ph); add(t + 2, R.th); }
+    else shot(t, [R.ph, R.th]);
+    return R;
+  };
+  const R1 = approve(S('page4') - 0.15, P({ zm: 1, fx: 0.5, fy: 0.5 }, { zm: 1, fx: 0.47, fy: 0.5 }), P({ zm: 1.08, fx: 0.45, fy: 0.45 }, { zm: 1.06, fx: 0.47, fy: 0.48 }), E('turn') - S('page4') + 2);
+  to(R1.th, F('page4', P(0.25, 0.45)), E('page4') - F('page4', P(0.25, 0.45)) + 0.6, R1.near, 'out');
+  const c2nd = rc('The second check', AMB);
   add(F('page4', 0.6), c2nd);
   // YOUR TURN: the thumb stops just short of Approve; nothing else moves
   drop(S('turn') - 0.1, c2nd);
@@ -307,16 +352,17 @@ export default function (K) {
     return [p, ph];
   };
   const cSev = cap('Several employees got calls', P([75, 50], [50, 84]), { w: P(42, 88), size: P(64, 70) });
+  bg(S('act1') - 0.6, 'win1');
   const pe = [[2, 0], [4, 1], [6, 2]].map(([n, i]) => callee(n, i));
   pe.forEach(([p, ph], i) => { const t = F('act1', i / 3) - (i ? 0 : 0.3); shot(t, [p, ph, cSev]); [3, -3, 3, -3, 3, -3, 0].forEach((r, j) => to(ph, t + 0.3 + j * 0.08, 0.08, { r }, 'linear')); });
   const p5 = personIt(5, P([30, 50], [50, 38]), P([42, 84], [92, 58]));
   const cRep = scap('Some reported the call', MINT);
   shot(S('act2'), [p5, cRep]);
-  const R2 = rig(SIDE);
+  const R2 = approve(F('act2', 0.4), P({ zm: 1.12, fx: 0.42, fy: 0.42 }, { zm: 1.04, fx: 0.47, fy: 0.5 }), P({ zm: 1.18, fx: 0.42, fy: 0.42 }, { zm: 1.08, fx: 0.47, fy: 0.48 }), dur('act2') * 0.6 + 0.5);
   set(R2.th, 0, R2.near);
-  const cOne = scap('Some approved', RED);
-  shot(F('act2', 0.4), [R2.ph, R2.th, cOne]);
-  pressAt(R2, F('act2', 0.8));
+  add(F('act2', 0.4) + 0.3, rc('Some approved', RED));
+  pressAt(R2, F('act2', P(0.8, 0.85)));
+  bg(E('act2') - 0.4, 'shelf3');
   const hk1 = workstation(scrGranted);
   shot(E('act2') - 0.2, [hk1.dsk, hk1.lap, hk1.hs, ...(hk1.hn ? [hk1.hn] : [])]);
   const cIn = cap('Inside the company', WSCAP, { w: WSW });
@@ -328,6 +374,7 @@ export default function (K) {
   const cChg = bcap("Can change any account's email and password", RED);
   swap(S('act4'), cNext, cChg);
   const cDay = bcap('15 July, afternoon', AMB);
+  bg(S('act5') - 0.4, 'win2');
   const pf = ['Digital money company', 'Public figure', 'Business'].map((l, i) => prof({ label: l, hue: hues[i] }));
   shot(S('act5') - 0.1, [pf[0], cDay]); shot(F('act5', 0.66), [pf[1], cDay]); shot(F('act5', 0.86), [pf[2]]);
   const pfPost = prof({ label: 'Business', hue: hues[2], post: 1, taken: 1 });
@@ -341,27 +388,20 @@ export default function (K) {
   shot(S('act7') - 0.3, [dv1, cMil]); shot(F('act7', 0.38), [dv2, cMil]); shot(F('act7', 0.75), [dv3, cMil]);
 
   // =====================================================================  THE TRUTH  rev1-rev3
-  const dB2 = desk('#0d141e', 'The second keyboard');
-  set(dB2, 0, { n: 9 });
-  shot(S('rev1') - 0.2, [dB2]);
-  const ws = workstation(scrSignin, SURF);
-  const cNot = cap('Not the IT help desk', WSCAP, { c: RED, w: WSW });
-  [ws.dsk, ws.lap, ws.hs, ws.hn].filter(Boolean).forEach(x => fadeIn(x, S('rev1') + 0.6, 0.5, { scale: 1.25 }));
-  fadeOut(dB2, S('rev1') + 0.8, 0.4); cur = [...ws.list]; add(S('rev1') + 0.9, cNot);
-  const cPage = cap('Their page', WSCAP, { c: RED, w: WSW });
-  swap(S('rev2'), cNot, cPage);
-  const lap2 = put(laptop(ws.LW, ws.LH, scrSession, { case: '#1b2533', base: '#273346' }), P([38, 42], [50, 28]));
-  const cSign = cap('Their sign-in', WSCAP, { c: RED, w: WSW });
-  add(F('rev2', 0.5), lap2); swap(F('rev2', 0.5), cPage, cSign);
-  set(ws.lap, F('rev2', 0.5) + 0.45, { o: 0 }); cur = cur.filter(x => x !== ws.lap);
-  const cOnly = cap('Only a phone and a believable story', WSCAP, { c: AMB, w: WSW });
-  swap(S('rev3'), cSign, cOnly);
-  to(ws.hs, S('rev3') + 0.2, 0.7, { s: 1.3 }); [lap2, ws.hn].filter(Boolean).forEach(x => to(x, S('rev3') + 0.2, 0.7, { o: 0.4 }));
+  // sc03: the man behind the call, friendly and persuasive; his page and his sign-in sit beside him as cards
+  main(S('rev1') - 0.4, '03', P({ zm: 1, fx: 0.5, fy: 0.5 }, { zm: 1, fx: 0.42, fy: 0.5 }), P({ zm: 1.08, fx: 0.45, fy: 0.45 }, { zm: 1.06, fx: 0.42, fy: 0.46 }), E('rev3') - S('rev1') + 0.5);
+  shot(S('rev1') - 0.1, [pc('But the caller was never the IT help desk', RED)]);
+  const RCB = P([38, 60], [90, 38]), RCXY = P([75, 44], [50, 64]);
+  const pgW = winIt(scrSignin, RCXY, RCB), sesW = winIt(scrSession, RCXY, RCB);
+  shot(S('rev2') - 0.1, [pgW, pc(P('The page was theirs', 'Their page'), RED)]);
+  shot(F('rev2', 0.5), [sesW, pc(P('The approval: their sign-in', 'Their sign-in'), RED)]);
+  shot(S('rev3') - 0.1, [pc('Only a phone, a fake page and a believable story', AMB)]);
 
   // =====================================================================  HOW IT ENDED  end1-end6
   const m1 = monIt(scrAlert('Suspicious call reported', AMB)), m2 = monIt(scrAlert('Unusual sign-in reported', AMB));
   const m3 = monIt(scrAlert('Accounts taken over', RED)), m4 = monIt(scrAlert('Hackers pushed out', MINT, '✓'));
   const cMorn = bcap('That morning', AMB), cHours = bcap('It took hours', RED);
+  bg(S('end1') - 0.6, 'plant3'); bg(S('end3') - 0.6, 'desk1'); bg(S('end5') - 0.6, 'win1');
   shot(S('end1') - 0.3, [m1, cMorn]); shot(F('end1', 0.24), [m2, cMorn]); shot(F('end1', 0.5), [m3, cHours]); shot(F('end1', 0.86), [m4, cHours]);
   const tw1 = winIt(scrTornado(0), BIG, P([82, 74], [94, 60])), tw2 = winIt(scrTornado(1), BIG, P([82, 74], [94, 60]));
   const cStop = bcap('Many accounts stopped from posting'), cCant = bcap('Cannot publish', RED);
@@ -383,46 +423,53 @@ export default function (K) {
   shot(S('end6'), [d3]); add(F('end6', 0.5), cWfh);
 
   // =====================================================================  THE TRICK  trick1-trick3
+  bg(S('trick1') - 0.6, 'desk2');
   const t1l = lapIt(scrDoc(1), {}, P([36, 44], [50, 28]), P([58, 66], [94, 30]));
   const t1p = phoneIt(scrIncoming(''), P([82, 48], [50, 60]), P([22, 72], [60, 30]));
   const cNorm = cap('Sounds like normal help', P([50, 91], [50, 84]), { c: AMB });
   shot(S('trick1') - 0.2, [t1l, t1p, cNorm]);
-  const homes = [['#2a2033', plantSvg], ['#1d2f2a', lampSvg], ['#33291c', mugSvg]].map(([c, svg]) => [
-    put(`<div style="width:${VW * U}px;height:${VH * U}px;background:${c}"></div>`, [50, 50]), lapIt(scrDoc(1)), prop(svg, P([88, 70], [80, 66]))]);
+  // many homes, one broken link each: the laptop over three different crops
+  const homes = [0, 1, 2].map(() => lapIt(scrDoc(1)));
   const cVn = bcap('VPN calls were normal');
-  homes.forEach((h, i) => shot(F('trick2', i * 0.2) - (i ? 0 : 0.1), [...h, cVn]));
-  const it9b = personIt(9, P([30, 50], [50, 38]), P([42, 84], [92, 58]));
-  const cHd = scap('So a help desk call did not seem strange');
-  shot(F('trick2', 0.6), [it9b, cHd]);
-  const R3 = rig(SIDE); set(R3.th, 0, R3.near);
-  const cOwn = scap('Your password, your approval', AMB);
-  shot(S('trick3') - 0.1, [R3.ph, R3.th, cOwn]);
-  pressAt(R3, F('trick3', 0.45));
+  ['desk1', 'winB', 'win2'].forEach((k, i) => { const t = F('trick2', i * 0.2) - (i ? 0 : 0.1); bg(t - 0.3, k, 0.3); shot(t, [homes[i], cVn]); });
+  main(F('trick2', 0.6) - 0.3, '04', P({ zm: 2.1, fx: 0.78, fy: 0.3 }, { zm: 1.2, fx: 0.78, fy: 0.46 }), P({ zm: 2, fx: 0.78, fy: 0.33 }, { zm: 1.12, fx: 0.78, fy: 0.5 }), dur('trick2') * 0.4 + 0.5);
+  shot(F('trick2', 0.6), [pc('So a help desk call did not seem strange')]);
+  const R3 = approve(S('trick3') - 0.1, P({ zm: 1.15, fx: 0.46, fy: 0.42 }, { zm: 1.1, fx: 0.47, fy: 0.45 }), P({ zm: 1.2, fx: 0.45, fy: 0.42 }, { zm: 1.14, fx: 0.47, fy: 0.45 }), dur('trick3') * 0.72);
+  set(R3.th, 0, R3.near);
+  add(S('trick3') + 0.2, rc('Your password, your approval', AMB));
+  pressAt(R3, F('trick3', P(0.45, 0.5)));
+  bg(F('trick3', 0.72) - 0.3, 'shelf3');
   const hk2 = workstation(scrGranted), cTheirs = cap('Their sign-in', WSCAP, { c: RED, w: WSW });
   shot(F('trick3', 0.72), [...hk2.list, cTheirs]);
 
   // =====================================================================  ONE CALL BACK  back1-back6 (imagined)
-  const tb3 = table(), mug3 = prop(mugSvg, P([88, 72], [84, 64]));
+  bg(S('back1') - 0.6, 'desk1');
   const bl = vpn(1), cIm = bcap('Imagine: that afternoon again', AMB);
-  shot(S('back1') - 0.3, [...(K.portrait ? [] : [tb3, mug3]), bl, cIm]);
-  const tb4 = table(), btel = phoneIt(scrIncoming(), SIDE), bring = rings(btel, S('back2') + 0.2, E('back2'));
-  const cSame = scap('The same call');
-  shot(S('back2') - 0.1, [tb4, btel, bring, cSame]);
-  const btel2 = phoneIt(scrOnCall, SIDE), cBack = scap('“I will call you back.”', MINT);
-  shot(S('back3') - 0.1, [tb4, btel2, cBack]);
+  shot(S('back1') - 0.3, [bl, cIm]);
+  // sc01 again: the same call; the phone sits beside her (laptop) or below her face (phone)
+  main(S('back2') - 0.5, '01', P({ zm: 1.04, fx: 0.47, fy: 0.48 }, { zm: 1, fx: 0.42, fy: 0.5 }), P({ zm: 1.1, fx: 0.45, fy: 0.45 }, { zm: 1.06, fx: 0.42, fy: 0.46 }), E('back3') - S('back2'));
+  const PHXY = P([77, 46], [50, 66]), PHB2 = P([24, 76], [44, 34]);
+  const btel = phoneIt(scrIncoming(P('Incoming call', '')), PHXY, PHB2), bring = rings(btel, S('back2') + 0.2, E('back2'));
+  shot(S('back2') - 0.1, [btel, bring, pc('The same call, the same request')]);
+  const btel2 = phoneIt(scrOnCallT(P('On a call', '')), PHXY, PHB2);
+  shot(S('back3') - 0.1, [btel2, pc('“I will call you back.”', MINT)]);
   to(btel2, F('back3', 0.3), 0.5, { dv: -0.4, r: -10 });
+  bg(F('back3', 0.5) - 0.3, 'win1', 0.3);
   const ct1 = winIt(scrContacts(1)), ct2 = winIt(scrContacts(2)), cUsual = bcap('The usual number', MINT);
   shot(F('back3', 0.5), [ct1, cUsual]); cut(F('back3', 0.85), ct2);
-  const it9c = personIt(9, P([30, 50], [50, 38]), P([42, 84], [92, 58]), [S('back5'), E('back5')]);
-  const cQ = cap('“Did you just call me about my VPN?”', SCAP, { w: SCW, size: P(60, 70) });
-  const cNo = cap('“No. We did not call you.”', SCAP, { c: MINT, size: P(72, 80), w: SCW });
-  shot(S('back4') - 0.1, [it9c, cQ]); swap(S('back5') - 0.1, cQ, cNo);
-  const bdoc = lapIt(scrDoc(0)), bsign = winIt(scrSignin, LAPXY, P([50, 46], [70, 22]));
+  // sc04: the call back. She asks, the real help desk answers (the phone pans from her to him)
+  const s04 = main(S('back4') - 0.4, '04', P({ zm: 1, fx: 0.5, fy: 0.5 }, { zm: 1, fx: 0.25, fy: 0.5 }), P({ zm: 1.06, fx: 0.5, fy: 0.45 }, { zm: 1.04, fx: 0.25, fy: 0.46 }), P(E('back5') - S('back4') + 0.4, S('back5') - S('back4')));
+  if (K.portrait) move(s04, S('back5') - 0.4, 1.0, { fx: 0.78 });
+  const cQ = pc('“Did you just call me about my VPN?”'), cNo = pc('“No. We did not call you.”', MINT);
+  shot(S('back4') - 0.1, [cQ]); swap(S('back5') - 0.1, cQ, cNo);
+  bg(S('back6') - 0.4, 'desk1');
+  const bdoc = lapIt(scrDoc(0)), bsign = winIt(scrSignin, LAPXY, P([50, 46], [90, 40]));
   const cOne1 = bcap('One call back', AMB);
   shot(S('back6') - 0.1, [bdoc, bsign, cOne1]);
   to(bsign, S('back6') + 0.5, 0.5, { s: 0.2, o: 0 }, 'in');
 
   // =====================================================================  THE IDEA BEHIND IT  idea1-idea14
+  bg(S('idea1') - 0.6, 'win1');
   const iTel = phoneIt(scrIncoming(), MIDP, P([30, 76], [84, 66]));
   shot(S('idea1') - 0.3, [iTel]);
   fadeIn(iTel, S('idea1') - 0.3, 0.8, { scale: 0.85 });
@@ -433,6 +480,7 @@ export default function (K) {
   shot(F('idea2', 0.3), [em, cPh]);
   const iTel3 = phoneIt(scrOnCall, SIDE), cVv = scap('Vishing: by voice', AMB);
   shot(F('idea2', 0.62), [iTel3, cVv]);
+  bg(S('idea3') - 0.4, 'shelf3');
   const [HW2, HH2] = BX(...P([32, 72], [86, 56]), 1);
   const hs2 = put(headsetSvg(HW2, HH2), SIDE), cPre = scap('Pretends to be from your company', RED);
   shot(S('idea3'), [hs2, cPre]);
@@ -440,6 +488,7 @@ export default function (K) {
   const cPw = scap('To get your password and your approval', RED);
   shot(F('idea3', 0.55), [R4.ph, R4.th, cPw]);
   // one in three: three big phones, one lit coral (Gemini fix 5)
+  bg(S('idea5') - 0.6, 'desk2');
   const PB3 = P([20, 64], [30, 58]), px3 = P([[27, 40], [50, 40], [73, 40]], [[18, 40], [50, 40], [82, 40]]);
   const tri = px3.map(xy => phoneIt(scrIncoming(''), xy, PB3));
   const triRed = phoneIt((sw, sh) => `<div style="position:absolute;inset:0;background:${RED}"></div><div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:${sw * 0.5}px;height:${sw * 0.5}px;border-radius:50%;background:#fff;display:grid;place-items:center">${handset(sw * 0.28, RED)}</div>`, px3[1], PB3);
@@ -449,6 +498,7 @@ export default function (K) {
   shot(S('idea5b') - 0.1, [tri[0], triRed, tri[2], f13]);
   drop(S('idea6'), f13);
   // the four steps as one 3-beat loop: call, fake page, approval (Gemini fix 6)
+  bg(S('idea7') - 0.6, 'win2');
   const lTel = phoneIt(scrIncoming(), SIDE), lTelR = rings(lTel, S('idea7') + 0.2, E('idea7'));
   const cIT2 = scap('“IT help desk”, about a real problem', AMB);
   shot(S('idea7') - 0.2, [lTel, lTelR, cIT2]);
@@ -461,6 +511,7 @@ export default function (K) {
   const cInn = scap('The hackers are in', RED);
   swap(S('idea10'), cType, cInn);
   // warning signs on the same three objects
+  bg(S('idea11') - 0.6, 'plant3');
   const wTel = phoneIt(scrIncoming(), SIDE), wRing = rings(wTel, S('idea11'), F('idea11', 0.5));
   const cUn = scap('A call you did not ask for', RED);
   shot(S('idea11') - 0.2, [wTel, wRing, cUn]);
@@ -470,9 +521,11 @@ export default function (K) {
   const cNs = scap('You did not start this', RED);
   shot(S('idea11b') - 0.1, [wR.ph, wR.th, cNs]);
   // idea12: no policy box: the call itself, with the rule beside it
+  bg(S('idea12') - 0.4, 'desk1');
   const pTel = phoneIt(scrIncoming('IT help desk'), SIDE);
   const cNever = cap('“We will never ask for your password by phone.”', SCAP, { c: MINT, w: SCW });
   shot(S('idea12') - 0.1, [pTel, cNever]);
+  bg(S('idea13') - 0.4, 'winB');
   const hTel = phoneIt(scrOnCall, SIDE), cHang = scap('Hang up', MINT);
   shot(S('idea13') - 0.1, [hTel, cHang]);
   to(hTel, S('idea13') + 0.4, 0.6, { dv: -0.4, r: -10 });
@@ -482,16 +535,19 @@ export default function (K) {
   shot(S('idea14') - 0.1, [rp1, cRp]); cut(F('idea14', 0.35), rp2); swap(F('idea14', 0.45), cRp, cHelp);
 
   // =====================================================================  REMEMBER  close1-close3 (three physical actions, one at a time)
+  bg(S('close1') - 0.6, 'shelf3');
   const [HW3, HH3] = BX(...P([32, 72], [86, 56]), 1);
   const hs3 = put(headsetSvg(HW3, HH3), SIDE), cVoice = scap('A voice can say “help desk”');
   shot(S('close1') - 0.3, [hs3, cVoice]);
   const kTel = phoneIt(scrIncoming('IT help desk'), SIDE), cMay = scap('It may not be', RED);
   shot(F('close1', 0.6), [kTel, cMay]);
+  bg(S('close2') - 0.2, 'desk2');
   const kTel2 = phoneIt(scrOnCall, SIDE), cHang2 = scap('Hang up', MINT);
   shot(S('close2') + 0.2, [kTel2, cHang2]);
   to(kTel2, F('close2', 0.35), 0.6, { dv: -0.4, r: -10 });
   const kc = winIt(scrContacts(0)), cKnown = bcap('Call back on a number you know', MINT);
   shot(F('close2', 0.62), [kc, cKnown]);
+  bg(S('close3') - 0.7, 'win1');
   const dc = dur('close3');
   const fd = phoneIt(() => '', MIDP, P([30, 76], [84, 66]), { backside: 1 }), wStop = cap('Stop.', P([50, 91], [50, 84]), { c: RED, size: P(60, 84) });
   const fdTel = phoneIt(scrIncoming(), MIDP, P([30, 76], [84, 66]));

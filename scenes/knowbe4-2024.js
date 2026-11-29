@@ -1,82 +1,146 @@
 // knowbe4-2024 "The New Colleague". Form: minute by minute, after a long-fuse opening (the hiring). No map.
 // Facts: lessons/knowbe4-2024/facts.md (KnowBe4 blog, 23 July 2024 + FAQ + October 2024 hiring changes).
+// Rule 14 look: every moment stands on an illustrated scene (web/art/knowbe4-2024/sc01-sc04.png, reused with different crops),
+// with ONE big readable object or caption on top at a time (text at least 4% of the frame height, captions at least 6%).
 import { kit } from '../kit.js';
 
 export default function (K) {
-  const { S, E, dur, P, VW, VH, COL, el, to, set, fadeIn, fadeOut, cam, cover, dip, tile, talk, art } = K;
-  const X = kit(K), { W, go, check, cross, svgPhone, svgMon, svgBld } = X;
+  const { S, E, dur, P, VW, VH, U, COL, el, to, set, fadeIn, fadeOut, cam, cover, dip, art } = K;
+  const X = kit(K), { W, go, check } = X;
   const hideAt = (list, t) => list.forEach(x => set(x, t, { o: 0 }));
+  const F = (id, f) => S(id) + dur(id) * f;
   let t;
   cam(0, 0, [0, 20], 360);
   const back = cover(1, 2); set(back, 0, { o: 1 });
-  const line = (s, c = COL.ink, size = P(36, 34), it = false) => `<div style="font-family:var(--disp);font-weight:${it ? 400 : 700};${it ? 'font-style:italic;' : ''}font-size:${size}px;color:${c};line-height:1.2">${s}</div>`;
   const hm = m => `${Math.floor(m / 60)}:${String(Math.floor(m % 60)).padStart(2, '0')}`;
+  const FONT = "Arial,'Segoe UI',sans-serif";
 
-  // a digital clock; prop m = minutes after midnight
-  const clock = (u, v, size) => el(`<div class="col center" style="align-items:center;gap:4px"><span class="hd" style="font-size:${P(14, 18)}px;color:${COL.muted}">15 July 2024 · evening</span><span class="num ck" style="font-size:${size}px">21:55</span></div>`,
-    { u, v, z: 32, props: { m: 21 * 60 + 55, alarm: 0 }, fn: (tt, st, n) => { const c = n.querySelector('.ck'); c.textContent = hm(st.m); c.style.color = st.alarm > 0.5 && Math.floor(tt * 3) % 2 ? COL.red : COL.ink; } });
+  // ------------------------------------------------------------ the pictures: full frame, Ken Burns through props zm (zoom), fx/fy (focus)
+  const IA = 1671 / 941;
+  let zb = 20;
+  function pic(n, init) {
+    const PW = VW * U, PH = VH * U;
+    const it = el(`<div style="position:relative;width:${PW}px;height:${PH}px;overflow:hidden;background:#0B1629"><img src="${art}knowbe4-2024/sc${n}.png" style="position:absolute;left:0;top:0;max-width:none;transform-origin:0 0"></div>`,
+      { u: 0, v: 0, z: ++zb, props: { zm: 1, fx: 0.5, fy: 0.5, ...init } });
+    const img = it.node.querySelector('img');
+    it.fn = (tt, st) => {
+      const iw = Math.max(PW, PH * IA) * st.zm, ih = iw / IA;
+      const x = Math.min(0, Math.max(PW - iw, PW / 2 - st.fx * iw)), y = Math.min(0, Math.max(PH - ih, PH / 2 - st.fy * ih));
+      img.style.width = iw + 'px'; img.style.height = ih + 'px'; img.style.transform = `translate(${x}px,${y}px)`;
+    };
+    return it;
+  }
+  const move = (it, tt, d, p) => to(it, tt, d, p, 'smooth');
+  const drift = (it, tt, d, p) => to(it, tt, d, p, 'linear');
+  const push = (c, k = 1.07) => ({ ...c, zm: c.zm * k });
+  // crops (laptop, phone): the phone crop sits on the people, never letterboxed
+  const CR = {
+    office: P({ zm: 1, fx: 0.5, fy: 0.5 }, { zm: 1, fx: 0.46, fy: 0.5 }),
+    hrWoman: P({ zm: 1.8, fx: 0.25, fy: 0.45 }, { zm: 1.15, fx: 0.3, fy: 0.45 }),
+    onScreen: P({ zm: 2.3, fx: 0.62, fy: 0.58 }, { zm: 1.5, fx: 0.62, fy: 0.55 }),
+    cv: P({ zm: 2.6, fx: 0.83, fy: 0.82 }, { zm: 1.8, fx: 0.83, fy: 0.8 }),
+    secWide: P({ zm: 1, fx: 0.5, fy: 0.5 }, { zm: 1, fx: 0.4, fy: 0.5 }),
+    alert: P({ zm: 2.2, fx: 0.7, fy: 0.6 }, { zm: 1.4, fx: 0.7, fy: 0.6 }),
+    secMan: P({ zm: 1.6, fx: 0.42, fy: 0.5 }, { zm: 1.1, fx: 0.44, fy: 0.5 }),
+    farm: P({ zm: 1.04, fx: 0.45, fy: 0.5 }, { zm: 1, fx: 0.38, fy: 0.5 }),
+    shelf: P({ zm: 1.8, fx: 0.85, fy: 0.45 }, { zm: 1.2, fx: 0.85, fy: 0.45 }),
+    phoneWide: P({ zm: 1, fx: 0.5, fy: 0.5 }, { zm: 1, fx: 0.4, fy: 0.5 }),
+    phoneWoman: P({ zm: 1.5, fx: 0.35, fy: 0.45 }, { zm: 1.1, fx: 0.35, fy: 0.45 }),
+    parcel: P({ zm: 2.2, fx: 0.84, fy: 0.75 }, { zm: 2.0, fx: 0.85, fy: 0.85 }),
+  };
+  // the background track: a new picture fades in (or cuts in under a dip), the old one goes once covered
+  let curBg = null;
+  function bg(n, tt, crop, d, fade = 0.5) {
+    const p = pic(n, crop);
+    if (fade) fadeIn(p, tt, fade); else set(p, tt, { o: 1 });
+    if (curBg) fadeOut(curBg, tt + fade + 0.02, 0.05);
+    curBg = p;
+    if (d) drift(p, tt, d, push(crop));
+    return p;
+  }
+  // the object track: one big object or caption at a time
+  let cur = null;
+  function show(tt, it) { if (cur && cur !== it) fadeOut(cur, tt, 0.25); if (it) fadeIn(it, tt + 0.2, 0.35, { scale: 0.97 }); cur = it; return it; }
+  const clear = tt => { if (cur) set(cur, tt, { o: 0 }); cur = null; };
 
-  // =====================================================================  1. NINE FIFTY-FIVE
-  const ck1 = clock(0, P(1.2, 2.2), P(130, 110));
+  // a caption on a dark band at the bottom: at least 6% of the frame height
+  const CAP = P(52, 88);
+  const band = (inner, maxW = P(0.9, 0.96) * VW * U) => `<div style="box-sizing:border-box;width:max-content;max-width:${maxW}px;text-align:center;white-space:normal;background:rgba(8,14,26,.84);border-radius:${CAP * 0.34}px;padding:${CAP * 0.26}px ${CAP * P(0.5, 0.25)}px ${CAP * 0.3}px;box-shadow:0 10px 34px rgba(0,0,0,.4)">${inner}</div>`;
+  const capHtml = (s, c, pre, size = CAP) => `${pre ? `<div style="font:700 ${Math.round(CAP * 0.66)}px ${FONT};color:${COL.gold};margin-bottom:${CAP * 0.12}px">${pre}</div>` : ''}<div style="font:800 ${size}px/1.15 ${FONT};color:${c}">${s}</div>`;
+  const cap = (s, c = COL.ink, pre = '') => el(band(capHtml(s, c, pre)), { u: 0, v: -VH / 2 + P(0.22, 0.4), anchor: 'b', z: 150 });
+  // the same band, in the middle of the frame (titles)
+  const mid = (s, c = COL.ink, pre = '', size = P(72, 96)) => el(band(capHtml(s, c, pre, size)), { u: 0, v: P(2.6, 4.6), z: 150 });
+
+  // over a picture: one big readable card, text at least 4% of the frame height. It shows the latest step only (prop n), never a stack
+  const FS = P(32, 57);
+  function stepCard(title, items, o) {
+    const it = el(`<div class="sc-h" style="font:700 ${FS}px/1.25 var(--ui);color:#6b7785"></div><div class="sc-l" style="font:700 ${FS}px/1.25 var(--ui);color:#1f2a37;margin-top:${FS * 0.25}px"></div>`,
+      { cls: 'bank', z: 120, style: `padding:${FS * 0.4}px ${FS * 0.6}px;white-space:normal`, props: { n: 0 }, ...o });
+    const h = it.node.querySelector('.sc-h'), l = it.node.querySelector('.sc-l'); let last = -1;
+    it.fn = (tt, st) => { const n = Math.floor(st.n + 1e-6); if (n === last) return; last = n;
+      h.textContent = n ? `${title} · ${n} of ${items.length}` : title;
+      l.style.display = n ? 'flex' : 'none';
+      if (n) { const [ic, s] = items[n - 1]; l.innerHTML = `<span style="display:flex;align-items:flex-start;gap:${FS * 0.35}px">${check('#15803d', FS)}<span>${ic} ${s}</span></span>`; } };
+    return it;
+  }
+  const CARD_XY = { u: P(3.75, 0), v: P(2.7, 5.3), w: P(6.4, 7.4) };     // top right on the wall (laptop), top (phone)
+
+  // a digital clock on a dark chip; prop m = minutes after midnight
+  const clock = (u, v, size) => el(`<div class="col center" style="align-items:center;gap:4px"><span class="hd" style="font-size:${FS}px;color:${COL.muted};white-space:normal;text-align:center;max-width:${P(900, 740)}px">15 July 2024 · evening</span><span class="num ck" style="font-size:${size}px">21:55</span></div>`,
+    { u, v, z: 130, cls: 'chip', props: { m: 21 * 60 + 55, alarm: 0 }, fn: (tt, st, n) => { const c = n.querySelector('.ck'); c.textContent = hm(st.m); c.style.color = st.alarm > 0.5 && Math.floor(tt * 3) % 2 ? COL.red : COL.ink; } });
+
+  // =====================================================================  1. NINE FIFTY-FIVE (the alert on the security screen)
+  bg('02', 0, CR.alert, S('open4') - 0.3, 0);
+  const ck1 = clock(0, P(1.0, 2.0), P(130, 120));
   W(S('open1') - 0.2); fadeIn(ck1, go(0.6), 0.6, { scale: 0.85 });
-  const alarm = el(`<span class="lbl hd" style="font-size:${P(20, 22)}px">⚠️ Alarm: strange activity · new employee</span>`, { u: 0, v: P(-0.8, -0.6), cls: 'chip f-red', z: 32 });
-  W(S('open2') + 0.2); t = go(0.4); fadeIn(alarm, t, 0.4, { scale: 1.4 }); set(ck1, t, { alarm: 1 });
-  const cut = el(`<div class="lbl" style="gap:18px">${svgMon(70, COL.red)}<span class="disp" style="font-size:${P(32, 30)}px">Laptop cut off</span></div>`, { u: 0, v: P(-2.4, -2.4), z: 32 });
-  W(S('open3') + 0.2); t = go(1.4); to(ck1, t, 1.4, { m: 22 * 60 + 20, alarm: 0 }, 'linear'); fadeIn(cut, t + 1.2, 0.4, { scale: 1.3 });
-  const tc = el(`<div class="col center" style="align-items:center;gap:18px"><span class="chip small f-gold hd" style="font-size:15px">A true story</span>` +
-    `<div class="disp" style="font-size:${P(54, 40)}px">The New Colleague</div><div style="width:250px;height:3px;background:${COL.gold}"></div></div>`, { u: 0, v: 0, z: 33 });
-  W(S('open4') - 0.3); t = go(0.4); [ck1, alarm, cut].forEach(x => fadeOut(x, t, 0.4));
-  fadeIn(tc, go(1.4), 1.0, { shift: [0, -0.1] });
+  W(S('open2') + 0.2); t = go(0.4); show(t - 0.2, cap('Alarm: strange activity · a new employee', COL.red)); set(ck1, t, { alarm: 1 });
+  W(S('open3') + 0.2); t = go(1.4); to(ck1, t, 1.4, { m: 22 * 60 + 20, alarm: 0 }, 'linear');
+  show(t - 0.2, cap('25 minutes later: his laptop is cut off'));
+  W(S('open4') - 0.3); t = go(0.4); fadeOut(ck1, t, 0.4);
+  bg('01', t, CR.office, E('open4') + 0.6 - t);
+  show(t + 0.2, mid('The New Colleague', COL.ink, 'A true story'));
 
   // =====================================================================  2. THE HIRING (a checklist that turns green)
-  const off = X.office(1);
-  const tag = el(`<div class="col"><span class="hd" style="font-size:12px;color:${COL.gold}">KnowBe4</span><span class="hd" style="font-size:17px">The hiring office</span></div>`,
-    { u: -VW / 2 + 0.4, v: VH / 2 - P(0.4, 0.75), anchor: 'tl', cls: 'chip', z: 16 });
-  W(S('fuse1') - 0.6); t = go(0.6); fadeOut(tc, t, 0.4); fadeIn(off, t, 0.8, { scale: 1.06 }); fadeIn(tag, t + 0.4, 0.4);
-  const job = el(`<div class="col" style="gap:8px;white-space:normal;width:${P(520, 640)}px"><span class="hd" style="font-size:13px;color:#6b7785">Job opening</span>` +
-    `<b style="font:700 ${P(26, 30)}px var(--ui)">Software engineer</b><span style="font:${P(18, 22)}px var(--ui);color:#45505e">a person who builds computer programs</span></div>`,
-    { u: P(3.4, 0), v: P(1.6, -1.7), cls: 'bank', z: 20, style: 'padding:20px 26px' });
-  W(S('fuse1') + 0.8); fadeIn(job, go(0.5), 0.5, { shift: [0, 0.15] });
-  // the checklist
+  W(S('fuse1') - 0.6); t = go(0.6);
+  const sc1 = bg('01', t, CR.hrWoman, S('fuse3') - 0.3 - t);
+  const job = el(`<div class="col" style="gap:${FS * 0.2}px;white-space:normal"><span style="font:700 ${FS}px var(--ui);color:#6b7785">KnowBe4 · Job opening</span>` +
+    `<b style="font:800 ${FS * 1.3}px/1.15 var(--ui);color:#1f2a37">Software engineer</b><span style="font:${FS}px/1.25 var(--ui);color:#45505e">a person who builds computer programs</span></div>`,
+    { ...CARD_XY, cls: 'bank', z: 120, style: `padding:${FS * 0.4}px ${FS * 0.6}px` });
+  show(S('fuse1') + 0.4, job);
   const ITEMS = [['📢', 'Job posted'], ['📄', 'Applications arrived'], ['🎥', '4 video interviews'], ['🖼️', 'Face matches the photo'],
     ['🔎', 'Background check: clear'], ['✉️', 'References: by email'], ['💻', 'Hired · laptop sent']];
-  const list = el(`<div class="bk-bar"><span class="dots"><i></i><i></i><i></i></span>Hiring checklist</div><div class="ck-rows" style="padding:10px 22px 16px"></div>`,
-    { u: P(3.4, 0), v: P(-0.4, -3.6), w: P(6.4, 7.2), cls: 'bank', z: 21, props: { n: 0 } });
-  {
-    const rows = list.node.querySelector('.ck-rows'); let last = -1;
-    list.fn = (tt, st) => { const n = Math.floor(st.n + 1e-6); if (n === last) return; last = n;
-      rows.innerHTML = ITEMS.map(([ic, s], i) => `<div style="display:flex;align-items:center;gap:12px;padding:7px 0;font:${P(18, 22)}px var(--ui);opacity:${i < n ? 1 : 0.25}"><span style="width:28px">${i < n ? check('#15803d', 24) : ''}</span><span>${ic} ${s}</span></div>`).join(''); };
-  }
-  W(S('fuse2')); t = go(0.5); fadeOut(job, t, 0.3); fadeIn(list, t + 0.1, 0.5, { shift: [0, 0.15] });
+  const step1 = stepCard('Hiring checklist', ITEMS, CARD_XY);
+  show(S('fuse2') - 0.1, step1);
   [['fuse2', 0.35, 1], ['fuse2', 0.75, 2], ['fuse3', 0.3, 3], ['fuse4', 0.55, 4], ['fuse5', 0.6, 5], ['fuse6', 0.6, 6], ['fuse7', 0.5, 7]]
-    .forEach(([id, f, n]) => to(list, S(id) + dur(id) * f, 0.05, { n }));
-  // the video interview and the photo (fuse3-fuse4)
-  const vi = tile(3, 'Applicant', { w: P(3.0, 3.4), h: P(1.9, 2.1), u: P(-3.4, 0), v: P(-2.2, 1.6), z: 22, o: 0 });
-  const photo = el(`<div class="col center" style="align-items:center;gap:6px"><div style="width:120px;height:120px;border-radius:12px;overflow:hidden;background:#dfe6ee;border:4px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.4)"><img src="${art}cast/p3_a.png" style="width:100%;height:100%;object-fit:cover;object-position:top"></div><span class="hd" style="font-size:12px">Photo on the application</span></div>`,
-    { u: P(-0.9, 2.7), v: P(-2.2, 1.6), z: 22 });
-  W(S('fuse3') + 0.2); fadeIn(vi, go(0.5), 0.5, { scale: 0.9 }); talk(vi, X.now, S('fuse4') + 1.5, 0);
-  W(S('fuse4') + 0.3); fadeIn(photo, go(0.5), 0.5, { scale: 0.8 });
-  const box = el(`<div class="col center" style="align-items:center;gap:6px"><span style="font-size:${P(64, 70)}px">📦</span><span class="ui" style="font-size:${P(17, 20)}px">to the address he gave</span></div>`, { u: P(-1.8, -2.4), v: P(-2.2, 1.4), z: 23 });
-  W(S('fuse7') + dur('fuse7') * 0.55); t = go(0.8); fadeOut(vi, t, 0.4); fadeOut(photo, t, 0.4); fadeIn(box, t + 0.3, 0.5, { shift: [0.6, 0] });
-  to(box, t + 1.2, 1.2, { du: P(-3.5, 3.5), o: 0 }, 'in');
+    .forEach(([id, f, n]) => to(step1, F(id, f), 0.05, { n }));
+  // the video interviews: the camera pulls back to the call, then onto the face on the screen and the photo on the CV
+  move(sc1, S('fuse3') - 0.3, 1.5, P({ zm: 1, fx: 0.5, fy: 0.5 }, { zm: 1, fx: 0.46, fy: 0.5 }));
+  drift(sc1, S('fuse3') + 1.3, E('fuse3') - S('fuse3') - 1.3, P({ zm: 1.06, fx: 0.5, fy: 0.55 }, { zm: 1, fx: 0.48, fy: 0.5 }));
+  move(sc1, S('fuse4') - 0.1, 1.6, P({ zm: 1.14, fx: 0.62, fy: 0.62 }, { zm: 1.02, fx: 0.66, fy: 0.5 }));
+  drift(sc1, S('fuse5'), S('act1') - S('fuse5') - 1, P({ zm: 1.04, fx: 0.5, fy: 0.5 }, { zm: 1.02, fx: 0.47, fy: 0.5 }));
+  const box = el(`<div class="col center chip" style="align-items:center;gap:6px"><span style="font-size:${P(70, 100)}px">📦</span><span class="ui" style="font-size:${FS}px;white-space:normal;text-align:center;max-width:${P(520, 640)}px">to the address he gave</span></div>`, { u: P(-1.8, 0), v: P(-2.0, 1.2), z: 130 });
+  W(F('fuse7', 0.55)); t = go(0.8); fadeIn(box, t + 0.3, 0.5, { shift: [0.6, 0] });
+  to(box, t + 1.2, 1.2, { du: P(-3.5, 0), dv: P(0, 1.2), o: 0 }, 'in');
 
   // =====================================================================  3. YOUR TURN
-  const shade = cover(1, 45);
-  const qt = el('What would you do?', { u: 0, v: P(0.5, 0.6), cls: 'disp', z: 50, style: `font-size:${P(47, 34)}px` });
-  const qs = el('Stop', { u: 0, v: P(1.45, 1.4), cls: 'chip f-red hd', z: 50, style: `font-size:${P(19, 18)}px;border-radius:8px` });
-  const green = el(`<span class="lbl ui" style="font-size:${P(20, 22)}px;color:${COL.green}">${check(COL.green, 24)}Every check is green</span>`, { u: 0, v: P(2.5, 2.6), z: 50 });
+  const shade = cover(1, 140);
+  const qt = el('What would you do?', { u: 0, v: P(0.5, -0.2), cls: 'disp', z: 145, style: `font-size:${P(56, 72)}px;white-space:normal;text-align:center;width:${P(1100, 740)}px` });
+  const qs = el('Stop', { u: 0, v: P(1.45, 1.6), cls: 'chip f-red hd', z: 145, style: `font-size:${FS}px;border-radius:8px` });
+  const green = el(`<span class="lbl ui" style="font-size:${FS}px;color:${COL.green}">${check(COL.green, FS)}Every check is green</span>`, { u: 0, v: P(2.6, 3.0), z: 145 });
   const C0 = 2 * Math.PI * 38;
   const ring = el(`<svg width="92" height="92" viewBox="0 0 92 92"><circle cx="46" cy="46" r="38" fill="none" stroke="${COL.gold}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C0}" stroke-dashoffset="${C0}" transform="rotate(-90 46 46)"/></svg>`,
-    { u: 0, v: P(-0.65, -0.4), z: 50, props: { p: 0 }, fn: (tt, st, n) => { n.querySelector('circle').setAttribute('stroke-dashoffset', C0 * (1 - st.p)); } });
-  W(S('turn')); t = go(0.5); to(shade, t, 0.5, { o: 0.86 }); fadeIn(qs, t + 0.3, 0.3, { scale: 1.6 }); fadeIn(green, t + 0.6, 0.4);
-  W(S('turn') + dur('turn') * 0.6); fadeIn(qt, go(0.9), 0.9, { shift: [0, -0.1] });
+    { u: 0, v: P(-0.65, -2.0), z: 145, props: { p: 0 }, fn: (tt, st, n) => { n.querySelector('circle').setAttribute('stroke-dashoffset', C0 * (1 - st.p)); } });
+  W(S('turn')); t = go(0.5); clear(t); to(shade, t, 0.5, { o: 0.86 }); fadeIn(qs, t + 0.3, 0.3, { scale: 1.6 }); fadeIn(green, t + 0.6, 0.4);
+  W(F('turn', 0.6)); fadeIn(qt, go(0.9), 0.9, { shift: [0, -0.1] });
   W(E('turn') + 0.2); t = go(2.9); set(ring, t, { o: 1 }); to(ring, t, 2.9, { p: 1 }, 'linear');
 
-  // =====================================================================  4. THE EVENING, MINUTE BY MINUTE (security room)
+  // =====================================================================  4. THE EVENING, MINUTE BY MINUTE (security room, scene 2)
   W(S('act1') - 0.5); t = go(0.35) + 0.35; go(0.35);
   dip(t);
-  hideAt([shade, qt, qs, ring, green, off, tag, list], t);
-  const ck2 = clock(P(-4.3, 0), P(2.6, 5.3), P(64, 64));
+  hideAt([shade, qt, qs, ring, green], t); clear(t);
+  const sc2 = bg('02', t, CR.alert, 0, 0);
+  drift(sc2, t, S('act3') - 0.4 - t, push(CR.alert, 1.08));
+  const ck2 = clock(P(4.7, 0), P(2.75, 5.4), P(64, 64));
   set(ck2, t, { o: 1 });
   const LOG = [
     ['act2', 21 * 60 + 55, '⚠️', 'Strange activity on the new employee’s account', 'r'],
@@ -87,138 +151,142 @@ export default function (K) {
     ['act7', 22 * 60 + 9, '🦠', 'A tiny computer downloads malware (harmful software)', 'r'],
     ['act8', 22 * 60 + 13, '📵', 'Asked for a call: “Not available.” Then silence.', 'g'],
     ['act9', 22 * 60 + 20, '⛔', 'Laptop cut off. Malware blocked, it never ran.', 'k']];
-  const log = el(`<div class="bk-bar"><span class="dots"><i></i><i></i><i></i></span>Security team · live log</div><div class="lg" style="padding:8px 18px 14px"></div>`,
-    { u: P(1.4, 0), v: P(-0.4, -1.4), w: P(10.4, 7.6), cls: 'bank', z: 30, props: { n: 0 } });
+  // the live log: only the latest entry, big (one object, no stack)
+  const log = el(`<div class="lg" style="padding:${FS * 0.2}px ${FS * 0.45}px"></div>`,
+    { u: 0, v: P(-3.8, -6.55), w: P(10.4, 7.6), anchor: 'b', cls: 'bank', z: 130, props: { n: 0 } });
   {
     const box2 = log.node.querySelector('.lg'); let last = -1;
     const col = { r: '#b91c1c', b: '#1d4ed8', g: '#6b7785', k: '#15803d' };
     log.fn = (tt, st) => { const n = Math.floor(st.n + 1e-6); if (n === last) return; last = n;
-      box2.innerHTML = LOG.slice(Math.max(0, n - P(6, 6)), n).map(([, m, ic, s, c], i, a) => `<div style="display:flex;gap:12px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #eef1f4;font:${P(18, 21)}px/1.3 var(--ui);${i === a.length - 1 ? 'background:#fff7e0' : ''}"><b style="font-family:var(--hud);color:${col[c]};min-width:56px">${hm(m)}</b><span>${ic}</span><span style="color:${c === 'k' ? col.k : '#1f2a37'};${c === 'k' ? 'font-weight:700' : ''}">${s}</span></div>`).join(''); };
+      box2.innerHTML = LOG.slice(Math.max(0, n - 1), n).map(([, m, ic, s, c]) => `<div style="display:flex;flex-wrap:${P('nowrap', 'wrap')};gap:${FS * 0.2}px ${FS * 0.4}px;align-items:flex-start;padding:${FS * 0.2}px 0;font:${FS}px/1.3 var(--ui)"><b style="font-family:var(--hud);color:${col[c]};min-width:${FS * 2.6}px">${hm(m)}</b><span>${ic}</span><span style="${P('', 'flex-basis:100%;')}color:${c === 'k' ? col.k : '#1f2a37'};${c === 'k' ? 'font-weight:700' : ''}">${s}</span></div>`).join(''); };
   }
-  fadeIn(log, t + 0.2, 0.5, { shift: [0, 0.15] });
   LOG.forEach(([id, m], i) => { to(log, S(id) + 0.2, 0.05, { n: i + 1 }); to(ck2, S(id) + 0.2, 0.6, { m }); });
+  fadeIn(log, S('act2') + 0.1, 0.4, { shift: [0, 0.15] });
   set(ck2, S('act2'), { alarm: 1 }); set(ck2, S('act9'), { alarm: 0 });
+  // act3: the camera pulls back to the people, the one on the phone and the colleague leaning in
+  move(sc2, S('act3') - 0.4, 1.4, CR.secWide);
+  drift(sc2, S('act3') + 1.0, S('act6') - S('act3') - 1.0, P({ zm: 1.1, fx: 0.45, fy: 0.45 }, { zm: 1.04, fx: 0.44, fy: 0.45 }));
+  move(sc2, S('act6') - 0.2, 1.6, P({ zm: 1.16, fx: 0.62, fy: 0.5 }, { zm: 1.02, fx: 0.64, fy: 0.5 }));   // the alert on the screen
+  move(sc2, S('act8') - 0.2, 1.6, P({ zm: 1.12, fx: 0.45, fy: 0.45 }, { zm: 1.04, fx: 0.47, fy: 0.45 })); // the call goes silent
+  drift(sc2, S('act9'), E('act9') - S('act9'), P({ zm: 1.04, fx: 0.5, fy: 0.5 }, { zm: 1, fx: 0.5, fy: 0.5 }));
 
   // =====================================================================  5. THE TRUTH (who was he?)
   W(S('rev1') - 0.5); t = go(0.35) + 0.35; go(0.35);
   dip(t);
   hideAt([ck2, log], t);
-  const who = el(`<div class="col center" style="align-items:center;gap:10px;white-space:normal;width:${P(900, 700)}px"><span class="hd" style="font-size:${P(16, 20)}px;color:${COL.gold}">The company says</span>${line('A skilled worker from North Korea', COL.ink, P(38, 34))}</div>`,
-    { u: 0, v: P(2.4, 4.6), z: 31 });
-  set(who, t, { o: 0 }); fadeIn(who, t + 0.6, 0.6, { shift: [0, 0.15] });
-  const id = el(`<div class="lbl" style="gap:22px;align-items:center"><div style="position:relative;width:150px;height:150px;border-radius:14px;overflow:hidden;background:#dfe6ee"><img src="${art}cast/p3_a.png" style="width:100%;height:100%;object-fit:cover;object-position:top"><span class="chip small f-red hd" style="position:absolute;left:6px;bottom:6px;font-size:11px">AI-changed</span></div>` +
-    `<div class="col" style="gap:8px;color:#1f2a37"><span class="hd" style="font-size:12px;color:#6b7785">Identity used</span><b style="font:700 ${P(24, 26)}px var(--ui)">A real person's name and past</b><span style="font:${P(18, 21)}px var(--ui);color:#b91c1c">stolen</span></div></div>`,
-    { u: 0, v: P(-0.2, 1.4), cls: 'bank', z: 31, style: 'padding:20px 26px' });
-  W(S('rev2') + 0.2); fadeIn(id, go(0.6), 0.6, { scale: 0.9 });
-  const facts = [['rev3', '🎥 The face matched the photo. The video was not said to be faked.'], ['rev4', '🔎 The background check was clear, because the identity was real.'],
-    ['rev5', '📦 The laptop went to a “laptop farm”: a place that receives laptops for someone else.']]
-    .map(([id2, s], i) => el(`<span class="ui" style="font-size:${P(19, 21)}px;white-space:normal;width:${P(880, 700)}px;display:block">${s}</span>`, { u: 0, v: P(-2.0 - i * 0.85, -1.4 - i * 1.25), cls: 'chip s-ice', z: 31 }));
-  facts.forEach((f, i) => { W(S(['rev3', 'rev4', 'rev5'][i]) + 0.2); fadeIn(f, go(0.5), 0.5, { shift: [0, 0.12] }); });
+  bg('01', t, CR.onScreen, E('rev1') + 0.5 - t, 0);
+  show(S('rev1') + 0.6, cap('A skilled worker from North Korea', COL.ink, 'The company says'));
+  // rev2: the identity card, one big object over the CV on the desk
+  bg('01', S('rev2') - 0.4, P({ zm: 1.8, fx: 0.8, fy: 0.8 }, { zm: 1.5, fx: 0.8, fy: 0.75 }), dur('rev2') + 0.6);
+  const PH_ = P(190, 300);
+  const idc = el(`<div style="display:flex;flex-direction:${P('row', 'column')};gap:${FS * 0.6}px;align-items:center;white-space:normal;max-width:${P(860, 700)}px">` +
+    `<div style="flex:none;position:relative;width:${PH_}px;height:${PH_}px;border-radius:${FS * 0.4}px;overflow:hidden;background:#dfe6ee"><img src="${art}cast/p3_a.png" style="width:100%;height:100%;object-fit:cover;object-position:top"></div>` +
+    `<div class="col" style="gap:${FS * 0.2}px;color:#1f2a37;${P('', 'text-align:center')}"><span style="font:700 ${FS}px var(--ui);color:#6b7785">Identity used</span><b style="font:800 ${FS * 1.15}px/1.2 var(--ui)">A real person’s name and past</b><span style="font:800 ${FS * 1.15}px var(--ui);color:#b91c1c">stolen</span><span style="font:700 ${FS}px var(--ui);color:#b91c1c">photo changed by AI</span></div></div>`,
+    { u: 0, v: P(2.4, 2.6), cls: 'bank', z: 120, style: `padding:${FS * 0.5}px ${FS * 0.7}px` });
+  show(S('rev2') - 0.1, idc);
+  bg('01', S('rev3') - 0.4, CR.office, dur('rev3') + 0.6);
+  show(S('rev3') - 0.1, cap('The face matched the photo.', COL.ink, 'The video was not said to be faked'));
+  bg('04', S('rev4') - 0.4, CR.phoneWoman, dur('rev4') + 0.6);
+  show(S('rev4') - 0.1, cap('Clear, because the identity was real.', COL.green, 'The background check'));
+  // rev5 (scene 3): the laptop farm, a man unpacking a laptop, shelves of laptops behind
+  W(S('rev5') - 0.35); t = go(0.6);
+  bg('03', t, CR.farm, 0);
+  drift(curBg, t, E('rev5') + 0.4 - t, P({ zm: 1.14, fx: 0.58, fy: 0.45 }, { zm: 1, fx: 0.48, fy: 0.5 }));
+  show(t + 0.3, cap('The laptop went to a “laptop farm”', COL.ink, 'The company says'));
 
-  // =====================================================================  6. HOW IT ENDED (timeline)
+  // =====================================================================  6. HOW IT ENDED (one moment at a time)
   W(S('end1') - 0.5); t = go(0.35) + 0.35; go(0.35);
-  dip(t);
-  hideAt([who, id, ...facts], t);
-  const STOPS = [['end1', '15 July', 'Stopped in time. No data taken.'], ['end2', 'Next days', 'Shared with Mandiant and the FBI'], ['end3', 'Confirmed', 'A fake worker from North Korea'], ['end4', '23 July 2024', 'The company warns the world']];
-  const TL_W = P(11.6, 0), TL_H = P(0, 7.4), TL0 = P([-5.8, 1.6], [-2.6, 4.6]);
-  const tline = el(`<div style="position:relative;width:${P(TL_W * 100, 8)}px;height:${P(8, TL_H * 100)}px;background:#2a3b57;border-radius:4px"><div class="fill" style="position:absolute;left:0;top:0;${P('height:100%;width:0', 'width:100%;height:0')};background:${COL.gold};border-radius:4px"></div></div>`,
-    { u: P(0, TL0[0]), v: P(TL0[1], TL0[1] - TL_H / 2), z: 30, props: { f: 0 }, fn: (tt, st, n) => { n.querySelector('.fill').style[P('width', 'height')] = st.f * 100 + '%'; } });
-  const stops = STOPS.map(([, d, s], i) => {
-    const pos = P([TL0[0] + i * TL_W / 3, TL0[1]], [TL0[0], TL0[1] - i * TL_H / 3]);
-    const dot = el(`<i style="display:block;width:26px;height:26px;border-radius:50%;background:${COL.gold};box-shadow:0 0 0 8px rgba(251,191,36,.2)"></i>`, { u: pos[0], v: pos[1], z: 31 });
-    const txt = el(`<div class="col${P(' center', '')}" style="${P('align-items:center;', '')}gap:6px;white-space:normal;width:${P(260, 440)}px"><span class="hd" style="font-size:${P(17, 22)}px;color:${COL.gold}">${d}</span><span style="font-family:var(--disp);font-size:${P(21, 27)}px">${s}</span></div>`,
-      { u: P(pos[0], pos[0] + 0.45), v: P(pos[1] - 1.0, pos[1]), anchor: P('c', 'l'), z: 31 });
-    return [dot, txt];
-  });
-  set(tline, t, { o: 1 });
-  STOPS.forEach(([id2], i) => { const tt = S(id2) + 0.2; to(tline, tt, 0.6, { f: i / 3 }); fadeIn(stops[i][0], tt + 0.4, 0.4, { scale: 0.4 }); fadeIn(stops[i][1], tt + 0.5, 0.4, { shift: [0, 0.12] }); });
-  const rules = el(`<div class="col" style="gap:12px;white-space:normal;width:${P(1000, 700)}px"><span class="hd" style="font-size:${P(16, 20)}px;color:${COL.green}">New rules</span>` +
-    `<span class="lbl ui" style="font-size:${P(21, 23)}px">📦 New laptops go to a nearby delivery shop: show a photo ID card</span><span class="lbl ui" style="font-size:${P(21, 23)}px">📞 Every reference gets a phone call</span></div>`,
-    { u: 0, v: P(-2.3, -4.7), cls: 'chip s-green', z: 31 });
-  W(S('end5') + 0.2); fadeIn(rules, go(0.6), 0.6, { shift: [0, 0.15] });
+  dip(t); clear(t);
+  bg('02', t, CR.secWide, E('end2') + 0.5 - t, 0);
+  show(S('end1') + 0.2, cap('Stopped in time. No data taken.', COL.green, '15 July 2024'));
+  show(S('end2') - 0.1, cap('Shared with Mandiant and the FBI', COL.ink, 'The next days'));
+  bg('02', S('end3') - 0.4, CR.secMan, E('end4') - S('end3') + 0.8);
+  show(S('end3') - 0.1, cap('A fake worker from North Korea', COL.red, 'Confirmed'));
+  show(S('end4') - 0.1, cap('The company warns the world', COL.ink, '23 July 2024'));
+  bg('04', S('end5') - 0.4, CR.parcel, dur('end5') + 0.6);
+  show(S('end5') - 0.1, cap('New laptops go to a nearby delivery shop', COL.ink, 'New rule'));
+  bg('04', S('end6') - 0.4, CR.phoneWoman, dur('end6') + 0.6);
+  show(S('end6') - 0.1, cap('There, show a photo ID card', COL.ink, 'New rule'));
+  show(F('end6', 0.55), cap('Every reference gets a phone call', COL.ink, 'New rule'));
 
   // =====================================================================  7. THE TRICK
   W(S('trick1') - 0.5); t = go(0.35) + 0.35; go(0.35);
-  dip(t);
-  hideAt([tline, ...stops.flat(), rules], t);
-  const tr1 = el(line('He did not break in.', COL.ink, P(44, 38)), { u: 0, v: P(2.4, 4.2), z: 31 });
-  const tr2 = el(line('He came in through hiring.', COL.red, P(44, 38)), { u: 0, v: P(1.4, 3.1), z: 31 });
-  W(S('trick2')); fadeIn(tr1, go(0.5), 0.5, { shift: [0, 0.12] });
-  W(S('trick2') + dur('trick2') * 0.5); fadeIn(tr2, go(0.5), 0.5, { shift: [0, 0.12] });
-  const small = ITEMS.slice(2, 6).map(([ic, s], i) => el(`<span class="lbl ui" style="font-size:${P(18, 21)}px">${check(COL.green, 22)}${ic} ${s}</span>`,
-    { u: P(-4.3 + (i % 2) * 7.0, 0), v: P(-0.6 - Math.floor(i / 2) * 1.2, 0.8 - i * 1.15), anchor: P('l', 'c'), cls: 'chip s-green', z: 31 }));
-  const each = el(`<i class="em" style="font-size:${P(22, 24)}px;color:#eef2f7">Each check looked at one small thing. Each one passed.</i>`, { u: 0, v: P(-3.4, -4.6), z: 31 });
-  W(S('trick3')); t = go(0.9); small.forEach((x, i) => fadeIn(x, t + i * 0.2, 0.4, { scale: 0.85 })); fadeIn(each, t + 0.8, 0.5);
+  dip(t); clear(t);
+  bg('01', t, CR.office, E('trick2') + 0.4 - t, 0);
+  show(S('trick1') - 0.1, cap('So what was the trick?', COL.gold));
+  show(S('trick2') - 0.1, cap('He did not break in.'));
+  show(F('trick2', 0.45), cap('He came in through the hiring door.', COL.red));
+  bg('01', S('trick3') - 0.4, CR.cv, dur('trick3') + 0.6);
+  show(S('trick3') - 0.1, cap('Each check looked at one small thing.'));
+  show(F('trick3', 0.55), cap('And each one passed.', COL.green));
 
-  // =====================================================================  8. BEFORE THE LAPTOP LEAVES (imagined)
+  // =====================================================================  8. BEFORE THE LAPTOP LEAVES (imagined, scene 4)
   W(S('back1') - 0.5); t = go(0.35) + 0.35; go(0.35);
-  dip(t);
-  hideAt([tr1, tr2, ...small, each], t);
-  const off2 = X.office(1); set(off2, t, { o: 1 });
-  const imag = el('Imagine', { u: -VW / 2 + 0.4, v: VH / 2 - P(0.4, 0.75), anchor: 'tl', cls: 'chip small f-green hd', z: 40, style: 'font-size:14px' });
+  dip(t); clear(t);
+  const sc4 = bg('04', t, CR.phoneWoman, S('back2') - 0.4 - t, 0);
+  const imag = el('Imagine', { u: -VW / 2 + 0.4, v: VH / 2 - P(0.4, 0.75), anchor: 'tl', cls: 'chip small f-green hd', z: 130, style: `font-size:${FS}px` });
   set(imag, t, { o: 1 });
+  show(S('back1') + 0.2, cap('Back to the hiring office'));
   const NEW = [['back2', '📞', 'Phone every reference: not email alone'], ['back3', '🌐', 'Look at public pages: empty ones are a warning'], ['back4', '🪪', 'Laptop only where a photo ID card is checked']];
-  const nl = el(`<div class="bk-bar"><span class="dots"><i></i><i></i><i></i></span>Hiring checklist · new steps</div><div class="nr" style="padding:10px 22px 16px"></div>`,
-    { u: P(3.4, 0), v: P(-0.2, -3.4), w: P(6.6, 7.4), cls: 'bank', z: 21, props: { n: 0 } });
-  { const r = nl.node.querySelector('.nr'); let last = -1;
-    nl.fn = (tt, st) => { const n = Math.floor(st.n + 1e-6); if (n === last) return; last = n;
-      r.innerHTML = NEW.slice(0, n).map(([, ic, s], i) => `<div style="display:flex;gap:12px;align-items:center;padding:9px 0;font:${P(19, 22)}px var(--ui);${i === n - 1 ? 'background:#f0fdf4' : ''}">${check('#15803d', 24)}<span>${ic} ${s}</span></div>`).join(''); }; }
-  fadeIn(nl, t + 0.4, 0.5, { shift: [0, 0.15] });
-  NEW.forEach(([id2], i) => to(nl, S(id2) + 0.3, 0.05, { n: i + 1 }));
-  const doubt = el(`<span class="ui" style="display:block;font-size:${P(21, 23)}px;white-space:normal;width:${P(560, 640)}px">🕒 A doubt now has time to appear, <b>before</b> the laptop leaves.</span>`,
-    { u: P(3.4, 0), v: P(-3.2, -5.9), cls: 'chip s-gold', z: 22 });
-  W(S('back5') + 0.2); fadeIn(doubt, go(0.5), 0.5, { shift: [0, 0.12] });
+  // the new steps: one big card, the step being taken now
+  const step4 = stepCard('New step', NEW.map(([, ic, s]) => [ic, s]), { u: P(3.55, 0), v: P(2.75, 3.85), w: P(6.6, 7.4) });
+  show(S('back2') - 0.2, step4);
+  NEW.forEach(([id2], i) => to(step4, S(id2) + 0.3, 0.05, { n: i + 1 }));
+  move(sc4, S('back2') - 0.4, 1.2, CR.phoneWide);
+  drift(sc4, S('back2') + 0.8, S('back4') - S('back2') - 1.0, P({ zm: 1.08, fx: 0.42, fy: 0.45 }, { zm: 1.02, fx: 0.4, fy: 0.45 }));
+  move(sc4, S('back4') - 0.2, 1.6, P({ zm: 1.12, fx: 0.72, fy: 0.62 }, { zm: 1.02, fx: 0.74, fy: 0.55 }));  // the parcel waits for the ID check
+  drift(sc4, S('back5'), E('back5') + 0.4 - S('back5'), P({ zm: 1.04, fx: 0.5, fy: 0.5 }, { zm: 1, fx: 0.5, fy: 0.5 }));
+  const doubt = cap('A doubt can appear <span style="color:' + COL.gold + '">before</span> the laptop leaves.');
+  W(S('back5') + 0.2); t = go(0.5); fadeIn(doubt, t, 0.5, { scale: 0.97 });
 
   // =====================================================================  9. THE IDEA BEHIND IT
   W(S('idea1') - 0.5); t = go(0.35) + 0.35; go(0.35);
-  dip(t);
-  hideAt([off2, imag, nl, doubt], t);
-  const kick2 = el('The idea behind it', { u: 0, v: VH / 2 - P(0.55, 1.3), cls: 'chip small f-gold hd', z: 30, style: 'font-size:14px' });
-  fadeIn(kick2, t + 0.2, 0.4);
-  const name = el(`<div class="col center" style="align-items:center;gap:${P(14, 10)}px"><div class="disp" style="font-size:${P(46, 36)}px">The fake job applicant</div>` +
-    `<div class="disp" style="font-size:${P(28, 26)}px;color:${COL.gold}">they do not break in: they apply</div></div>`, { u: 0, v: P(1.8, 3.8), z: 30 });
-  W(S('idea2')); fadeIn(name, go(0.6), 0.6, { shift: [0, 0.15] });
-  const how = [['idea3', '🏠', 'A remote job, interviews only on video'], ['idea4', '🪪', 'A stolen identity + a photo changed by AI'], ['idea5', '💻', 'Once hired: a laptop, an account, trust']]
-    .map(([id2, ic, s], i) => el(`<span class="lbl ui" style="font-size:${P(21, 24)}px"><span style="font-size:30px">${ic}</span>${s}</span>`, { u: 0, v: P(0.2 - i * 1.1, 1.6 - i * 1.3), cls: 'chip s-ice', z: 31 }));
-  how.forEach((h, i) => { W(S(['idea3', 'idea4', 'idea5'][i]) + 0.1); fadeIn(h, go(0.5), 0.5, { shift: [0, 0.12] }); });
-  const fbi = el(`<div class="col center" style="align-items:center;gap:12px;white-space:normal;width:${P(940, 720)}px"><span class="hd" style="font-size:${P(16, 20)}px;color:${COL.gold}">FBI warnings</span>` +
-    `<span class="ui" style="font-size:${P(22, 25)}px">Since 2022: North Korean workers apply with false identities.</span><span class="ui" style="font-size:${P(22, 25)}px;color:${COL.red}">January 2025: some steal company data, then ask for money.</span></div>`,
-    { u: 0, v: P(-0.4, -0.3), cls: 'chip', z: 31 });
-  W(S('idea6')); t = go(0.5); [...how, name].forEach(x => fadeOut(x, t, 0.4)); fadeIn(fbi, t + 0.3, 0.6, { scale: 0.9 });
-  const SIGNS = ['✉️ References only by email', '☎️ Phone numbers over the internet', '🌐 Almost nothing online', '📦 Delivery address ≠ home', '🎥 Camera off or background blurred'];
-  const signT = el(`<span class="hd" style="font-size:${P(16, 22)}px">Warning signs for H R</span>`, { u: 0, v: P(2.6, 4.6), z: 31 });
-  const signIt = SIGNS.map((s, i) => el(`<span class="ui" style="font-size:${P(19, 23)}px">${s}</span>`, { u: P(i < 3 ? -3.6 + i * 3.6 : -1.8 + (i - 3) * 3.6, 0), v: P(i < 3 ? 1.2 : 0.0, 3.4 - i * 1.0), cls: 'chip f-red', z: 32 }));
-  W(S('idea8')); t = go(0.5); fadeOut(fbi, t, 0.4); fadeIn(signT, t + 0.2, 0.4);
-  signIt.forEach((s, i) => fadeIn(s, (i < 3 ? S('idea9') + i * dur('idea9') / 3 : S('idea10') + (i - 3) * dur('idea10') / 2) + 0.1, 0.35, { scale: 1.3 }));
-  const DEF = ['📞 Phone every reference', '🪪 Check the ID card against the face', '📦 Equipment only to a checked address, after all checks', '🛡️ One small doubt? Tell security before day one'];
-  const defIt = DEF.map((s, i) => el(`<span class="lbl ui" style="font-size:${P(20, 23)}px;white-space:normal;width:${P(800, 680)}px">${check(COL.green, 24)}${s}</span>`, { u: 0, v: P(-0.6 - i * 0.82, -1.9 - i * 1.15), cls: 'chip s-green', z: 32 }));
-  const defT = el(`<span class="hd" style="font-size:${P(16, 22)}px;color:${COL.green}">The defence</span>`, { u: 0, v: P(0.05, -1.1), z: 32 });
-  W(S('idea11') - 0.1); t = go(0.4); fadeIn(defT, t, 0.4); fadeIn(defIt[0], t + 0.1, 0.4, { shift: [0, 0.12] });
-  W(S('idea11') + dur('idea11') * 0.5); fadeIn(defIt[1], go(0.4), 0.4, { shift: [0, 0.12] });
-  W(S('idea12') + 0.1); fadeIn(defIt[2], go(0.4), 0.4, { shift: [0, 0.12] });
-  W(S('idea13') + 0.1); fadeIn(defIt[3], go(0.4), 0.4, { shift: [0, 0.12] });
-  // on the laptop the signs move up to make room for the defence
-  signIt.forEach(s => to(s, S('idea11') - 0.1, 0.5, { dv: P(1.6, 0) }));
-  to(signT, S('idea11') - 0.1, 0.5, { dv: P(1.4, 0) });
-  if (K.portrait) { signIt.forEach(s => fadeOut(s, S('idea11') - 0.2, 0.3)); fadeOut(signT, S('idea11') - 0.2, 0.3); }
+  dip(t); clear(t);
+  hideAt([imag, step4, doubt], t);
+  bg('01', t, CR.office, E('idea2') + 0.4 - t, 0);
+  show(S('idea1') - 0.1, cap('The idea behind this story', COL.gold));
+  show(S('idea2') - 0.1, cap('The fake job applicant', COL.gold, 'This trick is called'));
+  show(F('idea2', 0.55), cap('They do not break in. They apply.'));
+  bg('01', S('idea3') - 0.4, CR.onScreen, dur('idea3') + 0.6);
+  show(S('idea3') - 0.1, cap('A remote job, interviews only on video'));
+  bg('01', S('idea4') - 0.4, CR.cv, dur('idea4') + 0.6);
+  show(S('idea4') - 0.1, cap('A stolen identity', COL.red));
+  show(F('idea4', 0.55), cap('A photo changed by AI', COL.red));
+  bg('03', S('idea5') - 0.4, CR.farm, dur('idea5') + 0.6);
+  show(S('idea5') - 0.1, cap('Once hired: a laptop, an account, trust'));
+  bg('02', S('idea6') - 0.4, CR.secMan, E('idea7') - S('idea6') + 0.8);
+  show(S('idea6') - 0.1, cap('North Korean workers apply with false identities', COL.ink, 'FBI warning · since 2022'));
+  show(S('idea7') - 0.1, cap('Some steal company data, then ask for money', COL.red, 'FBI warning · January 2025'));
+  bg('04', S('idea8') - 0.5, CR.phoneWide, dur('idea8') + 0.6);
+  show(S('idea8') - 0.1, cap('Warning signs come in small pieces', COL.gold, 'For H R'));
+  bg('04', S('idea9') - 0.4, CR.phoneWoman, dur('idea9') + 0.6);
+  show(S('idea9') - 0.1, cap('References only by email', COL.red, 'Warning sign'));
+  show(F('idea9', 0.33), cap('Phone numbers over the internet', COL.red, 'Warning sign'));
+  show(F('idea9', 0.66), cap('Almost nothing about them online', COL.red, 'Warning sign'));
+  bg('04', S('idea10') - 0.4, CR.parcel, dur('idea10') * 0.5 + 0.3);
+  show(S('idea10') - 0.1, cap('Delivery address is not the home address', COL.red, 'Warning sign'));
+  bg('01', F('idea10', 0.5) - 0.2, CR.onScreen, dur('idea10') * 0.5 + 0.6);
+  show(F('idea10', 0.5), cap('Camera off, or a blurred background', COL.red, 'Warning sign'));
+  bg('04', S('idea11') - 0.4, CR.phoneWoman, dur('idea11') + 0.6);
+  show(S('idea11') - 0.1, cap('Phone every reference', COL.green, 'The defence'));
+  show(F('idea11', 0.5), cap('Check the ID card against the face', COL.green, 'The defence'));
+  bg('04', S('idea12') - 0.4, CR.parcel, dur('idea12') + 0.6);
+  show(S('idea12') - 0.1, cap('Equipment only to a checked address, after every check', COL.green, 'The defence'));
+  bg('02', S('idea13') - 0.4, CR.secWide, dur('idea13') + 0.6);
+  show(S('idea13') - 0.1, cap('One small doubt? Tell security before day one.', COL.green, 'The defence'));
 
   // =====================================================================  10. REMEMBER
   W(S('close1') - 0.5); t = go(0.35) + 0.35; go(0.35);
-  dip(t);
-  hideAt([kick2, fbi, signT, ...signIt, defT, ...defIt], t);
-  const qq = el(`<div class="col center" style="align-items:center;gap:14px"><span class="lbl ui" style="font-size:${P(24, 24)}px;color:${COL.green}">${check(COL.green, 28)}${check(COL.green, 28)}${check(COL.green, 28)}</span>${line('When every check says yes, you can still be wrong.', COL.gold, P(36, 32))}</div>`,
-    { u: 0, v: P(1.4, 2.2), z: 30, style: 'white-space:normal;width:' + P(1100, 720) + 'px;text-align:center' });
-  W(S('close2') + 0.1); fadeIn(qq, go(0.6), 0.6, { shift: [0, 0.15] });
+  dip(t); clear(t);
+  bg('01', t, CR.office, K.lesson.T - t, 0);
+  show(S('close1') - 0.1, cap('So remember this story'));
+  show(S('close2') - 0.1, cap('When every check says yes, you can still be wrong.', COL.gold));
   const dc3 = dur('close3');
-  const words = [['Stop.', COL.red], ['Check another way.', COL.gold], ['Tell someone.', COL.green]].map(([s, c], j) =>
-    el(s, { u: 0, v: P(-0.6, -0.4) - j * P(1.0, 1.1), cls: 'disp', z: 30, style: `font-size:${P(41, 36)}px;color:${c}` }));
-  words.forEach((w, j) => { W(S('close3') + dc3 * j / 3 - 0.1); fadeIn(w, go(0.35), 0.35, { shift: [0, 0.12] }); });
-  W(E('close3') + 0.4);
-  const endc = el(`<div class="col center" style="align-items:center;gap:20px;white-space:normal;width:${(VW - 0.8) * 100}px">` +
-    `<span class="hd" style="font-size:15px;color:${COL.gold}">A true story</span><div class="disp" style="font-size:${P(40, 30)}px">The New Colleague</div>` +
-    `<div style="font-size:${P(15, 14)}px;color:${COL.muted}">Source: KnowBe4 blog, 23 July 2024, FAQ of 25 July 2024 and hiring changes of 19 October 2024. Concept: FBI warnings 2022 and January 2025.</div>` +
-    `<i class="em" style="font-size:${P(13, 13)}px">The screens, the checklist and the log are rebuilt; the faces are illustrations, not the real people. The new hiring steps at the end are imagined as a scene: they are the company's own published changes.</i></div>`,
-    { u: 0, v: 0, z: 30 });
-  t = go(0.4); [qq, ...words].forEach(x => fadeOut(x, t, 0.4));
-  fadeIn(endc, go(0.7), 0.7, { shift: [0, 0.1] });
+  [['Stop.', COL.red], ['Check another way.', COL.gold], ['Tell someone.', COL.green]].forEach(([s, c], j) => show(S('close3') + dc3 * j / 3 - 0.1, cap(s, c)));
+  const endc = el(band(`<div style="font:700 ${Math.round(CAP * 0.66)}px ${FONT};color:${COL.gold}">A true story</div>` +
+    `<div style="font:800 ${P(64, 88)}px/1.15 ${FONT};color:${COL.ink};margin:${FS * 0.2}px 0 ${FS * 0.4}px">The New Colleague</div>` +
+    `<div style="font:400 ${FS}px/1.3 ${FONT};color:#d6dde8">Source: KnowBe4, July and October 2024. FBI warnings, 2022 and 2025.</div>` +
+    `<div style="font:italic 400 ${FS}px/1.3 ${FONT};color:#d6dde8;margin-top:${FS * 0.3}px">The faces are illustrations, not the real people.</div>`),
+    { u: 0, v: 0, z: 150 });
+  show(E('close3') + 0.4, endc);
 }
