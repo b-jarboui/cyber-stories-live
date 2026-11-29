@@ -16,16 +16,52 @@ export default function (K) {
   const head = (pos, s, color) => el(`<span class="hd" style="font-size:${P(20, 22)}px;color:${color}">${s}</span>`, { u: pos[0], v: pos[1] + P(3.15, 2.85), z: 31 });
   const card = (pos, dv, html, cls = 'chip', o = {}) => el(html, { u: pos[0], v: pos[1] + dv, z: 31, cls, ...o });
 
-  // =====================================================================  1. THE NUMBER
-  const num = el('', { u: 0, v: P(1.4, 2.4), cls: 'num', z: 30, style: `font-size:${P(150, 130)}px;color:${COL.red}`,
+  // ---- illustrated scenes (rule 14): ChatGPT pictures web/art/twilio-cloudflare-2022/scNN.png, full frame,
+  //      slow push-in or pan (props zm, fx, fy); the phone crops onto the people, never letterboxed.
+  const IA = 1672 / 941, ART = K.art + 'twilio-cloudflare-2022/';
+  let curPic = null;
+  function pic(n, init) {
+    const PW = VW * K.U, PH = VH * K.U;
+    const it = el(`<div style="position:relative;width:${PW}px;height:${PH}px;overflow:hidden;background:#0B1629"><img src="${ART}sc0${n}.png" style="position:absolute;left:0;top:0;max-width:none;transform-origin:0 0"></div>`,
+      { u: 0, v: 0, z: 6, props: { zm: 1, fx: 0.5, fy: 0.5, ...init } });
+    const img = it.node.querySelector('img');
+    it.fn = (tt, st) => {
+      const iw = Math.max(PW, PH * IA) * st.zm, ih = iw / IA;
+      const x = Math.min(0, Math.max(PW - iw, PW / 2 - st.fx * iw)), y = Math.min(0, Math.max(PH - ih, PH / 2 - st.fy * ih));
+      img.style.width = iw + 'px'; img.style.height = ih + 'px'; img.style.transform = `translate(${x}px,${y}px)`;
+    };
+    return it;
+  }
+  const scene = (t0, it, d = 0.5) => { fadeIn(it, t0, d); if (curPic) fadeOut(curPic, t0 + d + 0.02, 0.05); curPic = it; return it; };
+  const drift = (it, t0, d, p) => to(it, t0, d, p, 'linear');
+  const move = (it, t0, d, p) => to(it, t0, d, p, 'smooth');
+  // captions on a dark band at the bottom: 6%+ of the frame height
+  const CAP = P(50, 86), TXT = '#F6F8FB', GOLD = '#F2C46B', RED = '#FF8A80', MINT = '#7EE0C9';
+  const FONT = "font-family:Arial,'Segoe UI',sans-serif;";
+  const tx = (s, px, c = TXT) => `<div style="${FONT}font-weight:800;font-size:${Math.round(px)}px;line-height:1.18;color:${c}">${s}</div>`;
+  const say = (s, c = TXT, o = {}) => el(`<div style="box-sizing:border-box;width:max-content;max-width:${P(90, 96) / 100 * VW * K.U}px;text-align:center;white-space:normal;background:rgba(8,14,26,.82);border-radius:${CAP * 0.34}px;padding:${CAP * 0.26}px ${CAP * P(0.5, 0.25)}px ${CAP * 0.3}px;box-shadow:0 10px 34px rgba(0,0,0,.4)">` +
+    `${o.pre ? `<div style="${FONT}font-weight:700;font-size:${Math.round(CAP * 0.72)}px;color:${GOLD};margin-bottom:${CAP * 0.12}px">${o.pre}</div>` : ''}${tx(s, CAP, c)}</div>`,
+    { u: 0, v: -VH / 2 + P(0.28, 0.45), anchor: 'b', z: 60 });
+  let curCap = [];
+  function shot(t0, list) {
+    for (const it of curCap) if (!list.includes(it)) fadeOut(it, t0, 0.2);
+    for (const it of list) if (!curCap.includes(it)) fadeIn(it, t0 + 0.2, 0.3, { scale: 0.97 });
+    curCap = list;
+  }
+
+  // =====================================================================  1. THE NUMBER  (over sc01, dimmed: the two offices)
+  const p0 = pic(1, P({ zm: 1.12, fx: 0.5, fy: 0.45 }, { zm: 1, fx: 0.5, fy: 0.45 })); set(p0, 0, { o: 1 });
+  to(p0, 0, S('place1'), P({ zm: 1.2, fx: 0.5, fy: 0.42 }, { zm: 1.08, fx: 0.5, fy: 0.42 }), 'linear');
+  const dim0 = cover(1, 8); set(dim0, 0, { o: 0.74 });
+  const num = el('', { u: 0, v: P(1.5, 2.6), cls: 'num', z: 30, style: `font-size:${P(190, 220)}px;color:${RED}`,
     fn: (tt, st, n) => { const a = Math.max(0, Math.min(1, (tt - S('open1')) / Math.max(0.5, dur('open1') - 0.2))); n.textContent = Math.round(209 * (1 - Math.pow(1 - a, 3))); } });
   set(num, S('open1') - 0.1, { o: 1 });
-  const cap = el(`<i class="em" style="font-size:${P(24, 24)}px;color:#eef2f7;white-space:normal;display:block;width:${P(900, 700)}px;text-align:center">customer accounts reached by outsiders, at one company, in 2022</i>`, { u: 0, v: P(-0.3, 0.3), z: 30 });
+  const cap = el(`<div style="${FONT}font-weight:800;font-size:${P(44, 64)}px;line-height:1.2;color:${TXT};white-space:normal;width:${P(1100, 720)}px;text-align:center">customer accounts reached by outsiders, at one company, in 2022</div>`, { u: 0, v: P(-0.6, -0.4), z: 30 });
   W(S('open2') + 0.3); fadeIn(cap, go(0.6), 0.6, { shift: [0, 0.12] });
-  const other = el(`<span class="lbl ui" style="font-size:${P(22, 24)}px;color:${COL.green};white-space:normal;width:${P(800, 680)}px">${check(COL.green, 28)}Another company, the same kind of text: no sign that anyone got in.</span>`, { u: 0, v: P(-2.0, -2.0), cls: 'chip s-green', z: 30 });
-  W(S('open3') + 0.5); fadeIn(other, go(0.6), 0.6, { shift: [0, 0.12] });
-  const tc = el(`<div class="col center" style="align-items:center;gap:18px"><span class="chip small f-gold hd" style="font-size:15px">A true story</span>` +
-    `<div class="disp" style="font-size:${P(54, 38)}px">Same Trick, Two Endings</div><div style="width:250px;height:3px;background:${COL.gold}"></div></div>`, { u: 0, v: 0, z: 33 });
+  const other = say('Another company, the same text: no sign anyone got in.', MINT);
+  W(S('open3') + 0.5); t = go(0.6); fadeOut(cap, t - 0.2, 0.3); fadeIn(other, t, 0.6, { shift: [0, 0.12] });
+  const tc = el(`<div class="col center" style="align-items:center;gap:${P(18, 26)}px;white-space:normal;width:${P(1200, 740)}px;text-align:center"><span style="${FONT}font-weight:800;font-size:${P(36, 56)}px;color:${GOLD}">A true story</span>` +
+    `<div class="disp" style="font-size:${P(96, 110)}px;line-height:1.1">Same Trick, Two Endings</div><div style="width:${P(300, 360)}px;height:5px;background:${COL.gold}"></div></div>`, { u: 0, v: 0, z: 33 });
   W(S('open4') - 0.2); t = go(0.4); [num, cap, other].forEach(x => fadeOut(x, t, 0.4));
   fadeIn(tc, go(1.2), 0.9, { shift: [0, -0.1] });
 
@@ -33,158 +69,220 @@ export default function (K) {
   const hl = half(L0, 'Twilio', COL.ice), hr = half(R0, 'Cloudflare', COL.gold);
   const nl = head(L0, 'Twilio', COL.ice), nr = head(R0, 'Cloudflare', COL.gold);
   const date = el(`<span class="hd" style="font-size:${P(16, 15)}px;color:${COL.muted}">Summer 2022</span>`, { u: 0, v: VH / 2 - P(0.3, 0.3), z: 31 });
-  W(S('place1') - 0.6); t = go(0.6); fadeOut(tc, t, 0.4); [hl, hr, nl, nr, date].forEach(x => fadeIn(x, t + 0.2, 0.5));
-  const signIn = () => `<div class="col" style="gap:10px;width:${P(420, 460)}px;color:#1f2a37"><span class="hd" style="font-size:12px;color:#6b7785">Staff sign-in</span><div style="border:2px solid #cfd6df;border-radius:8px;padding:8px 12px;font:18px var(--ui)">name@company</div><div style="border:2px solid #cfd6df;border-radius:8px;padding:8px 12px;font:18px var(--ui)">●●●●●●●●</div><div style="background:#2d6cdf;color:#fff;border-radius:8px;padding:8px;text-align:center;font:700 17px var(--ui)">Sign in</div></div>`;
-  const sl = card(L0, P(0.2, -0.2), signIn(), 'bank', { style: 'padding:18px 22px' }), sr = card(R0, P(0.2, -0.2), signIn(), 'bank', { style: 'padding:18px 22px' });
-  W(S('place2') + 0.2); t = go(0.6); fadeIn(sl, t, 0.5, { shift: [0, 0.15] }); fadeIn(sr, t + 0.2, 0.5, { shift: [0, 0.15] });
+  W(S('place1') - 0.6); t = go(0.6); fadeOut(tc, t, 0.4);
+  // a staff sign-in page; f = text size in px (the big ones keep text at 4%+ of the frame height)
+  const signIn = (f = 18, w = P(420, 460), head = 'Staff sign-in') => `<div class="col" style="gap:${f * 0.32}px;width:${w}px;color:#1f2a37"><span class="hd" style="font-size:${Math.max(12, f * 0.75)}px;color:#4b5765">${head}</span><div style="border:2px solid #cfd6df;border-radius:8px;padding:${f * 0.26}px ${f * 0.6}px;font:${f}px var(--ui)">name@company</div><div style="border:2px solid #cfd6df;border-radius:8px;padding:${f * 0.26}px ${f * 0.6}px;font:${f}px var(--ui)">●●●●●●●●</div><div style="background:#2d6cdf;color:#fff;border-radius:8px;padding:${f * 0.26}px;text-align:center;font:700 ${f}px var(--ui)">Sign in</div></div>`;
+  // sc01 from the start of the place: the two offices; each company's sign-in page sits over its own office
+  const p1 = pic(1, P({ zm: 1, fx: 0.5, fy: 0.5 }, { zm: 1, fx: 0.24, fy: 0.5 }));
+  scene(t, p1, 0.6); fadeOut(dim0, t, 0.6); fadeOut(p0, t + 0.65, 0.05);
+  const SF = P(32, 60), SWd = P(420, 600);
+  const sl = el(`<div style="padding:${SF * 0.5}px ${SF * 0.7}px">${signIn(SF, SWd, 'Twilio sign-in')}</div>`, { u: P(-3.55, 0), v: P(2.3, 4.05), cls: 'bank', z: 31 });
+  const sr = el(`<div style="padding:${SF * 0.5}px ${SF * 0.7}px">${signIn(SF, SWd, 'Cloudflare sign-in')}</div>`, { u: P(3.55, 0), v: P(2.3, 4.05), cls: 'bank', z: 31 });
+  W(S('place2') + 0.2); t = go(0.6); fadeIn(sl, t, 0.5, { shift: [0, 0.15] });
+  if (K.portrait) {                     // phone: one office at a time, Twilio then Cloudflare
+    const tm = S('place2') + dur('place2') * 0.5;
+    fadeOut(sl, tm, 0.3); move(p1, tm, 1.0, { fx: 0.72 }); fadeIn(sr, tm + 0.6, 0.4, { shift: [0, 0.15] });
+    move(p1, S('text1') - 0.4, 0.8, { fx: 0.24 });
+  } else fadeIn(sr, t + 0.2, 0.5, { shift: [0, 0.15] });
 
   // =====================================================================  3. THE TEXT
-  const sms = (pos, n, label) => el(`<div class="col" style="gap:10px;width:${P(470, 520)}px"><span class="hd" style="font-size:${P(14, 17)}px;color:${COL.muted}">${label}</span><div class="sms"></div></div>`,
-    { u: pos[0], v: pos[1] + P(0.2, -0.4), z: 32, props: { n: 0 }, fn: (tt, st, node) => {
-      const k = Math.floor(st.n + 1e-6); const b = node.querySelector('.sms'); if (b.dataset.k == k) return; b.dataset.k = k;
-      b.innerHTML = Array.from({ length: Math.min(k, 4) }, (_, i) => `<div class="nt" style="display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.12);border-radius:14px;padding:10px 12px;margin-bottom:8px;font:${P(16, 19)}px var(--ui)"><span style="font-size:22px">💬</span><span><b>Text message</b><br><span style="color:#c7d2e4">“Your password has expired…”</span></span></div>`).join('') +
-        (k > 4 ? `<div class="hd" style="font-size:${P(14, 17)}px;color:${COL.gold}">+ ${n} more</div>` : ''); } });
-  const smL = sms(L0, 'hundreds', 'Current and former employees');
-  W(S('text1') + 0.2); t = go(0.5); fadeOut(sl, t, 0.3); fadeOut(sr, t, 0.3); fadeIn(smL, t + 0.2, 0.4); to(smL, t + 0.2, Math.max(1.5, dur('text1') - 0.6), { n: 6 }, 'linear');
-  const msg = el(`<div class="col" style="gap:14px;width:${P(820, 720)}px"><span class="hd" style="font-size:${P(18, 20)}px;color:${COL.muted}">💬 Text message · looks like: the company's IT team</span>` +
-    `<div class="bb them tx" style="font-size:${P(34, 34)}px;max-width:100%;min-height:${P(110, 150)}px;padding:20px 24px"></div><i class="em" style="font-size:${P(16, 18)}px">wording rebuilt: the exact words are not known</i></div>`,
-    { u: 0, v: P(0.2, 0), z: 40, cls: 'chip', props: { y: 0, link: 0 }, fn: (tt, st, n) => {
+  // ONE big text bubble on the picture, beside the person it reaches, then the count (prop n: 0..1)
+  const SM = P(36, 60);
+  const sms = (pos, n) => el(`<div class="col" style="gap:${SM * 0.35}px;align-items:center;width:${P(540, 680)}px"><div class="bb them" style="font-size:${SM}px;line-height:1.2;max-width:100%;padding:${SM * 0.45}px ${SM * 0.6}px;box-shadow:0 12px 36px rgba(0,0,0,.45)">💬 “Your password has expired…”</div>` +
+    `<div class="cnt" style="font-family:var(--ui);font-weight:800;font-size:${SM}px;color:${GOLD};background:rgba(8,14,26,.84);border-radius:${SM * 0.3}px;padding:${SM * 0.15}px ${SM * 0.45}px">${n}</div></div>`,
+    { u: pos[0], v: pos[1], z: 32, props: { n: 0 }, fn: (tt, st, node) => { node.querySelector('.cnt').style.opacity = st.n; } });
+  // sc01 continues: both phones buzz; push in on Twilio (left), later pan to Cloudflare (right)
+  [hl, hr, nl, nr, date].forEach(x => set(x, 0, { o: 0 }));
+  fadeOut(sl, S('text1') - 0.4, 0.3); fadeOut(sr, S('text1') - 0.4, 0.3);
+  drift(p1, S('text1'), 1.4, P({ zm: 1.04, fx: 0.5, fy: 0.5 }, { zm: 1.04, fx: 0.24, fy: 0.48 }));
+  move(p1, S('text1') + 1.4, 1.6, P({ zm: 1.5, fx: 0.25, fy: 0.5 }, { zm: 1.08, fx: 0.24, fy: 0.48 }));
+  drift(p1, S('text1') + 3.0, S('text5') - S('text1') - 3.4, P({ zm: 1.58, fx: 0.25, fy: 0.5 }, { zm: 1.14, fx: 0.24, fy: 0.48 }));
+  const smL = sms(P([4.05, 0.9], [0, 4.6]), '+ hundreds more');
+  W(S('text1') + 0.2); t = go(0.5);
+  shot(S('text1') - 0.1, [say('At Twilio', GOLD)]);
+  fadeIn(smL, S('text1') + 2.6, 0.4, { scale: 0.9 }); to(smL, S('text1') + 3.6, 0.5, { n: 1 });
+  shot(S('text2'), []); fadeOut(smL, S('text2') + 0.1, 0.4);
+  const msg = el(`<div class="col" style="gap:${P(16, 24)}px;width:${P(1000, 720)}px"><span class="hd" style="font-size:${P(32, 52)}px;line-height:1.2;color:#dfe6f0;white-space:normal">💬 From: “IT team”</span>` +
+    `<div class="bb them tx" style="font-size:${P(50, 66)}px;line-height:1.25;max-width:100%;padding:${P(24, 30)}px ${P(30, 34)}px"></div></div>`,
+    { u: 0, v: P(0.2, 0.6), z: 40, cls: 'chip', props: { y: 1, link: 0 }, fn: (tt, st, n) => {
       const s = 'Your password has expired. Please sign in here: ';
       const tx = n.querySelector('.tx');
       tx.textContent = K.reveal(s, st.y);
       if (st.link > 0.5) tx.insertAdjacentHTML('beforeend', '<u style="color:#1d4ed8">sign-in link</u>'); } });
   const veil = cover(1, 38);
   W(S('text2') + 0.1); t = go(0.5); to(veil, t, 0.5, { o: 0.7 }); fadeIn(msg, t, 0.5, { scale: 0.9 });
-  W(S('text3')); t = go(Math.max(0.8, dur('text3') - 0.3)); to(msg, t, X.now - t, { y: 1 }, 'linear');
-  const fake = el(`<div class="bk-bar"><span class="dots"><i></i><i></i><i></i></span>🔒 sign-in page</div><div style="padding:16px 22px;position:relative">${signIn()}<span class="stamp" style="position:absolute;right:16px;top:20px;transform:rotate(-8deg);font-size:18px">Fake</span></div>`,
-    { u: 0, v: P(-0.4, -0.6), cls: 'bank', z: 41 });
+  W(S('text3')); t = go(Math.max(0.8, dur('text3') - 0.3));
+  const FF = P(36, 58);
+  const fake = el(`<div class="bk-bar" style="font-size:${P(26, 40)}px;padding:${P(10, 14)}px ${P(16, 20)}px"><span class="dots"><i></i><i></i><i></i></span>🔒 sign-in page</div><div style="padding:${FF * 0.6}px ${FF * 0.7}px;position:relative">${signIn(FF, P(620, 600))}<span class="stamp" style="position:absolute;right:${FF * 0.5}px;top:${FF * 0.5}px;transform:rotate(-8deg);font-size:${P(34, 52)}px">Fake</span></div>`,
+    { u: 0, v: P(-0.2, 0), cls: 'bank', z: 41 });
   W(S('text4') + 0.1); t = go(0.6); to(msg, t, 0.3, { link: 1 }); fadeOut(msg, t + 0.6, 0.3); fadeIn(fake, t + 0.6, 0.5, { scale: 0.9 });
-  const smR = sms(R0, '100', 'More than 100 staff and family');
-  W(S('text5') - 0.2); t = go(0.5); fadeOut(fake, t, 0.4); to(veil, t, 0.4, { o: 0 }); fadeIn(smR, t + 0.2, 0.4); to(smR, t + 0.2, Math.max(1.5, dur('text5') - 0.6), { n: 6 }, 'linear');
+  const smR = sms(P([-4.05, 0.9], [0, 4.6]), 'to more than 100 people');
+  W(S('text5') - 0.2); t = go(0.5); fadeOut(fake, t, 0.4); to(veil, t, 0.4, { o: 0 }); fadeOut(smL, t, 0.3);
+  move(p1, t, 1.4, P({ zm: 1.5, fx: 0.75, fy: 0.5 }, { zm: 1.08, fx: 0.72, fy: 0.48 }));
+  drift(p1, t + 1.4, S('tw1') - t - 1.9, P({ zm: 1.58, fx: 0.75, fy: 0.5 }, { zm: 1.14, fx: 0.72, fy: 0.48 }));
+  shot(S('text5') - 0.1, [say('At Cloudflare', GOLD)]);
+  fadeIn(smR, t + 1.2, 0.4, { scale: 0.9 }); to(smR, t + 2.2, 0.5, { n: 1 });
 
   // =====================================================================  4. YOUR TURN
   const shade = cover(1, 45);
-  const qt = el('What would you do?', { u: 0, v: P(0.5, 0.6), cls: 'disp', z: 50, style: `font-size:${P(47, 34)}px` });
-  const qs = el('Stop', { u: 0, v: P(1.45, 1.4), cls: 'chip f-red hd', z: 50, style: `font-size:${P(19, 18)}px;border-radius:8px` });
+  const qt = el('What would you do?', { u: 0, v: P(0.3, 0.4), cls: 'disp', z: 50, style: `font-size:${P(84, 100)}px;line-height:1.1;white-space:normal;text-align:center;width:${P(1200, 720)}px` });
+  const qs = el('Stop', { u: 0, v: P(2.1, 2.9), cls: 'chip f-red hd', z: 50, style: `font-size:${P(44, 64)}px;border-radius:12px` });
   const C0 = 2 * Math.PI * 38;
   const ring = el(`<svg width="92" height="92" viewBox="0 0 92 92"><circle cx="46" cy="46" r="38" fill="none" stroke="${COL.gold}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C0}" stroke-dashoffset="${C0}" transform="rotate(-90 46 46)"/></svg>`,
-    { u: 0, v: P(-0.65, -0.4), z: 50, props: { p: 0 }, fn: (tt, st, n) => { n.querySelector('circle').setAttribute('stroke-dashoffset', C0 * (1 - st.p)); } });
-  W(S('turn')); t = go(0.5); to(shade, t, 0.5, { o: 0.86 }); fadeIn(qs, t + 0.3, 0.3, { scale: 1.6 });
+    { u: 0, v: P(-1.6, -2.0), z: 50, s: P(1.6, 2), props: { p: 0 }, fn: (tt, st, n) => { n.querySelector('circle').setAttribute('stroke-dashoffset', C0 * (1 - st.p)); } });
+  W(S('turn')); t = go(0.5); shot(t - 0.2, []); fadeOut(smR, t, 0.4); to(shade, t, 0.5, { o: 0.86 }); fadeIn(qs, t + 0.3, 0.3, { scale: 1.6 });
   W(S('turn') + dur('turn') * 0.7); fadeIn(qt, go(0.9), 0.9, { shift: [0, -0.1] });
   W(E('turn') + 0.2); t = go(2.9); set(ring, t, { o: 1 }); to(ring, t, 2.9, { p: 1 }, 'linear');
 
   // =====================================================================  5. ENDING ONE: TWILIO (left lights up)
   W(S('tw1') - 0.5); t = go(0.45); [shade, qt, qs, ring, smL, smR].forEach(x => fadeOut(x, t, 0.45));
-  to(hr, t, 0.4, { o: 0.25 }); to(nr, t, 0.4, { o: 0.3 });
-  const CH = [['tw1', '⌨️', 'Some employees typed their passwords into the fake page'], ['tw2', '🧰', 'Attackers enter the work tools, then customer information'], ['tw3', '📅', '4 August: Twilio finds out']];
-  const chain = CH.map(([id, ic, s], i) => card(L0, P(1.7 - i * 1.15, 1.9 - i * 1.0), `<span class="lbl ui" style="font-size:${P(18, 20)}px;white-space:normal;width:${P(520, 600)}px"><span style="font-size:26px">${ic}</span>${s}</span>`, 'chip s-red'));
-  chain.forEach((c, i) => { W(S(CH[i][0]) + 0.3); fadeIn(c, go(0.5), 0.5, { shift: [0, 0.12] }); });
-  const cnt = card(L0, P(-2.2, -1.7), '', '', { style: `font-family:var(--hud);font-weight:700;font-size:${P(64, 50)}px;color:${COL.red}` });
-  cnt.fn = (tt, st, n) => { const a = Math.max(0, Math.min(1, (tt - S('tw4') - 0.3) / 2.5)); n.innerHTML = `${Math.round(125 + 84 * a)}<span style="font:600 ${P(18, 18)}px var(--ui);color:#eef2f7"> customer accounts reached</span>`; };
-  W(S('tw4') + 0.1); fadeIn(cnt, go(0.4), 0.4);
+  // sc02: an employee types his password into the sign-in page, his phone glowing on the desk
+  const p2 = scene(t, pic(2, P({ zm: 1, fx: 0.5, fy: 0.5 }, { zm: 1, fx: 0.42, fy: 0.5 })), 0.45);
+  drift(p2, t + 0.45, S('tw2') - t - 0.45, P({ zm: 1.1, fx: 0.46, fy: 0.45 }, { zm: 1.06, fx: 0.42, fy: 0.45 }));
+  move(p2, S('tw2') - 0.2, 1.6, P({ zm: 1.14, fx: 0.55, fy: 0.45 }, { zm: 1.06, fx: 0.48, fy: 0.45 }));
+  drift(p2, S('tw2') + 1.4, S('cf1') - S('tw2') - 1.8, P({ zm: 1.2, fx: 0.55, fy: 0.42 }, { zm: 1.12, fx: 0.48, fy: 0.42 }));
+  shot(S('tw1') - 0.2, [say('Here is the first ending: Twilio', GOLD)]);
+  shot(S('tw1') + dur('tw1') * 0.42, [say('⌨️ Some typed their passwords', RED)]);
+  shot(S('tw2') - 0.1, [say('They get in, then reach customer data', RED)]);
+  shot(S('tw3') - 0.1, [say('4 August: Twilio finds out', GOLD)]);
+  // the count, big, on the wall of the picture
+  const cnt = el('', { u: P(4.3, 0), v: P(2.35, 4.6), z: 40, style: `background:rgba(8,14,26,.84);border-radius:24px;padding:${P(10, 14)}px ${P(34, 44)}px;box-shadow:0 14px 40px rgba(0,0,0,.45);font-family:var(--hud);font-weight:700;font-size:${P(120, 170)}px;line-height:1.1;color:${RED}`,
+    fn: (tt, st, n) => { const a = Math.max(0, Math.min(1, (tt - S('tw4') - 0.3) / 2.5)); const s = String(Math.round(125 + 84 * a)); if (n.textContent !== s) n.textContent = s; } });
+  fadeIn(cnt, S('tw4') + 0.1, 0.4, { scale: 0.85 });
+  shot(S('tw4') - 0.1, [say('customer accounts reached')]);
 
   // =====================================================================  6. ENDING TWO: CLOUDFLARE (right lights up, minute by minute)
-  W(S('cf1') - 0.4); t = go(0.5); to(hl, t, 0.5, { o: 0.25 }); to(nl, t, 0.5, { o: 0.3 }); [...chain, cnt].forEach(x => to(x, t, 0.5, { o: 0.25 }));
-  to(hr, t, 0.5, { o: 1 }); to(nr, t, 0.5, { o: 1 });
-  const TL = [['cf2', '0 min', '20 July: the texts arrive', 'g'], ['cf3', '+1 min', 'Staff are already reporting them (76 got the text)', 'k'],
-    ['cf4', '+3 min', 'The fake site is blocked on company computers', 'k'], ['cf5', '+37 min', 'The fake site is taken down', 'k']];
-  const tl = TL.map(([id, m, s, c], i) => card(R0, P(1.95 - i * 0.95, 1.9 - i * 0.95), `<span class="lbl ui" style="font-size:${P(18, 19)}px;white-space:normal;width:${P(560, 620)}px"><b class="num" style="color:${c === 'k' ? COL.green : COL.gold};min-width:74px">${m}</b>${s}</span>`, 'chip ' + (c === 'k' ? 's-green' : 's-gold')));
-  tl.forEach((c, i) => { W(S(TL[i][0]) + 0.2); fadeIn(c, go(0.45), 0.45, { shift: [0, 0.12] }); });
-  const three = card(R0, P(-1.95, -1.75), `<span class="lbl ui" style="font-size:${P(18, 19)}px;white-space:normal;width:${P(560, 620)}px">⌨️ Three people still typed their passwords…</span>`, 'chip s-red');
-  W(S('cf6') + 0.2); fadeIn(three, go(0.5), 0.5, { shift: [0, 0.12] });
-  const key = card(R0, P(-2.85, -2.6), `<span class="lbl ui" style="font-size:${P(19, 20)}px;white-space:normal;width:${P(560, 620)}px"><span style="font-size:32px">🔑</span><span>…but each has a <b>security key</b>: it only works with the real page.</span></span>`, 'chip f-gold', { style: 'color:#0a1220' });
-  W(S('cf7') + 0.3); fadeIn(key, go(0.6), 0.6, { scale: 1.2 });
-  const safe = el(`<span class="lbl ui" style="font-size:${P(21, 22)}px;color:${COL.green}">${check(COL.green, 26)}No sign that anyone got in. Nobody was blamed.</span>`, { u: 0, v: -VH / 2 + P(0.45, 0.45), cls: 'chip s-green', z: 42 });
-  W(S('cf8') + 0.2); fadeIn(safe, go(0.5), 0.5, { shift: [0, 0.12] });
+  // back to the Cloudflare office of sc01 (her phone buzzes), then sc03
+  t = S('cf1') - 0.4; fadeOut(cnt, t, 0.4);
+  const p1b = scene(t, pic(1, P({ zm: 1.5, fx: 0.75, fy: 0.5 }, { zm: 1.08, fx: 0.72, fy: 0.48 })));
+  drift(p1b, t + 0.5, S('cf3') - t - 0.5, P({ zm: 1.62, fx: 0.75, fy: 0.48 }, { zm: 1.16, fx: 0.72, fy: 0.46 }));
+  shot(t, [say('Now the second ending: Cloudflare', GOLD)]);
+  shot(S('cf2') - 0.1, [say(`<span style="color:${GOLD}">0 min</span> · 20 July: the texts arrive`)]);
+  // sc03: the open office, everyone on their phones, reporting at once
+  const p3 = scene(S('cf3') - 0.4, pic(3, P({ zm: 1, fx: 0.5, fy: 0.5 }, { zm: 1, fx: 0.66, fy: 0.5 })));
+  drift(p3, S('cf3'), dur('cf3'), P({ zm: 1.08, fx: 0.55, fy: 0.45 }, { zm: 1.04, fx: 0.66, fy: 0.45 }));
+  move(p3, S('cf4') - 0.2, 1.8, P({ zm: 1.12, fx: 0.4, fy: 0.45 }, { zm: 1.04, fx: 0.22, fy: 0.45 }));
+  drift(p3, S('cf4') + 1.6, S('cf6') - S('cf4') - 1.9, P({ zm: 1.16, fx: 0.4, fy: 0.45 }, { zm: 1.08, fx: 0.22, fy: 0.45 }));
+  move(p3, S('cf6') - 0.3, 1.6, P({ zm: 1.2, fx: 0.62, fy: 0.42 }, { zm: 1.08, fx: 0.66, fy: 0.6 }));
+  drift(p3, S('cf6') + 1.3, S('tr1') - S('cf6') - 1.8, P({ zm: 1.28, fx: 0.64, fy: 0.4 }, { zm: 1.16, fx: 0.66, fy: 0.62 }));
+  const mins = (m, s, c) => say(`<span style="color:${GOLD}">${m}</span> · ${s}`, c);
+  shot(S('cf3') - 0.1, [mins('+1 min', 'Staff are already reporting it', MINT)]);
+  shot(S('cf3') + dur('cf3') * 0.5, [say('76 people got the text in under a minute', TXT)]);
+  shot(S('cf4') - 0.1, [mins('+3 min', 'The fake site is blocked at work', MINT)]);
+  shot(S('cf5') - 0.1, [mins('+37 min', 'The fake site is taken down', MINT)]);
+  shot(S('cf6') - 0.1, [say('⌨️ Three still typed their passwords', RED)]);
+  shot(S('cf7') + 0.2, [say('🔑 Each has a security key: it only works with the real page', GOLD)]);
+  shot(S('cf8') - 0.1, [say('No sign anyone got in. Nobody was blamed.', MINT)]);
 
-  // =====================================================================  7. THE TRICK (both halves again)
-  W(S('tr1') - 0.5); t = go(0.35) + 0.35; go(0.35);
-  dip(t);
-  hideAt([...chain, cnt, ...tl, three, key, safe, date], t);
-  [hl, hr, nl, nr].forEach(x => set(x, t, { o: 1 }));
-  const same = el(`<div class="col center" style="align-items:center;gap:10px;white-space:normal;width:${P(900, 700)}px"><span class="hd" style="font-size:${P(15, 18)}px;color:${COL.muted}">The same start</span><div class="bb them" style="font-size:${P(22, 24)}px">💬 “Your password has expired. Sign in here.” → fake page</div></div>`,
-    { u: 0, v: P(0.2, 0), z: 40, cls: 'chip' });
-  W(S('tr2') + 0.1); fadeIn(same, go(0.6), 0.6, { scale: 0.9 });
-  const endL = card(L0, P(-2.2, -2.0), `<span class="lbl ui" style="font-size:${P(20, 21)}px;color:${COL.red}">${cross(COL.red, 24)}passwords alone → 209 accounts</span>`, 'chip s-red');
-  const endR = card(R0, P(-2.2, -2.0), `<span class="lbl ui" style="font-size:${P(20, 21)}px;color:${COL.green}">${check(COL.green, 26)}reports in 1 minute + key → no entry</span>`, 'chip s-green');
-  W(S('tr3') + 0.3); t = go(0.6); fadeIn(endL, t, 0.5, { shift: [0, 0.12] }); fadeIn(endR, t + 0.3, 0.5, { shift: [0, 0.12] });
-  W(S('tr4')); t = go(0.5); to(hl, t, 0.5, { o: 0.3 }); to(nl, t, 0.5, { o: 0.4 }); to(endL, t, 0.5, { o: 0.4 }); to(endR, t, 0.4, { s: 1.1 });
+  // ---- from here on: the same pictures again, with other crops; one big object or caption at a time
+  const F = (id, f) => S(id) + dur(id) * f;
+  const bg = (n, t0, a, b, d) => { const it = scene(t0, pic(n, a)); drift(it, t0 + 0.5, d, b); return it; };
+  const dim = cover(1, 20);
+  const dimTo = (t0, o) => to(dim, t0, 0.4, { o });
+  const OT = P(40, 64);                                     // object text: 5%/4.5% of the frame height
+  const obj = (html, u, v, o = {}) => el(html, { u, v, z: 42, ...o });
+  const card2 = (inner, w) => `<div style="box-sizing:border-box;width:${w}px;text-align:center;white-space:normal;background:rgba(8,14,26,.86);border-radius:${OT * 0.4}px;padding:${OT * 0.45}px ${OT * 0.6}px;box-shadow:0 14px 40px rgba(0,0,0,.45)">${inner}</div>`;
+  const bubble = (s, size = OT, extra = '') => `<div class="bb them" style="font-size:${size}px;line-height:1.25;max-width:100%;white-space:normal;padding:${size * 0.45}px ${size * 0.6}px;box-shadow:0 12px 36px rgba(0,0,0,.45);${extra}">${s}</div>`;
 
-  // =====================================================================  8. ONE REPORT (imagined)
-  W(S('back1') - 0.5); t = go(0.35) + 0.35; go(0.35);
-  dip(t);
-  hideAt([hl, hr, nl, nr, same, endL, endR], t);
-  const imag = el('Imagine', { u: -VW / 2 + 0.4, v: VH / 2 - P(0.4, 0.75), anchor: 'tl', cls: 'chip small f-green hd', z: 40, style: 'font-size:14px' });
-  set(imag, t, { o: 1 });
-  const first = el(`<div class="bb them" style="font-size:${P(22, 24)}px">💬 “Your password has expired. Please sign in here: <u>link</u>”</div>`, { u: 0, v: P(2.4, 4.4), z: 31, props: { x: 0 },
-    fn: (tt, st, n) => { n.style.textDecoration = st.x > 0.5 ? 'line-through' : 'none'; n.style.opacity = 1 - 0.5 * st.x; } });
-  set(first, t, { o: 1 });
-  const own = el(`<div class="bk-bar"><span class="dots"><i></i><i></i><i></i></span>🔒 your usual bookmark</div><div style="padding:16px 22px">${signIn()}</div>`, { u: P(-3.0, 0), v: P(-0.6, 0.9), cls: 'bank', z: 31 });
-  W(S('back2') + 0.2); t = go(0.6); to(first, t, 0.4, { x: 1 }); fadeIn(own, t + 0.2, 0.5, { shift: [0, 0.15] });
-  const chat = el(`<div class="bk-bar">Company chat · IT team</div><div style="padding:16px 20px;display:flex;flex-direction:column;gap:10px;font:${P(18, 21)}px var(--ui)"><div class="bb me q1" style="align-self:flex-end"></div><div class="bb them q2"></div></div>`,
-    { u: P(3.4, 0), v: P(-0.6, -3.6), w: P(6.0, 7.2), cls: 'bank', z: 31, props: { a: 0, b: 0 }, fn: (tt, st, n) => {
-      const s1 = 'I got a text saying my password has expired. Is it real?', s2 = 'No. Thank you. We are warning everyone now.';
-      const q1 = n.querySelector('.q1'), q2 = n.querySelector('.q2');
-      q1.textContent = K.reveal(s1, st.a); q1.style.display = st.a > 0 ? '' : 'none';
-      q2.textContent = K.reveal(s2, st.b); q2.style.display = st.b > 0 ? '' : 'none'; } });
-  W(S('back3') - 0.2); t = go(0.4); fadeIn(chat, t, 0.4, { shift: [0, 0.15] }); to(chat, S('back3'), Math.max(0.8, dur('back3') - 0.2), { a: 1 }, 'linear');
-  to(chat, S('back4'), Math.max(0.6, dur('back4') - 0.2), { b: 1 }, 'linear');
-  const warn = el(`<span class="lbl ui" style="font-size:${P(21, 23)}px;color:${COL.green}">📣 Warning sent to everyone, in minutes</span>`, { u: 0, v: -VH / 2 + P(0.6, 0.9), cls: 'chip s-green', z: 32 });
-  W(S('back5') + 0.2); fadeIn(warn, go(0.5), 0.5, { shift: [0, 0.12] });
+  // =====================================================================  7. THE TRICK  (sc01 again: both offices)
+  const pT = bg(1, S('tr1') - 0.5, P({ zm: 1, fx: 0.5, fy: 0.5 }, { zm: 1.1, fx: 0.24, fy: 0.45 }), P({ zm: 1.1, fx: 0.5, fy: 0.45 }, { zm: 1.1, fx: 0.24, fy: 0.45 }), S('tr3') - S('tr1'));
+  shot(S('tr1') - 0.3, [say('So what was the trick?', GOLD)]);
+  const sameMsg = obj(`<div style="width:${P(900, 720)}px">${bubble('💬 “Your password has expired. Sign in here.”', P(46, 62))}</div>`, 0, P(1.0, 2.4));
+  dimTo(S('tr2') - 0.2, 0.55);
+  shot(S('tr2') - 0.1, [sameMsg, say('It seems to come from your company, and links to a fake page')]);
+  dimTo(S('tr3') - 0.2, 0);
+  if (K.portrait) move(pT, S('tr3') - 0.2, 2.2, { fx: 0.72 });
+  shot(S('tr3') - 0.1, [say('Both got the texts. What came next was different.', GOLD)]);
+  bg(3, S('tr4') - 0.4, P({ zm: 1.3, fx: 0.25, fy: 0.42 }, { zm: 1, fx: 0.42, fy: 0.5 }), P({ zm: 1.4, fx: 0.28, fy: 0.42 }, { zm: 1.08, fx: 0.42, fy: 0.45 }), dur('tr4') + 0.4);
+  shot(S('tr4') - 0.1, [say('Cloudflare: reported within a minute', MINT)]);
+  shot(F('tr4', 0.5), [say('🔑 A password alone was not enough', GOLD)]);
+
+  // =====================================================================  8. ONE REPORT (imagined)  (sc02 again: the desk and the phone)
+  bg(2, S('back1') - 0.5, P({ zm: 1.6, fx: 0.7, fy: 0.62 }, { zm: 1.1, fx: 0.64, fy: 0.62 }), P({ zm: 1.7, fx: 0.7, fy: 0.64 }, { zm: 1.16, fx: 0.64, fy: 0.64 }), E('back2') - S('back1') + 0.4);
+  shot(S('back1') - 0.2, [say('Back to the first text', GOLD, { pre: 'Imagine' })]);
+  const OW = P(560, 680), OU = P(3.3, 0), OV = P(1.2, 4.0);
+  const first = obj(`<div style="width:${OW}px">${bubble('💬 “Your password has expired. Please sign in here: <u>link</u>”', OT, 'opacity:.92')}</div>`, OU, OV, { props: { x: 0 },
+    fn: (tt, st, n) => { n.firstChild.style.textDecoration = st.x > 0.5 ? 'line-through' : 'none'; n.style.filter = st.x > 0.5 ? 'grayscale(1)' : ''; } });
+  const own = obj(`<div class="bk-bar" style="font-size:${P(26, 40)}px;padding:${P(10, 14)}px ${P(16, 20)}px"><span class="dots"><i></i><i></i><i></i></span>🔒 your usual bookmark</div><div style="padding:${OT * 0.5}px ${OT * 0.6}px">${signIn(P(32, 56), P(500, 600))}</div>`, OU, OV, { cls: 'bank' });
+  shot(F('back1', 0.3), [first, say('Back to the first text', GOLD, { pre: 'Imagine' })]);
+  to(first, S('back2') + 0.2, 0.3, { x: 1 });
+  shot(S('back2') - 0.1, [first, say('You do not tap the link.', RED)]);
+  shot(F('back2', 0.45), [own, say('You open the page yourself, as always.', MINT)]);
+  // sc04: he walks over and shows the text to the security team, who listen and thank him
+  const p4 = scene(S('back3') - 0.4, pic(4, P({ zm: 1, fx: 0.5, fy: 0.5 }, { zm: 1, fx: 0.3, fy: 0.5 })));
+  drift(p4, S('back3'), dur('back3'), P({ zm: 1.08, fx: 0.45, fy: 0.42 }, { zm: 1.04, fx: 0.3, fy: 0.45 }));
+  move(p4, S('back4') - 0.3, 1.4, P({ zm: 1.12, fx: 0.55, fy: 0.42 }, { zm: 1.04, fx: 0.64, fy: 0.45 }));
+  move(p4, S('back5') - 0.3, 1.6, P({ zm: 1.04, fx: 0.5, fy: 0.45 }, { zm: 1, fx: 0.36, fy: 0.45 }));
+  drift(p4, S('back5') + 1.3, S('idea1') - S('back5') - 1.6, P({ zm: 1, fx: 0.5, fy: 0.5 }, { zm: 1, fx: 0.36, fy: 0.5 }));
+  shot(S('back3') - 0.1, [say('“I got a text saying my password has expired. Is it real?”', TXT, { pre: 'You, to the IT team' })]);
+  shot(S('back4') - 0.1, [say('“No. Thank you. We are warning everyone now.”', MINT, { pre: 'IT team' })]);
+  shot(S('back5') - 0.1, [say('📣 One report: everyone is warned in minutes', MINT)]);
 
   // =====================================================================  9. THE IDEA BEHIND IT
-  W(S('idea1') - 0.5); t = go(0.35) + 0.35; go(0.35);
-  dip(t);
-  hideAt([imag, first, own, chat, warn], t);
-  const kick2 = el('The idea behind it', { u: 0, v: VH / 2 - P(0.55, 1.3), cls: 'chip small f-gold hd', z: 30, style: 'font-size:14px' });
-  fadeIn(kick2, t + 0.2, 0.4);
-  const name = el(`<div class="col center" style="align-items:center;gap:${P(14, 10)}px"><div class="disp" style="font-size:${P(46, 38)}px">Phishing</div>` +
-    `<div class="disp" style="font-size:${P(28, 26)}px;color:${COL.gold}">by text message: “smishing”</div></div>`, { u: 0, v: P(2.0, 4.0), z: 30 });
-  W(S('idea2')); fadeIn(name, go(0.6), 0.6, { shift: [0, 0.15] });
-  const flow = [['idea3', '💬', 'A message from “someone you trust”'], ['idea4', '🔗', 'A fake sign-in page, a perfect copy'], ['idea5', '🕵️', 'What you type goes to the thief']]
-    .map(([id, ic, s], i) => el(`<span class="lbl ui" style="font-size:${P(21, 24)}px"><span style="font-size:30px">${ic}</span>${s}</span>`, { u: 0, v: P(0.3 - i * 1.1, 1.8 - i * 1.3), cls: 'chip s-ice', z: 31 }));
-  flow.forEach((f, i) => { W(S(['idea3', 'idea4', 'idea5'][i]) + 0.1); fadeIn(f, go(0.5), 0.5, { shift: [0, 0.12] }); });
-  const fbi = el(`<div class="col center" style="align-items:center;gap:10px"><span class="hd" style="font-size:${P(16, 20)}px">Crimes reported to the FBI in 2024</span><span class="num" style="font-size:${P(70, 60)}px;color:${COL.gold}">No. 1</span><span class="ui" style="font-size:${P(22, 24)}px">phishing · about 193,000 complaints</span></div>`, { u: 0, v: P(-0.6, -0.4), z: 31 });
-  W(S('idea6')); t = go(0.5); [...flow, name].forEach(x => fadeOut(x, t, 0.4)); fadeIn(fbi, t + 0.3, 0.6, { scale: 0.85 });
-  const STEPS = [['1', '⚠️', 'A message says something is wrong with your account'], ['2', '⏱️', 'It says hurry, and gives you a link'], ['3', '🔑', 'The link opens a fake page that asks for your password, sometimes a code']];
-  const cw = P(3.9, 7.2), chh = P(2.4, 1.6);
-  const stepIt = STEPS.map(([n, ic, s], i) => el(
-    `<div class="${P('col', 'lbl')}" style="${P('align-items:center;text-align:center;', '')}gap:${P(10, 16)}px;white-space:normal;width:${cw * 100 - 40}px">` +
-    `<span class="lbl" style="gap:10px"><span class="num" style="font-size:26px;color:${COL.gold}">${n}</span><span style="font-size:34px">${ic}</span></span>` +
-    `<span class="ui" style="font-size:${P(19, 25)}px;line-height:1.3">${s}</span></div>`,
-    { u: P(-4.15 + i * 4.15, 0), v: P(0.2, 2.6 - i * 1.85), cls: 'chip s-ice step-card', z: 31, style: `height:${chh * 100}px;display:flex;align-items:center;justify-content:center` }));
-  const stepT = el(`<span class="hd" style="font-size:${P(16, 22)}px">The three steps of the trick</span>`, { u: 0, v: P(2.1, 4.4), z: 31 });
-  W(S('idea7')); t = go(0.5); fadeOut(fbi, t, 0.4); fadeIn(stepT, t + 0.2, 0.4);
-  ['idea8', 'idea9', 'idea10'].forEach((id, i) => { W(S(id) + 0.1); fadeIn(stepIt[i], go(0.45), 0.45, { shift: [0, 0.15] }); });
-  const signs = el(`<div class="lbl" style="gap:14px;flex-wrap:wrap;justify-content:center;white-space:normal;width:${P(1100, 720)}px">` +
-    ['🔗 A link about your password', '⏱️ A rush', '🔤 An address that is almost right'].map(s => `<span class="chip small f-red hd" style="font-size:${P(16, 20)}px">${s}</span>`).join('') + '</div>', { u: 0, v: P(-2.4, -3.9), z: 32 });
-  W(S('idea11') + 0.2); fadeIn(signs, go(0.5), 0.5, { scale: 1.2 });
-  const DEF = ['🌐 Never sign in from a link in a message: open the page yourself', '🔑 Use the strongest second check you have: a security key cannot be fooled', '📣 Already typed it? Report at once. Fast reports save companies'];
-  const defT = el(`<span class="hd" style="font-size:${P(16, 22)}px;color:${COL.green}">The defence</span>`, { u: 0, v: P(1.9, 3.6), z: 32 });
-  const defIt = DEF.map((s, i) => el(`<span class="lbl ui" style="font-size:${P(21, 23)}px;white-space:normal;width:${P(900, 680)}px">${check(COL.green, 24)}${s}</span>`, { u: 0, v: P(0.9 - i * 1.2, 2.3 - i * 1.6), cls: 'chip s-green', z: 32 }));
-  W(S('idea12') - 0.2); t = go(0.5); [stepT, ...stepIt, signs].forEach(x => fadeOut(x, t, 0.4)); fadeIn(defT, t + 0.2, 0.4); fadeIn(defIt[0], t + 0.3, 0.5, { shift: [0, 0.12] });
-  W(S('idea13') + 0.1); fadeIn(defIt[1], go(0.5), 0.5, { shift: [0, 0.12] });
-  W(S('idea14') + 0.1); fadeIn(defIt[2], go(0.5), 0.5, { shift: [0, 0.12] });
+  bg(1, S('idea1') - 0.5, P({ zm: 1, fx: 0.5, fy: 0.5 }, { zm: 1, fx: 0.5, fy: 0.5 }), P({ zm: 1.08, fx: 0.5, fy: 0.45 }, { zm: 1.06, fx: 0.5, fy: 0.45 }), E('idea2') - S('idea1') + 0.4);
+  shot(S('idea1') - 0.2, [say('The idea behind this story', GOLD)]);
+  const name = obj(card2(`<div class="disp" style="font-size:${P(110, 120)}px;line-height:1.05">Phishing</div><div style="${FONT}font-weight:800;font-size:${P(46, 62)}px;color:${GOLD};margin-top:${OT * 0.3}px">by text message: “smishing”</div>`, P(900, 720)), 0, P(0.9, 1.2));
+  dimTo(S('idea2') - 0.2, 0.55);
+  shot(S('idea2') - 0.1, [name]);
+  dimTo(S('idea3') - 0.3, 0);
+  // someone you trust: her phone, close
+  bg(1, S('idea3') - 0.4, P({ zm: 1.7, fx: 0.72, fy: 0.45 }, { zm: 1.2, fx: 0.74, fy: 0.45 }), P({ zm: 1.8, fx: 0.72, fy: 0.45 }, { zm: 1.26, fx: 0.74, fy: 0.45 }), dur('idea3') + 0.4);
+  const trust = obj(`<div style="width:${P(520, 680)}px">${bubble('💬 From: “IT team”', OT)}</div>`, P(-3.6, 0), P(1.3, 4.6));
+  shot(S('idea3') - 0.1, [trust, say('It pretends to come from someone you trust')]);
+  // the fake page: his monitor, close, with a FAKE stamp on it
+  bg(2, S('idea4') - 0.4, P({ zm: 1.7, fx: 0.58, fy: 0.45 }, { zm: 1.15, fx: 0.58, fy: 0.45 }), P({ zm: 1.7, fx: 0.58, fy: 0.45 }, { zm: 1.15, fx: 0.58, fy: 0.45 }), 0.1);
+  const stamp = obj(`<span class="stamp" style="font-size:${P(64, 84)}px;transform:rotate(-10deg);display:inline-block">Fake</span>`, P(0.15, 0.2), P(-0.45, -0.5));
+  shot(S('idea4') - 0.1, [stamp, say('A fake sign-in page that looks exactly like the real one', RED)]);
+  // what you type goes to the thief
+  bg(2, S('idea5') - 0.4, P({ zm: 1.5, fx: 0.38, fy: 0.42 }, { zm: 1.1, fx: 0.4, fy: 0.45 }), P({ zm: 1.6, fx: 0.38, fy: 0.4 }, { zm: 1.16, fx: 0.4, fy: 0.42 }), dur('idea5') + 0.4);
+  const thief = obj(card2(`<div style="${FONT}font-weight:800;font-size:${P(64, 80)}px;color:${TXT};letter-spacing:.06em;white-space:nowrap">${P('●●●●●●', '●●●●')} ➜ 🕵️</div>`, P(540, 640)), P(3.6, 0), P(2.3, 4.6));
+  shot(S('idea5') - 0.1, [thief, say('Whatever you type goes straight to the thief', RED)]);
+  // the FBI count
+  bg(3, S('idea6') - 0.4, P({ zm: 1, fx: 0.5, fy: 0.5 }, { zm: 1, fx: 0.5, fy: 0.5 }), P({ zm: 1.08, fx: 0.5, fy: 0.45 }, { zm: 1.06, fx: 0.5, fy: 0.45 }), dur('idea6') + 0.6);
+  dimTo(S('idea6') - 0.3, 0.6);
+  const fbi = obj(card2(`<div style="${FONT}font-weight:800;font-size:${P(42, 58)}px;color:${TXT}">No. 1 crime reported to the FBI, 2024</div><div class="num" style="font-size:${P(150, 170)}px;line-height:1.1;color:${GOLD}">193,000</div><div style="${FONT}font-weight:800;font-size:${P(42, 58)}px;color:${TXT}">phishing complaints</div>`, P(900, 720)), 0, P(0.6, 0.9));
+  shot(S('idea6') - 0.1, [fbi]);
+  // the three steps, one at a time
+  dimTo(S('idea7') - 0.3, 0);
+  bg(2, S('idea7') - 0.4, P({ zm: 1, fx: 0.5, fy: 0.5 }, { zm: 1, fx: 0.42, fy: 0.5 }), P({ zm: 1.08, fx: 0.48, fy: 0.45 }, { zm: 1.06, fx: 0.42, fy: 0.45 }), dur('idea7') + 0.4);
+  shot(S('idea7') - 0.1, [say('The trick has three steps', GOLD)]);
+  bg(1, S('idea8') - 0.4, P({ zm: 1.7, fx: 0.25, fy: 0.45 }, { zm: 1.2, fx: 0.24, fy: 0.45 }), P({ zm: 1.85, fx: 0.25, fy: 0.42 }, { zm: 1.3, fx: 0.24, fy: 0.42 }), E('idea9') - S('idea8') + 0.4);
+  shot(S('idea8') - 0.1, [say('⚠️ Something is wrong with your account', TXT, { pre: 'Step 1' })]);
+  shot(S('idea9') - 0.1, [say('⏱️ Hurry! Here is a link', TXT, { pre: 'Step 2' })]);
+  bg(2, S('idea10') - 0.4, P({ zm: 1.6, fx: 0.6, fy: 0.42 }, { zm: 1.15, fx: 0.58, fy: 0.45 }), P({ zm: 1.7, fx: 0.6, fy: 0.42 }, { zm: 1.2, fx: 0.58, fy: 0.45 }), dur('idea10') + 0.4);
+  shot(S('idea10') - 0.1, [say('🔑 A fake page asks for your password, sometimes a code', TXT, { pre: 'Step 3' })]);
+  // the warning signs, one at a time
+  bg(1, S('idea11') - 0.5, P({ zm: 1.7, fx: 0.72, fy: 0.45 }, { zm: 1.2, fx: 0.74, fy: 0.42 }), P({ zm: 1.85, fx: 0.72, fy: 0.42 }, { zm: 1.3, fx: 0.74, fy: 0.4 }), dur('idea11') + 0.4);
+  shot(S('idea11') - 0.1, [say('🔗 A link about your password', RED, { pre: 'Warning sign' })]);
+  shot(F('idea11', 0.45), [say('⏱️ A rush', RED, { pre: 'Warning sign' })]);
+  shot(F('idea11', 0.62), [say('🔤 An address that is almost right', RED, { pre: 'Warning sign' })]);
+  // the defence
+  bg(2, S('idea12') - 0.4, P({ zm: 1.05, fx: 0.5, fy: 0.5 }, { zm: 1, fx: 0.5, fy: 0.5 }), P({ zm: 1.15, fx: 0.55, fy: 0.45 }, { zm: 1.08, fx: 0.55, fy: 0.45 }), dur('idea12') + 0.4);
+  shot(S('idea12') - 0.1, [say('🌐 Never sign in from a link. Open the page yourself.', MINT, { pre: 'The defence' })]);
+  bg(3, S('idea13') - 0.4, P({ zm: 1.3, fx: 0.66, fy: 0.42 }, { zm: 1.1, fx: 0.66, fy: 0.55 }), P({ zm: 1.4, fx: 0.66, fy: 0.4 }, { zm: 1.16, fx: 0.66, fy: 0.55 }), dur('idea13') + 0.4);
+  shot(S('idea13') - 0.1, [say('🔑 A security key cannot be fooled by a fake page', MINT, { pre: 'The defence' })]);
+  bg(4, S('idea14') - 0.4, P({ zm: 1.25, fx: 0.35, fy: 0.4 }, { zm: 1.06, fx: 0.3, fy: 0.45 }), P({ zm: 1.35, fx: 0.35, fy: 0.38 }, { zm: 1.12, fx: 0.3, fy: 0.42 }), dur('idea14') + 0.4);
+  shot(S('idea14') - 0.1, [say('📣 Already typed it? Report at once.', MINT, { pre: 'The defence' })]);
 
   // =====================================================================  10. REMEMBER
-  W(S('close1') - 0.5); t = go(0.35) + 0.35; go(0.35);
-  dip(t);
-  hideAt([kick2, defT, ...defIt], t);
-  const c2 = el(`<div class="col center" style="align-items:center;gap:14px;white-space:normal;width:${P(1100, 720)}px;text-align:center">${line('A text says to sign in?', COL.gold, P(38, 32))}<span class="ui" style="font-size:${P(24, 25)}px">Never use its link. Open the page yourself, and report the message.</span></div>`, { u: 0, v: P(1.6, 2.6), z: 30 });
-  W(S('close2') + 0.1); fadeIn(c2, go(0.6), 0.6, { shift: [0, 0.15] });
-  const c3 = el(`<span class="lbl ui" style="font-size:${P(22, 23)}px;white-space:normal;width:${P(900, 680)}px;color:${COL.green}">${check(COL.green, 26)}Already typed it? Tell someone at once. At Cloudflare, nobody was blamed.</span>`, { u: 0, v: P(-0.2, -0.4), cls: 'chip s-green', z: 30 });
-  W(S('close3') + 0.1); fadeIn(c3, go(0.6), 0.6, { shift: [0, 0.12] });
+  bg(4, S('close1') - 0.4, P({ zm: 1, fx: 0.5, fy: 0.5 }, { zm: 1, fx: 0.46, fy: 0.5 }), P({ zm: 1.05, fx: 0.5, fy: 0.48 }, { zm: 1.04, fx: 0.46, fy: 0.48 }), dur('close1') + 0.6);
+  shot(S('close1') - 0.1, [say('So remember this story', GOLD)]);
+  bg(2, S('close2') - 0.4, P({ zm: 1.2, fx: 0.62, fy: 0.55 }, { zm: 1.06, fx: 0.6, fy: 0.5 }), P({ zm: 1.3, fx: 0.62, fy: 0.55 }, { zm: 1.12, fx: 0.6, fy: 0.5 }), dur('close2') + 0.4);
+  shot(S('close2') - 0.1, [say('A text says to sign in? Never use its link.', GOLD)]);
+  shot(F('close2', 0.5), [say('Open the page yourself, and report the message.', MINT)]);
+  bg(4, S('close3') - 0.4, P({ zm: 1.2, fx: 0.62, fy: 0.42 }, { zm: 1.06, fx: 0.64, fy: 0.45 }), P({ zm: 1.3, fx: 0.62, fy: 0.4 }, { zm: 1.1, fx: 0.64, fy: 0.42 }), E('close4') - S('close3') + 4);
+  shot(S('close3') - 0.1, [say('Already typed it? Tell someone at once.')]);
+  shot(F('close3', 0.55), [say('At Cloudflare, nobody was blamed.', MINT)]);
+  // the reflex: one big word at a time
+  dimTo(S('close4') - 0.3, 0.7);
   const dc4 = dur('close4');
-  const words = [['Stop.', COL.red], ['Check another way.', COL.gold], ['Tell someone.', COL.green]].map(([s, c], j) =>
-    el(s, { u: 0, v: P(1.1, 1.2) - j * P(1.0, 1.1), cls: 'disp', z: 31, style: `font-size:${P(41, 36)}px;color:${c}` }));
-  W(S('close4') - 0.3); t = go(0.4); fadeOut(c2, t, 0.4); fadeOut(c3, t, 0.4);
-  words.forEach((w, j) => { W(S('close4') + dc4 * j / 3); fadeIn(w, go(0.35), 0.35, { shift: [0, 0.12] }); });
-  W(E('close4') + 0.4);
-  const endc = el(`<div class="col center" style="align-items:center;gap:20px;white-space:normal;width:${(VW - 0.8) * 100}px">` +
-    `<span class="hd" style="font-size:15px;color:${COL.gold}">A true story</span><div class="disp" style="font-size:${P(40, 30)}px">Same Trick, Two Endings</div>` +
-    `<div style="font-size:${P(15, 14)}px;color:${COL.muted}">Sources: Cloudflare blog, 9 August 2022; Twilio incident report, August to October 2022. Concept: FBI Internet Crime Report 2024.</div>` +
-    `<i class="em" style="font-size:${P(13, 13)}px">The text messages, pages and chats are rebuilt; the exact words were not published. The report at the end is imagined: it shows what you can do.</i></div>`,
-    { u: 0, v: 0, z: 30 });
-  t = go(0.4); words.forEach(x => fadeOut(x, t, 0.4));
-  fadeIn(endc, go(0.7), 0.7, { shift: [0, 0.1] });
+  const words = [['Stop.', RED], ['Check another way.', GOLD], ['Tell someone.', MINT]].map(([s, c]) =>
+    obj(s, 0, 0.2, { cls: 'disp', style: `font-size:${P(110, 120)}px;line-height:1.1;color:${c};white-space:normal;text-align:center;width:${P(1200, 720)}px` }));
+  words.forEach((w, j) => shot(S('close4') + dc4 * j / 3 - (j ? 0 : 0.2), [w]));
+  const endc = obj(`<div class="col center" style="align-items:center;gap:${OT * 0.45}px;white-space:normal;width:${P(1240, 740)}px;text-align:center">` +
+    `<span style="${FONT}font-weight:800;font-size:${P(34, 52)}px;color:${GOLD}">A true story</span><div class="disp" style="font-size:${P(76, 92)}px;line-height:1.1">Same Trick, Two Endings</div>` +
+    `<div style="${FONT}font-weight:700;font-size:${P(34, 60)}px;line-height:1.25;color:#dfe6f0">Sources: Cloudflare blog, August 2022. Twilio incident report, 2022. FBI crime report, 2024.</div>` +
+    `<div style="${FONT}font-weight:700;font-size:${P(34, 60)}px;line-height:1.25;color:${MINT}">The texts and pages are rebuilt. The report at the end is imagined.</div></div>`, 0, 0);
+  shot(E('close4') + 0.3, [endc]);
 }
+
