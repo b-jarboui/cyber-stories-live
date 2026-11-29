@@ -118,7 +118,7 @@ export default function (K) {
   const tag = el(`<div class="col" style=""><span class="hd" style="font-size:12px;color:${COL.gold}">Hong Kong</span><span class="hd" style="font-size:16px">Finance office</span></div>`,
     { u: -VW / 2 + 0.4, v: VH / 2 - P(0.4, 0.75), anchor: 'tl', cls: 'chip', z: 16 });
   fadeIn(tag, go(0.3), 0.3);
-  const WIN = P([3.55, 0.2], [0.0, -2.1]), WIN_W = P(6.3, 7.2);
+  const WIN = P([3.55, 0.2], [0.0, K.rtl ? -2.5 : -2.1]), WIN_W = P(6.3, 7.2);
   const mail = el(`<div class="bar"><span class="dots"><i></i><i></i><i></i></span>Inbox</div><div class="body">` +
     `<div class="who p-head"><span class="ava">D</span>Chief Financial Officer <span class="tag p-ldn">London</span></div>` +
     `<div class="sub p-sub">A secret payment</div>` +
@@ -140,7 +140,8 @@ export default function (K) {
   W(S('mail2') + 0.2); to(mail, go(0.5), 0.5, { sub: 1 });
   for (let j = 0; j < 4; j++) to(mail, go(0.3), 0.3, { ['l' + j]: 1 });
   to(mail, go(0.2), 0.2, { note: 1 });
-  const doubt = el('Is this a trick?', { u: HEAD[0] + P(-0.43, 0.43), v: HEAD[1] + P(0.85, K.rtl ? -0.7 : 0.3), anchor: P('bl', 'br'), cls: 'bub paper' + P('', ' r'), z: 17,
+  const AP = K.rtl && K.portrait;   // Arabic phone: bubble sits on the empty wall left of the clerk, window clear of the picture
+  const doubt = el('Is this a trick?', { u: AP ? -0.5 : HEAD[0] + P(-0.43, 0.43), v: AP ? HEAD[1] + 0.25 : HEAD[1] + P(0.85, K.rtl ? -0.7 : 0.3), anchor: P('bl', 'br'), cls: 'bub paper' + P('', ' r'), z: 17,
     style: `border-color:${COL.red};font-size:${P(18, 16)}px` });
   W(S('mail3') + dur('mail3') * 0.35); t = go(0.5); fadeIn(doubt, t, 0.5, { scale: 0.8 }); office.pose(t + 0.25, 3);
 
