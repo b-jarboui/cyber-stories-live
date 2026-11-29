@@ -13,12 +13,52 @@ export default function (K) {
   const F = (id, f) => S(id) + dur(id) * f;
   const UV = (x, y) => [(x / 100 - 0.5) * VW, (0.5 - y / 100) * VH];
   const BX = (w, h, asp) => { let W = w / 100 * VW * U, H = h / 100 * VH * U; if (asp) { if (W / H > asp) W = H * asp; else H = W / asp; } return [Math.round(W), Math.round(H)]; };
-  let zc = 20;
+  let zc = 200;
   const put = (html, [x, y], o = {}) => { const [u, v] = UV(x, y); return el(html, { u, v, z: ++zc, ...o }); };
   const tx = (s, px, c = TXT, w = 700, extra = '') => `<div style="${FONT}font-weight:${w};font-size:${Math.round(px)}px;line-height:1.18;color:${c};${extra}">${s}</div>`;
   const CAP = P(52, 88), OT = P(34, 60), BIGN = P(130, 150);          // caption 6%+, object text 4%+ of frame height
-  const OXY = P([50, 42], [50, 42]), CXY = P([50, 87], [50, 84]);
-  const cap = (s, c = TXT, o = {}) => put(`<div style="width:${(o.w || P(92, 94)) / 100 * VW * U}px;text-align:center;white-space:normal">${o.pre ? tx(o.pre, OT, MONEY, 800, 'margin-bottom:6px') : ''}${tx(s, o.size || CAP, c)}</div>`, o.xy || CXY);
+  const OXY = P([50, 42], [50, 42]), CXY = P([50, 95.5], [50, 96]);
+  // every caption sits on a soft dark band at the bottom, so it reads over the pictures
+  const band = (inner, maxW, sz) => `<div style="box-sizing:border-box;width:max-content;max-width:${maxW}px;text-align:center;white-space:normal;background:rgba(8,14,26,.82);border-radius:${sz * 0.34}px;padding:${sz * 0.22}px ${sz * P(0.5, 0.3)}px ${sz * 0.26}px;box-shadow:0 10px 34px rgba(0,0,0,.4)">${inner}</div>`;
+  const cap = (s, c = TXT, o = {}) => { const sz = o.size || CAP; return put(band(`${o.pre ? tx(o.pre, OT, MONEY, 800, 'margin-bottom:6px') : ''}${tx(s, sz, c, 800)}`, (o.w || P(90, 96)) / 100 * VW * U, sz), o.xy || CXY, { anchor: 'b' }); };
+
+  // ------------------------------------------------------------ the illustrated scenes (rule 14): web/art/bribe-refused-2020/scNN.png, full frame, slow push-in or pan
+  // sc01 phone slid across (offer6), sc02 he tells a colleague (act1), sc03 he refuses (back3), sc04 he reports to his manager (back4),
+  // sc05 the two men at the bar table (meet4), sc06 the note slid across (offer4). Objects sit on DIMMED crops without faces.
+  const IA = 1672 / 941;
+  let pz = 3, curPic = null;
+  function pic(n, init, veil = 0) {
+    const PW = VW * U, PH = VH * U;
+    const it = el(`<div style="position:relative;width:${PW}px;height:${PH}px;overflow:hidden;background:${BG}"><img src="${K.art}bribe-refused-2020/sc${n}.png" style="position:absolute;left:0;top:0;max-width:none;transform-origin:0 0">${veil ? `<div style="position:absolute;inset:0;background:rgba(11,20,38,${veil})"></div>` : ''}</div>`,
+      { u: 0, v: 0, z: ++pz, props: { zm: 1, fx: 0.5, fy: 0.5, ...init } });
+    const img = it.node.querySelector('img');
+    it.fn = (t, st) => {
+      const iw = Math.max(PW, PH * IA) * st.zm, ih = iw / IA;
+      const x = Math.min(0, Math.max(PW - iw, PW / 2 - st.fx * iw)), y = Math.min(0, Math.max(PH - ih, PH / 2 - st.fy * ih));
+      img.style.width = iw + 'px'; img.style.height = ih + 'px'; img.style.transform = `translate(${x}px,${y}px)`;
+    };
+    return it;
+  }
+  function scene(t, it, d = 0.5) { if (curPic) { fadeIn(it, t, d); fadeOut(curPic, t + d + 0.02, 0.05); } else set(it, 0, { o: 1 }); curPic = it; return it; }
+  const drift = (it, t, d, p) => to(it, t, d, p, 'linear');
+  const move = (it, t, d, p) => to(it, t, d, p, 'smooth');
+  // a main scene: picture n from crop a to crop b over [t0, t1]; a and b are [laptop, phone]
+  function main(t0, t1, n, a, b) { const it = scene(t0, pic(n, P(...a))); drift(it, Math.max(0, t0), t1 - t0, P(...b)); return it; }
+  // dimmed background crops WITHOUT faces, behind the objects: [picture, laptop crop, phone crop]
+  const B = {
+    note6: ['06', { zm: 2.6, fx: 0.47, fy: 0.86 }, { zm: 1.5, fx: 0.47, fy: 0.8 }],     // the folded note and his hand on the bar table
+    bar5: ['05', { zm: 5, fx: 0.95, fy: 0.14 }, { zm: 2.2, fx: 0.95, fy: 0.2 }],        // bottles and lamps behind the bar
+    plant5: ['05', { zm: 3.6, fx: 0.49, fy: 0.3 }, { zm: 1, fx: 0.49, fy: 0.5 }],       // the plant and lamp between them
+    win2: ['02', { zm: 4, fx: 0.48, fy: 0.2 }, { zm: 1, fx: 0.48, fy: 0.5 }],           // the office window
+    shelf2: ['02', { zm: 6, fx: 0.07, fy: 0.3 }, { zm: 2, fx: 0.06, fy: 0.35 }],        // the office shelves
+    cab4: ['04', { zm: 7, fx: 0.95, fy: 0.5 }, { zm: 2.3, fx: 0.95, fy: 0.5 }],         // the filing cabinet
+    win1: ['01', { zm: 4, fx: 0.48, fy: 0.2 }, { zm: 1, fx: 0.48, fy: 0.5 }],           // the window in the first office
+    win3: ['03', { zm: 4, fx: 0.48, fy: 0.2 }, { zm: 1, fx: 0.5, fy: 0.5 }],
+  };
+  function bg(t, k, d = 0.5, veil = 0.6) {
+    const [n, l, p] = B[k], init = P(l, p), it = scene(t, pic(n, init, veil), d);
+    drift(it, Math.max(0, t), 9, { zm: init.zm * 1.07 }); return it;
+  }
 
   // ------------------------------------------------------------ shots: the old object leaves (0.2 s), then the new one comes in
   let cur = [];
@@ -46,8 +86,7 @@ export default function (K) {
 
   // ------------------------------------------------------------ the desk: one surface under every object (no empty bottom)
   const [DKW, DKH] = [VW * U * 1.02, VH * U * P(0.31, 0.35)];
-  const desk = put(`<div style="width:${DKW}px;height:${DKH}px;background:linear-gradient(180deg,#1c2d47,#0f1a2b);border-top:${P(6, 8)}px solid #2b4262"></div>`, P([50, 84.5], [50, 82.5]));
-  set(desk, 0, { o: 1 });
+  // (the old navy desk is gone: every moment now stands on a picture)
 
   // ------------------------------------------------------------ small drawings
   const cog = (s, c) => `<svg width="${s}" height="${s}" viewBox="0 0 40 40"><g fill="${c}"><circle cx="20" cy="20" r="11"/>${[0, 45, 90, 135, 180, 225, 270, 315].map(a => `<rect x="17" y="3" width="6" height="9" rx="1.5" transform="rotate(${a} 20 20)"/>`).join('')}</g><circle cx="20" cy="20" r="5" fill="#1b2f4d"/></svg>`;
@@ -161,17 +200,22 @@ export default function (K) {
   const lift = (ph, t, k = P(0.3, 0.38)) => to(ph.hs, t, 0.6, { dv: ph.H * k / U, r: 9 });
 
   // =====================================================================  THE NUMBER  open1-open5
-  const n0 = note({ sub: 'Promised' }, P([70, 58], [88, 55]), P([50, 42], [50, 44]), { s1: 0 });
+  // open1: the note on the bar table (dimmed close crop) with the big amount; open2: the camera pulls back to the two men (sc06)
+  bg(0, 'note6', 0.5, 0.5);
+  const n0 = note({ sub: 'Promised' }, P([62, 52], [88, 46]), P([50, 40], [50, 42]), { s1: 0 });
   shot(S('open1') - 0.5, [n0]);
-  to(n0, S('open2') + 0.3, 0.4, { s1: 1 });
-  const cEmp = cap('To one employee');
-  add(F('open2', 0.45), cEmp);
+  to(n0, F('open1', 0.6), 0.4, { s1: 1 });
+  main(S('open2') - 0.1, E('open2'), '06', [{ zm: 1.12, fx: 0.47, fy: 0.62 }, { zm: 1, fx: 0.25, fy: 0.5 }], [{ zm: 1, fx: 0.5, fy: 0.5 }, { zm: 1.05, fx: 0.27, fy: 0.45 }]);
+  const cEmp = cap('Promised to one employee', MONEY);
+  shot(S('open2') - 0.1, [cEmp]);
+  bg(S('open3') - 0.3, 'win2');
   const m0 = mon(scrProgDoc('Harmful program'), { pg: 0 });
   const cComp = cap("On the company's computers", RED);
   shot(S('open3') - 0.1, [m0]); to(m0, S('open3') + 0.9, 0.4, { pg: 1 }); add(F('open3', 0.3), cComp);
-  const pr0 = pair();
+  // open4-open5: he tells a colleague (sc02)
+  main(S('open4') - 0.4, E('open5') + 0.3, '02', [{ zm: 1, fx: 0.5, fy: 0.5 }, { zm: 1, fx: 0.3, fy: 0.45 }], [{ zm: 1.08, fx: 0.45, fy: 0.45 }, { zm: 1, fx: 0.72, fy: 0.45 }]);
   const cRep = cap('He reported it', MINT), cTrue = cap('A true story', MONEY);
-  shot(S('open4') - 0.1, [...pr0, cRep]);
+  shot(S('open4') - 0.1, [cRep]);
   swap(S('open5'), cRep, cTrue);
 
   // =====================================================================  A VISITOR IN NEVADA  place1-meet4
@@ -182,10 +226,13 @@ export default function (K) {
     <div style="position:absolute;left:${P(53, 51)}%;bottom:${RH * 0.2}px;width:${RW * 0.03}px;height:${RH * P(0.45, 0.6)}px;background:#7d8a99"></div>
     <div style="position:absolute;left:50%;top:${RH * P(0.1, 0.12)}px;transform:translateX(-50%);width:${RW * P(0.62, 0.84)}px;padding:${OT * 0.5}px 0;border-radius:${OT * 0.3}px;background:${SAGE};border:${OT * 0.12}px solid ${IVORY};text-align:center">${tx('Nevada, USA', Math.min(OT * 2, RW * P(0.62, 0.84) / 7.8), IVORY, 800)}</div></div>`, P([50, 42], [50, 53]));
   const cJul = cap('July 2020', MONEY);
+  bg(S('place1') - 0.4, 'win1');
   shot(S('place1') - 0.2, [road, cJul]);
   const m1 = mon(scrDoc());
   const cData = cap('Company data, on its network');
+  bg(S('place2') - 0.3, 'win2');
   shot(S('place2') - 0.1, [m1, cData]);
+  bg(S('place3') - 0.1, 'shelf2');
   const gov = paper({ head: 'US Department of Justice', seal: true, big: 'A company in Nevada', bigSize: 1.5 });
   const cNot = cap('Company not named', MONEY);
   shot(S('place3') + 0.2, [gov]);
@@ -202,37 +249,32 @@ export default function (K) {
     ${key ? `<div data-k="key" style="position:absolute;right:${BGW * 0.02}px;top:${BGH * P(0.12, 0.08)}px;transform:rotate(18deg)"><svg width="${BGW * P(0.26, 0.34)}" height="${BGW * P(0.13, 0.17)}" viewBox="0 0 100 50"><rect x="2" y="6" width="40" height="38" rx="12" fill="#1d232d" stroke="#4a5162" stroke-width="2"/><circle cx="22" cy="25" r="6" fill="${RED}"/><path d="M42 20 H92 V30 H84 V36 H76 V30 H42Z" fill="#c9d5e3"/></svg></div>` : ''}</div>`;
   const bag = mk(bagHtml(false), OXY), bagK = mk(bagHtml(true), OXY, { key: 0 });
   const cTour = cap('A tourist from Russia');
+  bg(S('meet1') - 0.3, 'bar5');
   shot(S('meet1') - 0.1, [bag, cTour]);
   const cRu = cap('Russia', MONEY), cNY = cap('New York', MONEY), cCA = cap('California', MONEY);
   swap(S('meet2'), cTour, cRu); swap(F('meet2', 0.45), cRu, cNY); swap(F('meet2', 0.78), cNY, cCA);
   [0.45, 0.78].forEach(k => { to(bag, F('meet2', k), 0.25, { du: -0.15 }); to(bag, F('meet2', k) + 0.25, 0.3, { du: 0 }); });
+  bg(S('meet2') - 0.3, 'win1');
   const cAug = cap('Nevada · August 2020', MONEY), cAgain = cap('Again and again');
+  bg(S('meet3') - 0.3, 'plant5');
   shot(S('meet3') - 0.1, [bagK, cAug]); to(bagK, S('meet3') + 0.6, 0.4, { key: 1 });
   swap(F('meet3', 0.55), cAug, cAgain);
-  // the meeting table: two cups placed, removed, placed again
-  const [TW, TH] = BX(...P([84, 66], [92, 58]));
-  const cupSvg = (s, body, rim) => `<svg width="${s}" height="${s}" viewBox="0 0 60 60"><ellipse cx="28" cy="54" rx="26" ry="5" fill="#0d1726" opacity=".7"/><path d="M8 16 H48 V44 Q48 54 38 54 H18 Q8 54 8 44Z" fill="${body}"/><ellipse cx="28" cy="16" rx="20" ry="4.5" fill="${rim}"/><path d="M48 24 Q58 24 58 33 Q58 42 48 42" fill="none" stroke="${body}" stroke-width="5"/></svg>`;
-  // cup rings left on the table: one more for each meeting (no dates)
-  const RINGS = P([[12, 0.9], [40, 0.84], [62, 0.92], [80, 0.7], [30, 0.62]], [[8, 0.9], [44, 0.86], [70, 0.94], [20, 0.66], [62, 0.68]]);
-  const cupsHtml = () => { const s = Math.min(TW * 0.3, TH * 0.56), rw = s * 0.75; return `<div style="position:relative;width:${TW}px;height:${TH}px">
-    <div style="position:absolute;left:0;right:0;bottom:0;height:${TH * 0.62}px;background:linear-gradient(180deg,#5b4636,#3e2f24);clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);border-radius:6px"></div>
-    ${RINGS.map(([x, y], i) => `<div data-k="r${i}" style="position:absolute;left:${x}%;top:${TH * y - rw * 0.15}px;width:${rw}px;height:${rw * 0.3}px;border-radius:50%;border:${Math.max(3, rw * 0.05)}px solid rgba(40,24,14,.75)"></div>`).join('')}
-    <div data-k="a" style="position:absolute;left:${P(24, 10)}%;top:${TH * P(0.2, 0.4)}px">${cupSvg(s, IVORY, '#cfc6b3')}</div>
-    <div data-k="b" style="position:absolute;right:${P(24, 10)}%;top:${TH * P(0.3, 0.5)}px">${cupSvg(s, '#5d7392', '#3f5572')}</div>
-    <div style="position:absolute;left:0;top:0">${tx('Reconstruction', OT, SEC, 700)}</div></div>`; };
-  const R0 = { r0: 0, r1: 0, r2: 0, r3: 0, r4: 0 };
-  const cups = mk(cupsHtml(), OXY, { a: 1, b: 1, ...R0 });
-  const cMeet = cap('Repeated meetings');
-  shot(S('meet4') - 0.35, [cups, cMeet]);
-  [0, 1, 2, 3, 4].forEach(i => to(cups, S('meet4') + 0.2 + i * 0.4, 0.25, { [`r${i}`]: 1 }));
+  // meet4: THE MEETINGS are the two men at the bar table (sc05), held into offer1 while he says what he wants
+  const tM = S('meet4') - 0.4, tM2 = F('offer1', 0.42);
+  main(tM, tM2, '05', [{ zm: 1, fx: 0.5, fy: 0.5 }, { zm: 1, fx: 0.28, fy: 0.45 }], [{ zm: 1.1, fx: 0.52, fy: 0.42 }, { zm: 1, fx: 0.74, fy: 0.42 }]);
+  const cMeet = cap('He met the employee many times'), cWant = cap('He wanted a harmful program put in', RED);
+  shot(tM + 0.1, [cMeet]);
+  swap(S('offer1') - 0.1, cMeet, cWant);
 
   // =====================================================================  THE OFFER  offer1-offer6
   const m2 = mon(scrMal('Malware'));
   const cProg = cap('A harmful program', RED);
-  shot(S('offer1') - 0.1, [m2, cProg]);
+  bg(tM2 - 0.2, 'bar5');
+  shot(tM2, [m2, cProg]);
   const [WW, WH] = BX(...P([80, 66], [94, 52]));
   const malWin = put(`<div style="position:relative;width:${WW}px;height:${WH}px;border-radius:${WH * 0.04}px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.5)">${scrMal('Harmful software')(WW, WH)}</div>`, OXY);
   const cHs = cap('Made to do damage', RED), cOwner = cap('Or what the owner does not want', RED);
+  bg(S('offer2') - 0.3, 'cab4');
   shot(S('offer2') - 0.1, [malWin, cHs]); swap(F('offer2', 0.5), cHs, cOwner);
   // offer3 in two beats: the document slides out of the company screen into a red frame, then the demand
   const [LKW, LKH] = BX(...P([90, 68], [92, 64]));
@@ -249,6 +291,7 @@ export default function (K) {
         <div ${port ? `data-ty="cx" data-py="${mv}"` : `data-tx="cx" data-px="${mv}"`}>${docIcon(w, '', OT)}</div></div></div>`; };
   const leak = mk(leakHtml(), OXY, { cx: 0 });
   const cCopy = cap('They copy the data', RED);
+  bg(S('offer3') - 0.3, 'win3');
   shot(S('offer3') - 0.1, [leak, cCopy]);
   to(leak, S('offer3') + 0.6, 1.3, { cx: 1 });
   const demand = () => mon((sw, sh) => `<div style="position:absolute;inset:0;background:linear-gradient(160deg,#3a1218,#14080b)"></div>${tagAt('Planned attack')}
@@ -256,9 +299,12 @@ export default function (K) {
   const ran = demand();
   const cPay = cap('Pay, or it goes public', RED);
   shot(F('offer3', 0.5), [ran, cPay]);
-  const n1 = note({ sub: 'Promised', cond: 'Paid after the program is in' }, NOTEB, OXY, { s2: 0 });
+  // offer4: THE OFFER is the note slid across the bar table (sc06); the amount sits between the two men, never over a face
+  main(S('offer4') - 0.4, E('offer4') + 0.3, '06', [{ zm: 1, fx: 0.5, fy: 0.5 }, { zm: 1, fx: 0.25, fy: 0.45 }], [{ zm: 1.08, fx: 0.5, fy: 0.55 }, { zm: 1.05, fx: 0.28, fy: 0.45 }]);
+  const n1 = note({ sub: 'Promised', cond: 'Paid after the program is in' }, P([28, 46], [88, 30]), P([50, 48], [50, 63]), { s2: 0 });
   const cHis = cap('His promise', MONEY);
-  shot(S('offer4') - 0.1, [n1, cHis]); to(n1, F('offer4', 0.45), 0.4, { s2: 1 });
+  shot(S('offer4') - 0.1, [cHis]); add(S('offer4') + 0.6, n1); to(n1, F('offer4', 0.45), 0.4, { s2: 1 });
+  bg(S('offer5') - 0.3, 'note6');
   const [LW, LH] = BX(...P([60, 64], [90, 50]));
   const wal = put(`<div style="width:${LW}px;height:${LH}px;border-radius:${LH * 0.05}px;background:${OBJ};box-shadow:0 18px 50px rgba(0,0,0,.5),inset 0 0 0 3px #3a5373;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:${OT * 0.5}px">
     ${tx('Digital wallet', OT, SEC, 700)}<div style="width:${Math.min(LW, LH) * 0.42}px;height:${Math.min(LW, LH) * 0.42}px;border-radius:50%;background:${MONEY};display:grid;place-items:center">${tx('₿', Math.min(LW, LH) * 0.28, INK, 800)}</div>${tx('Bitcoin', OT * 1.8, TXT, 800)}</div>`, OXY);
@@ -284,29 +330,34 @@ export default function (K) {
   const scap = (s, c) => cap(s, c, { xy: SCXY, w: SCW });
   const handW = P(120, 170), topY = P(6, SPXY[1] - SH / (VH * U) * 50);           // where the fingers hold the phone (% of frame)
   const handTop = (W) => put(handV(W), [SPXY[0], topY + 7 - W * 160 / 60 / (VH * U) * 50]);
-  const sp1 = spare(0), hand1 = handTop(handW);
-  const cSpare = scap('A spare phone'), cAir = scap('Keep it in airplane mode', MONEY), cUntil = scap('Until he paid', MONEY);
-  shot(S('offer6') - 0.2, [sp1, hand1, cSpare]);
-  [sp1, hand1].forEach(x => { set(x, S('offer6'), { dv: 1.6, s: 0.92 }); to(x, S('offer6') + 0.05, 0.8, { dv: 0, s: 1 }, 'out'); });
-  to(sp1, F('offer6', 0.4), 0.35, { ap: 1, off: 0, kx: 1 });
+  // offer6: the visitor slides the phone across the table (sc01); its screen comes up as a close-up card in the window area, between the faces
+  const p01 = main(S('offer6') - 0.4, F('offer6', 0.36), '01', [{ zm: 1, fx: 0.5, fy: 0.5 }, { zm: 1, fx: 0.74, fy: 0.42 }], [{ zm: 1.04, fx: 0.5, fy: 0.48 }, { zm: 1, fx: 0.5, fy: 0.5 }]);
+  const spB = P(BX(40, 78, 0.5), BX(76, 62, 0.5)), sp1 = spare(0, spB, P([49, 42], [50, 40]));
+  const cSpare = cap('A spare phone'), cAir = cap('Keep it in airplane mode', MONEY), cUntil = cap('Until he paid', MONEY);
+  shot(S('offer6') - 0.2, [cSpare]);
+  add(F('offer6', 0.36), sp1); to(sp1, F('offer6', 0.36) + 0.4, 0.35, { ap: 1, off: 0, kx: 1 });
   swap(F('offer6', 0.36), cSpare, cAir); swap(F('offer6', 0.78), cAir, cUntil);
-  // YOUR TURN: the hand leaves, the phone rests on the table
-  to(hand1, E('offer6') + 0.1, 0.5, { dv: 2.5, o: 0 }, 'in'); cur = cur.filter(x => x !== hand1);
-  drop(S('turn') - 0.1, cUntil);
+  // YOUR TURN: the card goes, slow push onto the worried employee
+  drop(S('turn') - 0.3, sp1); drop(S('turn') - 0.1, cUntil);
+  move(p01, S('turn') - 0.3, dur('turn') + 0.6, P({ zm: 1.7, fx: 0.27, fy: 0.36 }, { zm: 1.15, fx: 0.25, fy: 0.4 }));
 
   // =====================================================================  THE REPORT  act1-flee3
-  const pr1 = pair();
+  // act1: he tells a colleague (sc02), act2: the camera moves onto the office telephone in the same picture
+  const p02a = main(S('act1') - 0.4, E('act1'), '02', [{ zm: 1, fx: 0.5, fy: 0.5 }, { zm: 1, fx: 0.28, fy: 0.45 }], [{ zm: 1.08, fx: 0.42, fy: 0.45 }, { zm: 1, fx: 0.3, fy: 0.45 }]);
   const cTold = cap('He told the company', MINT);
-  shot(S('act1') - 0.1, [...pr1, cTold]);
-  const dp1 = deskPhone();
+  shot(S('act1') - 0.1, [cTold]);
+  move(p02a, S('act2') - 0.2, 1.6, P({ zm: 1.2, fx: 0.52, fy: 0.62 }, { zm: 1, fx: 0.54, fy: 0.75 }));
+  drift(p02a, S('act2') + 1.4, dur('act2'), P({ zm: 1.28, fx: 0.52, fy: 0.64 }, { zm: 1.1, fx: 0.54, fy: 0.75 }));
   const cFBI = cap('The company called the FBI', MINT);
-  shot(S('act2') - 0.1, [...dp1.list, cFBI]); lift(dp1, F('act2', 0.25));
+  shot(S('act2') - 0.1, [cFBI]);
+  bg(S('act3') - 0.3, 'win2');
   const m5 = mon(scrDoc('Safe'), { ch: 0 });
   const cStop = cap('The plan was stopped', MINT), cDmg = cap('Before any damage', MINT);
   shot(S('act3') - 0.1, [m5, cStop]); to(m5, S('act3') + 0.6, 0.3, { ch: 1 });
   swap(S('act4'), cStop, cDmg);
   const bagF = mk(bagHtml(true), OXY, { key: 1 });
   const cTouch = cap('The FBI got in touch'), cFled = cap('He fled', RED);
+  bg(S('flee1') - 0.3, 'bar5');
   shot(S('flee1') - 0.1, [bagF, cTouch]);
   to(bagF, F('flee1', 0.5), 0.5, { key: 0 }); swap(F('flee1', 0.55), cTouch, cFled);
   // flee2/flee3: a flat route line from Reno to Los Angeles; a dot drives along it and stops at a red bar
@@ -332,6 +383,7 @@ export default function (K) {
     return `<div style="position:relative;width:${RTW}px;height:${RTH}px;border-radius:${OT * 0.5}px;background:#14223a;box-shadow:0 18px 50px rgba(0,0,0,.5),inset 0 0 0 3px #2b4262">${h}</div>`; };
   const rt = mk(routeHtml(), OXY, { d: 0, bar: 0 });
   const cNight = cap('Overnight, by car', MONEY);
+  bg(S('flee2') - 0.3, 'win1');
   shot(S('flee2') - 0.1, [rt, cNight]); to(rt, S('flee2') + 0.3, F('flee2', 0.5) - S('flee2') - 0.3, { d: 1 }, 'linear');
   // the flight search: the flight is never booked
   const [FLW, FLH] = BX(...P([72, 68], [92, 56]));
@@ -353,87 +405,76 @@ export default function (K) {
     <div data-k="st1" style="position:absolute;right:${LGW * 0.06}px;bottom:${LGH * 0.1}px;transform:rotate(-10deg);border:${OT * 0.2}px solid ${RED};border-radius:${OT * 0.3}px;padding:${OT * 0.1}px ${OT * 0.6}px;background:rgba(247,241,225,.85)">${tx('CHARGED', P(OT * 1.8, OT * 1.25), '#c62f2f', 800, 'letter-spacing:.08em')}</div>
     <div data-k="st2" style="position:absolute;right:${LGW * 0.06}px;bottom:${LGH * 0.1}px;transform:rotate(-10deg);border:${OT * 0.2}px solid ${RED};border-radius:${OT * 0.3}px;padding:${OT * 0.1}px ${OT * 0.6}px;background:rgba(247,241,225,.85)">${tx('GUILTY', P(OT * 1.8, OT * 1.25), '#c62f2f', 800, 'letter-spacing:.08em')}</div></div>`, OXY, { k1: 1, k2: 0, st1: 0, st2: 0 });
   const cSep = cap('4 September 2020', MONEY), cGJ = cap('Charged by a grand jury'), cGJ2 = cap('A group of citizens');
+  bg(S('end1') - 0.3, 'shelf2');
   shot(S('end1') - 0.1, [legal, cSep]); swap(F('end1', 0.4), cSep, cGJ2); swap(F('end1', 0.75), cGJ2, cGJ);
   set(legal, F('end1', 0.8), { st1: 1 });  const cMar = cap('March 2021', MONEY);
   swap(S('end2') - 0.1, cGJ, cMar);
   to(legal, S('end2'), 0.3, { k1: 0, st1: 0 }); to(legal, S('end2') + 0.3, 0.3, { k2: 1 }); set(legal, S('end2') + 0.9, { st2: 1 });
-  const dp2 = deskPhone();
-  set(dp2.hs, 0, { dv: dp2.H * P(0.3, 0.38) / U, r: 9 });
+  // end3: the report to the manager, telephone on the table (sc04); end4: the colleague and her telephone (sc02)
+  main(S('end3') - 0.4, E('end3') + 0.3, '04', [{ zm: 1.12, fx: 0.55, fy: 0.62 }, { zm: 1, fx: 0.68, fy: 0.55 }], [{ zm: 1, fx: 0.5, fy: 0.5 }, { zm: 1, fx: 0.77, fy: 0.45 }]);
   const cQuick = cap('Quick action stopped the plan', MINT);
-  shot(S('end3') - 0.1, [...dp2.list, cQuick]);
-  const p8e = personIt(8, P([28, 42], [50, 24]), P([42, 70], [80, 32]));
-  const dp3 = deskPhone(P([46, 56], [80, 30]), P([72, 46], [50, 60]));
-  set(dp3.hs, 0, { dv: dp3.H * P(0.3, 0.16) / U, r: 9 });
+  shot(S('end3') - 0.1, [cQuick]);
+  main(S('end4') - 0.4, E('end4') + 0.3, '02', [{ zm: 1.25, fx: 0.5, fy: 0.55 }, { zm: 1, fx: 0.66, fy: 0.55 }], [{ zm: 1.1, fx: 0.5, fy: 0.5 }, { zm: 1, fx: 0.75, fy: 0.45 }]);
   const cPol = cap('Companies: tell the police', MINT);
-  shot(S('end4') - 0.1, [p8e, ...dp3.list, cPol]);
+  shot(S('end4') - 0.1, [cPol]);
 
   // =====================================================================  THE TRICK  trick1-trick4
-  const [TCW, TCH] = BX(...P([46, 58], [84, 25]), 1.32);
-  const tComp = mk(monitor(TCW, TCH, scrDoc()), P([25, 40], [50, 17]));
-  const t6 = personIt(6, P([66, 40], [50, 47]), P([34, 64], [80, 30]));
-  const tHand = handNote(P([34, 20], [84, 13]), P([84, 60], [56, 69]));
+  // trick1: the way in was a person: the note slid to the employee (sc06), the camera settles on him
+  main(S('trick1') - 0.4, E('trick1') + 0.3, '06', [{ zm: 1, fx: 0.5, fy: 0.5 }, { zm: 1, fx: 0.26, fy: 0.45 }], [{ zm: 1.8, fx: 0.3, fy: 0.55 }, { zm: 1.1, fx: 0.27, fy: 0.42 }]);
   const cPerson = cap('The target was the person', MONEY);
-  shot(S('trick1') - 0.1, [tComp, t6, cPerson]);
-  fadeIn(tHand, S('trick1') + 1.0, 0.3); set(tHand, S('trick1') + 1.0, { du: 3 }); to(tHand, S('trick1') + 1.0, 1.0, { du: 0 }, 'out'); cur = [...cur, tHand];
+  shot(S('trick1') - 0.1, [cPerson]);
+  bg(S('trick2') - 0.3, 'shelf2');
   const m6 = mon(scrDoc('Access allowed', '#2f7f68'), { ch: 0 });
   const cAllowed = cap('Already allowed in', MINT);
   shot(S('trick2') - 0.1, [m6, cAllowed]); to(m6, S('trick2') + 0.7, 0.3, { ch: 1 });
-  const t6b = personIt(6, P([24, 42], [50, 22]), P([38, 70], [76, 30]));
-  const n2 = note({}, P([52, 46], [92, 34]), P([70, 42], [50, 56]), {});
+  // trick3: push onto the note and the uneasy employee (sc06)
+  main(S('trick3') - 0.4, E('trick3') + 0.3, '06', [{ zm: 1.55, fx: 0.33, fy: 0.5 }, { zm: 1, fx: 0.3, fy: 0.5 }], [{ zm: 1.75, fx: 0.32, fy: 0.52 }, { zm: 1.15, fx: 0.3, fy: 0.45 }]);
   const cMis = cap('Paid to misuse that access', RED);
-  shot(S('trick3') - 0.1, [t6b, cMis]);
-  add(S('trick3') + 0.7, n2); to(n2, S('trick3') + 0.7, 0.01, { s: 0.6 }); to(n2, S('trick3') + 0.75, 0.7, { s: 1 }, 'out');
-  const pr2 = pair();
+  shot(S('trick3') - 0.1, [cMis]);
+  main(S('trick4') - 0.4, E('trick4') + 0.3, '02', [{ zm: 1.1, fx: 0.45, fy: 0.45 }, { zm: 1, fx: 0.28, fy: 0.45 }], [{ zm: 1, fx: 0.5, fy: 0.5 }, { zm: 1, fx: 0.3, fy: 0.45 }]);
   const cHisRep = cap('His report stopped the plan', MINT);
-  shot(S('trick4') - 0.1, [...pr2, cHisRep]);
+  shot(S('trick4') - 0.1, [cHisRep]);
 
   // =====================================================================  ONE REPORT  back1-back7 (imagined)
-  const n3 = note({ amt: 'A lot of money', sub: 'Just install a program' }, NOTEB, OXY);
-  const [HHW, HHH] = BX(...P([34, 20], [60, 13]));
-  const sHand = put(`<div style="width:${HHW}px;height:${HHH}px;display:flex;justify-content:flex-end">${handH(HHH)}</div>`, P([82, 66], [72, 64]));
+  // back1-back2: imagine it is you at that bar table (sc06); the offer sits between the two men
+  main(S('back1') - 0.4, E('back2'), '06', [{ zm: 1.15, fx: 0.4, fy: 0.45 }, { zm: 1, fx: 0.28, fy: 0.45 }], [{ zm: 1, fx: 0.5, fy: 0.5 }, { zm: 1, fx: 0.5, fy: 0.5 }]);
+  const n3 = note({ amt: 'A lot of money', sub: 'Just install a program' }, P([28, 46], [88, 30]), P([50, 48], [50, 63]));
   const cIm = cap('Imagine: this is you', MONEY), cHardly = cap('A man you hardly know');
-  shot(S('back1') - 0.1, [n3, sHand, cIm]);
-  fadeIn(n3, S('back1') + 0.1, 0.6, { shift: [3, 0] }); fadeIn(sHand, S('back1') + 0.1, 0.6, { shift: [3, 0] });
-  swap(S('back2'), cIm, cHardly);
-  // back3: the employee's hand (teal sleeve, from below) pushes the note back; then the program stays unopened
-  const eH = P(100, 100), eXY = P([8, 62], [18, 63]), empHand = () => put(`<div style="transform:scaleX(-1)">${handH(eH, '#2a7f74', '#33978a')}</div>`, eXY, { z: 600 }), eHand = empHand();
-  const cRefuse = cap('Refuse the offer', MINT);
-  shot(S('back3') - 0.1, [n3, sHand, eHand, cRefuse]);
-  set(eHand, S('back3') + 0.1, { du: -1.2 }); to(eHand, S('back3') + 0.1, 0.5, { du: 0 }, 'out');
-  to(n3, S('back3') + 0.5, 0.6, { du: 2.2, dv: 0.6, r: -6, o: 0 }, 'in'); to(sHand, S('back3') + 0.5, 0.6, { du: 3, o: 0 }, 'in');
-  cur = cur.filter(x => x !== n3 && x !== sHand);
-  const m7 = mon(scrUnopened);
-  shot(S('back3') + 0.9, [m7, cRefuse]);
-  const pr3 = pair();
+  shot(S('back1') - 0.1, [cIm]);
+  swap(S('back2'), cIm, cHardly); add(F('back2', 0.3), n3);
+  // back3: he refuses, hand raised (sc03)
+  main(S('back3') - 0.4, E('back3') + 0.3, '03', [{ zm: 1, fx: 0.5, fy: 0.5 }, { zm: 1, fx: 0.3, fy: 0.45 }], [{ zm: 1.1, fx: 0.42, fy: 0.45 }, { zm: 1, fx: 0.34, fy: 0.45 }]);
+  const cRefuse = cap('Refuse the offer', MINT), cNothing = cap('Install nothing', MINT);
+  shot(S('back3') - 0.1, [cRefuse]); swap(F('back3', 0.5), cRefuse, cNothing);
+  // back4-back7: he reports to his manager (sc04); the camera goes to the speaker, then the telephone
+  const p04b = main(S('back4') - 0.4, E('back4'), '04', [{ zm: 1, fx: 0.5, fy: 0.5 }, { zm: 1, fx: 0.3, fy: 0.45 }], [{ zm: 1.08, fx: 0.48, fy: 0.45 }, { zm: 1, fx: 0.32, fy: 0.45 }]);
   const cSame = cap('Report it the same day', MINT);
-  shot(S('back4') - 0.1, [...pr3, cSame]);
-  const s6 = solo(6, [S('back5'), E('back5')]);
+  shot(S('back4') - 0.1, [cSame]);
+  move(p04b, S('back5') - 0.3, 1.2, P({ zm: 1.55, fx: 0.3, fy: 0.42 }, { zm: 1, fx: 0.28, fy: 0.42 }));
   const cQ = cap('“A stranger offered me money”');
-  shot(S('back5') - 0.15, [s6, cQ]);
-  const s8 = solo(8, [S('back6'), E('back6')]);
+  shot(S('back5') - 0.15, [cQ]);
+  move(p04b, S('back6') - 0.3, 1.2, P({ zm: 1.55, fx: 0.73, fy: 0.42 }, { zm: 1, fx: 0.74, fy: 0.42 }));
   const cThank = cap('“Thank you for telling us”', MINT);
-  shot(S('back6') - 0.15, [s8, cThank]);
-  const p8b = personIt(8, P([28, 42], [50, 24]), P([42, 70], [80, 32]));
-  const dp4 = deskPhone(P([46, 56], [80, 30]), P([72, 46], [50, 60]));
+  shot(S('back6') - 0.15, [cThank]);
+  move(p04b, S('back7') - 0.3, 1.4, P({ zm: 1.25, fx: 0.55, fy: 0.62 }, { zm: 1, fx: 0.62, fy: 0.6 }));
   const cOne = cap('One report', MINT), cBefore = cap('Before any program is installed', MINT);
-  shot(S('back7') - 0.1, [p8b, ...dp4.list, cOne]); lift(dp4, S('back7') + 0.5, P(0.3, 0.16));
+  shot(S('back7') - 0.1, [cOne]);
   swap(F('back7', 0.3), cOne, cBefore);
 
   // =====================================================================  THE IDEA BEHIND IT  idea1-idea14
-  const i6 = personIt(6, P([24, 42], [50, 22]), P([38, 70], [76, 30]));
-  const [ICW, ICH] = BX(...P([54, 66], [90, 32]), 1.32);
-  const iComp = mk(monitor(ICW, ICH, scrDoc()), P([68, 42], [50, 58]));
-  const cIdea = cap('The idea behind it', MONEY);
-  shot(S('idea1') - 0.2, [i6, iComp, cIdea]);
-  const si6 = solo(6);
+  // idea1: the bar table again, wide and still (sc05); idea2: the insider = the employee at his office (sc02, close on him)
+  main(S('idea1') - 0.5, E('idea1') + 0.3, '05', [{ zm: 1.2, fx: 0.5, fy: 0.45 }, { zm: 1, fx: 0.5, fy: 0.5 }], [{ zm: 1.05, fx: 0.5, fy: 0.48 }, { zm: 1, fx: 0.42, fy: 0.5 }]);
+  const cIdea = cap('The idea behind it', MONEY, { size: CAP * 1.2 });
+  shot(S('idea1') - 0.2, [cIdea]);
+  main(S('idea2') - 0.3, E('idea2') + 0.3, '02', [{ zm: 1.5, fx: 0.28, fy: 0.45 }, { zm: 1, fx: 0.28, fy: 0.45 }], [{ zm: 1.7, fx: 0.27, fy: 0.42 }, { zm: 1.1, fx: 0.28, fy: 0.42 }]);
   const cIns = cap('Insider', MONEY, { size: CAP * 1.5 }), cIns2 = cap("Allowed into the company's systems");
-  shot(S('idea2') + 0.6, [si6, cIns]); swap(F('idea2', 0.45), cIns, cIns2);
-  const n4 = note({}, P([52, 46], [92, 34]), P([70, 42], [50, 56]));
-  const i6b = personIt(6, P([24, 42], [50, 22]), P([38, 70], [76, 30]));
+  shot(S('idea2') + 0.6, [cIns]); swap(F('idea2', 0.45), cIns, cIns2);
+  main(S('idea3') - 0.4, E('idea3') + 0.3, '06', [{ zm: 1, fx: 0.5, fy: 0.5 }, { zm: 1, fx: 0.7, fy: 0.45 }], [{ zm: 1.08, fx: 0.5, fy: 0.55 }, { zm: 1, fx: 0.45, fy: 0.5 }]);
   const cPayIns = cap('Paying an insider to do harm', RED);
-  shot(S('idea3') - 0.1, [i6b, n4, cPayIns]);
+  shot(S('idea3') - 0.1, [cPayIns]);
+  bg(S('idea4') - 0.3, 'cab4');
   const leak2 = mk(leakHtml(), OXY, { cx: 0 });
-  const cRw = cap('Ransomware', RED, { size: CAP * 1.4 }), cRw2 = cap('Take the data, demand money', RED);
+  const cRw = cap('Ransomware', RED, { size: CAP * P(1.4, 0.95) }), cRw2 = cap('Take the data, demand money', RED);
   shot(S('idea4') - 0.1, [leak2, cRw]); to(leak2, S('idea4') + 0.5, 1.2, { cx: 1 });
   const ran2 = demand();
   shot(F('idea4', 0.5), [ran2, cRw2]);
@@ -446,19 +487,20 @@ export default function (K) {
     return `<div style="position:relative;width:${CFW}px;height:${CFH}px">${s}${front}</div>`; })();
   const fold = put(folders, P([50, 42], [50, 50]));
   const cFbi = cap('FBI · 2024', MONEY);
+  bg(S('idea5') - 0.3, 'shelf2');
   shot(S('idea5') - 0.1, [fold, cFbi]);
-  const i6c = personIt(6, P([30, 40], [50, 34]), P([40, 70], [80, 40]));
-  const iHand = handNote(P([34, 20], [84, 13]), P([80, 60], [56, 66]));
+  // idea6: through a person: the phone slid across the table (sc01)
+  main(S('idea6') - 0.4, E('idea6') + 0.3, '01', [{ zm: 1, fx: 0.5, fy: 0.5 }, { zm: 1, fx: 0.74, fy: 0.42 }], [{ zm: 1.12, fx: 0.5, fy: 0.55 }, { zm: 1, fx: 0.5, fy: 0.55 }]);
   const cThrough = cap('Through a person', MONEY);
-  shot(S('idea6') - 0.1, [i6c, cThrough]);
-  fadeIn(iHand, S('idea6') + 0.6, 0.3); set(iHand, S('idea6') + 0.6, { du: 3 }); to(iHand, S('idea6') + 0.6, 1.0, { du: 0 }, 'out'); cur = [...cur, iHand];
+  shot(S('idea6') - 0.1, [cThrough]);
+  bg(S('idea7') - 0.4, 'note6', 0.5, 0.62);
   // idea7-idea12: one continuous close-up, never cards: the hand slides the note and the spare phone onto the desk together
   const tnB = P([46, 44], [88, 24]), tnXY = P([30, 46], [50, 18]);
-  const tpB = P([VW * U * 0.2, VW * U * 0.4], [VW * U * 0.45, VW * U * 0.73]).map(Math.round), tpXY = P([70, 46], [38, 56]);
+  const tpB = P([VW * U * 0.2, VW * U * 0.4], [VW * U * 0.4, VW * U * 0.64]).map(Math.round), tpXY = P([70, 46], [50, 51]);   // phone frame: no hand (it would overlap the phone)
   const tNote = note({ sub: 'Install a program' }, tnB, tnXY, { s1: 1 });
   const tPhone = spare(0, tpB, tpXY);
   const [THW, THH] = BX(...P([40, 20], [70, 13]));
-  const trHand = put(`<div style="width:${THW}px;height:${THH}px;display:flex;justify-content:flex-end">${handH(THH)}</div>`, P([86, 74], [84, 52]));
+  const trHand = put(K.portrait ? '<div></div>' : `<div style="width:${THW}px;height:${THH}px;display:flex;justify-content:flex-end">${handH(THH)}</div>`, P([86, 74], [84, 52]));
   const trap = [tNote, tPhone, trHand];
   const cHow = cap('How it worked here', MONEY), cMeets = cap('He meets you again and again');
   shot(S('idea7') - 0.1, [...trap, cHow]);
@@ -473,8 +515,10 @@ export default function (K) {
   swap(S('idea10') - 0.1, cHuge, cHide);
   const [cu, cv] = UV(...tpXY), [ou, ov] = UV(...P([50, 42], [50, 42]));
   to(tPhone, S('idea10') + 0.1, 0.6, { du: ou - cu, dv: ov - cv, s: P(1.75, 1.25) }); set(tPhone, S('idea10') + 0.1, {});
+  to(tNote, S('idea10'), 0.3, { o: 0 }); to(trHand, S('idea10'), 0.3, { o: 0 });          // nothing overlaps the close-up
   to(tPhone, S('idea10') + 0.9, 0.35, { ap: 1, off: 0, kx: 1 });
   to(tPhone, E('idea10') - 0.1, 0.5, { du: 0, dv: 0, s: 1 });
+  to(tNote, E('idea10') + 0.2, 0.3, { o: 1 }); to(trHand, E('idea10') + 0.2, 0.3, { o: 1 });
   const cAsk = cap('Then the company is asked to pay', RED);
   swap(S('idea11') - 0.1, cHide, cAsk);
   // idea12: the warning signs on the same close-up, each object answering its word
@@ -489,30 +533,31 @@ export default function (K) {
   const usbBase = put(`<div style="position:relative;width:${UW}px;height:${UH}px">
     <div style="position:absolute;right:0;top:${UH * 0.08}px;width:${UW * 0.42}px;height:${UH * 0.84}px;background:${OBJ};border-radius:${UH * 0.05}px 0 0 ${UH * 0.05}px;box-shadow:0 18px 50px rgba(0,0,0,.5),inset 0 0 0 3px #3a5373"></div>
     <div style="position:absolute;right:${UW * 0.42 - UW * 0.012}px;top:${UH * 0.44}px;width:${UW * 0.04}px;height:${UH * 0.13}px;background:#0b111b;border-radius:4px"></div>
-    <div style="position:absolute;right:${UW * 0.02}px;top:${UH * 0.14}px;width:${UW * 0.38}px">${tx('Work computer', OT * P(1.2, 1), SEC, 800)}</div></div>`, OXY);
+    <div style="position:absolute;right:${UW * 0.02}px;top:${UH * 0.14}px;width:${UW * 0.38}px;white-space:normal">${tx(P('Work computer', 'Work PC'), OT * P(1.2, 0.85), SEC, 800)}</div></div>`, OXY);
   const usbW = UW * 0.42;
   const stick = put(`<svg width="${usbW}" height="${usbW / 3}" viewBox="0 0 120 40"><rect x="0" y="4" width="80" height="32" rx="7" fill="#1d232d" stroke="#5d6a7d" stroke-width="2"/><circle cx="14" cy="20" r="4" fill="${RED}"/><path d="M80 10 H118 V30 H80Z" fill="#c9d5e3"/><rect x="92" y="15" width="7" height="4" fill="#5d6a7d"/><rect x="104" y="15" width="7" height="4" fill="#5d6a7d"/></svg>`,
     [50 + (-(UW / 2) + usbW / 2 + UW * 0.02) / (VW * U) * 100, OXY[1]]);
   const cNever = cap('Never install or plug it in', MINT, { pre: 'Imagine' });
+  bg(S('idea13') - 0.3, 'win2');
   shot(S('idea13') - 0.1, [usbBase, stick, cNever]);
   const gap = (UW - UW * 0.42 - usbW - UW * 0.02) / U;
   to(stick, S('idea13') + 0.5, 1.4, { du: gap - 0.25 }, 'out'); to(stick, S('idea13') + 2.6, 1.0, { du: -0.4, o: 0.25 }, 'in');
-  const pr4 = pair();
+  main(S('idea14') - 0.4, E('idea14') + 0.3, '04', [{ zm: 1.1, fx: 0.48, fy: 0.45 }, { zm: 1, fx: 0.3, fy: 0.45 }], [{ zm: 1, fx: 0.5, fy: 0.5 }, { zm: 1, fx: 0.4, fy: 0.45 }]);
   const cTell = cap('Tell someone the same day', MINT);
-  shot(S('idea14') - 0.1, [...pr4, cTell]);
+  shot(S('idea14') - 0.1, [cTell]);
 
   // =====================================================================  REMEMBER  close1-close3 (actions only, no closing words)
-  const pr5 = pair(null, null);
+  // close1: he spoke up (sc02, slow pull back); close2: the note slid across (sc06); close3: Stop (sc03), Check another way (directory), Tell someone (sc04)
+  main(S('close1') - 0.4, E('close1') + 0.3, '02', [{ zm: 1.8, fx: 0.28, fy: 0.42 }, { zm: 1, fx: 0.28, fy: 0.45 }], [{ zm: 1, fx: 0.5, fy: 0.5 }, { zm: 1, fx: 0.4, fy: 0.45 }]);
   const cSpoke = cap('One employee spoke up', MINT);
-  shot(S('close1') - 0.1, [...pr5, cSpoke]);
-  const n7 = note({ amt: 'Money for you', sub: 'Just install a program' });
+  shot(S('close1') - 0.1, [cSpoke]);
+  main(S('close2') - 0.4, E('close2') + 0.3, '06', [{ zm: 1.08, fx: 0.5, fy: 0.55 }, { zm: 1, fx: 0.5, fy: 0.55 }], [{ zm: 1, fx: 0.5, fy: 0.5 }, { zm: 1, fx: 0.3, fy: 0.45 }]);
   const cKeep = cap('Do not keep it to yourself', MONEY);
-  shot(S('close2') - 0.1, [n7, cKeep]);
-  // "Stop": the employee's hand withdraws from the offer
-  const eHand2 = empHand();
-  add(F('close2', 0.55), eHand2);
+  shot(S('close2') - 0.1, [cKeep]);
   drop(S('close3') - 0.2, cKeep);
-  to(eHand2, S('close3'), 0.45, { du: -2, o: 0 }, 'in'); cur = cur.filter(x => x !== eHand2);
+  // "Stop": he raises his hand
+  main(S('close3') - 0.3, S('close3') + dur('close3') * 0.3, '03', [{ zm: 1.3, fx: 0.32, fy: 0.45 }, { zm: 1, fx: 0.32, fy: 0.45 }], [{ zm: 1.4, fx: 0.32, fy: 0.45 }, { zm: 1.05, fx: 0.32, fy: 0.45 }]);
+  bg(S('close3') + dur('close3') * 0.25, 'cab4', 0.25);
   // "Check another way": the company directory, open on one entry
   const [DRW, DRH] = BX(...P([74, 64], [92, 56]));
   const pageL = `<div style="flex:1;background:${IVORY};padding:${OT * 0.6}px;box-sizing:border-box;border-radius:${OT * 0.3}px 0 0 ${OT * 0.3}px">${tx('Company directory', OT, NAVY, 800)}<div style="margin-top:${OT * 0.6}px">${bars(8, OT * 0.9, '#d9d0bd')}</div></div>`;
@@ -521,7 +566,7 @@ export default function (K) {
   const dir = put(`<div style="width:${DRW}px;height:${DRH}px;display:flex;gap:${P(6, 0)}px;box-shadow:0 18px 50px rgba(0,0,0,.5);border-radius:${OT * 0.3}px">${P(pageL, '')}${pageR}</div>`, OXY);
   const dc = dur('close3');
   shot(S('close3') + dc * 0.25, [dir], { d: 0.25 });
-  // "Tell someone": the employee speaks to the HR manager; held to the end
-  const pr6 = pair([S('close3') + dc * 0.7, E('close3')], null);
-  shot(S('close3') + dc * 0.62, [...pr6], { d: 0.25 });
+  // "Tell someone": he speaks to his manager (sc04); held to the end
+  main(S('close3') + dc * 0.62, E('close3') + 4, '04', [{ zm: 1.1, fx: 0.48, fy: 0.45 }, { zm: 1, fx: 0.3, fy: 0.45 }], [{ zm: 1, fx: 0.5, fy: 0.5 }, { zm: 1, fx: 0.4, fy: 0.45 }]);
+  shot(S('close3') + dc * 0.62, [], { d: 0.25 });
 }
