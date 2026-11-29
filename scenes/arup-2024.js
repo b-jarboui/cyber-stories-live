@@ -123,7 +123,7 @@ export default function (K) {
     `<div class="who p-head"><span class="ava">D</span>Chief Financial Officer <span class="tag p-ldn">London</span></div>` +
     `<div class="sub p-sub">A secret payment</div>` +
     ['Hello,', 'I need you to make a payment.', 'It is secret. Do not tell anyone.', 'Thank you.'].map((s, i) => `<div class="ln p-l${i}">${s}</div>`).join('') +
-    `<div class="note p-note">Rebuilt for this lesson. The real wording was not published.</div></div>`,
+    `<div class="note p-note"${K.rtl ? ' hidden style="display:none"' : ''}>Rebuilt for this lesson. The real wording was not published.</div></div>`,
     { u: WIN[0], v: WIN[1], w: WIN_W, z: 15, cls: 'mail', props: { head: 0, ldn: 0, sub: 0, l0: 0, l1: 0, l2: 0, l3: 0, note: 0 } });
   {
     const q = s => mail.node.querySelector(s);
@@ -454,7 +454,7 @@ export default function (K) {
     `<span class="hd" style="font-size:15px;color:${COL.gold}">A true story</span>` +
     `<div class="disp" style="font-size:${P(34, 24)}px">The Meeting Where Everyone Was Fake</div>` +
     `<div style="font-size:${P(14, 13)}px;color:${COL.muted}">Sources: police briefing reported by Hong Kong Free Press, 5 February 2024; Arup's statement, May 2024</div>` +
-    `<i class="em" style="font-size:${P(13, 12)}px">The calls and messages are rebuilt. The phone call to head office is imagined: it shows what you can do.</i></div>`,
+    (K.rtl ? '' : `<i class="em" style="font-size:${P(13, 12)}px">The calls and messages are rebuilt. The phone call to head office is imagined: it shows what you can do.</i>`) + `</div>`,
     { u: 0, v: 0, z: 30 });
   t = go(0.4); words.forEach(w => fadeOut(w, t, 0.4));
   fadeIn(endc, go(0.7), 0.7, { shift: [0, 0.1] });

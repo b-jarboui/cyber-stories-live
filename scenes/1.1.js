@@ -468,7 +468,7 @@ export default function (K) {
     `<span class="hd" style="font-size:15px;color:${COL.gold}">A true story</span><div class="disp" style="font-size:${P(40, 28)}px">The New Bank Account</div>` +
     (K.rtl ? `<div class="closing-reflex">${reflex.join(' ')}</div>` : '') +
     `<div style="font-size:${P(15, 13)}px;color:${COL.muted}">Source: United States Department of Justice, 1 August 2019. Concept: FBI Internet Crime Report 2024.</div>` +
-    `<i class="em" style="font-size:${P(13, 12)}px">The email on screen is rebuilt; its real wording was not published. The phone call at the end is imagined: it shows what you can do.</i></div>`,
+    (K.rtl ? '' : `<i class="em" style="font-size:${P(13, 12)}px">The email on screen is rebuilt; its real wording was not published. The phone call at the end is imagined: it shows what you can do.</i>`) + `</div>`,
     { u: 0, v: 0, z: 30 });
   t = go(0.4); [clk, l1, l2, l3].forEach(x => fadeOut(x, t, 0.4));
   fadeIn(endc, go(0.7), 0.7, { shift: [0, 0.1] });
