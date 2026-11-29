@@ -1,0 +1,467 @@
+{
+ "id": "newcastle-2017",
+ "title": "The Wrong Attachment",
+ "kicker": "A TRUE STORY",
+ "chapters": [
+  [
+   "The number",
+   "open1"
+  ],
+  [
+   "An ordinary job",
+   "place1"
+  ],
+  [
+   "The invitation",
+   "mail1"
+  ],
+  [
+   "Your turn",
+   "turn"
+  ],
+  [
+   "Send",
+   "act1"
+  ],
+  [
+   "The list",
+   "rev1"
+  ],
+  [
+   "How it ended",
+   "end1"
+  ],
+  [
+   "The mistake",
+   "trick1"
+  ],
+  [
+   "One look",
+   "back1"
+  ],
+  [
+   "The idea behind it",
+   "idea1"
+  ],
+  [
+   "Remember",
+   "close1"
+  ]
+ ],
+ "q1": {
+  "after": "turn",
+  "reveal": "trick1",
+  "ask": "The party invitation is ready, with a file attached. The mouse is over Send. What would you do?",
+  "choices": [
+   {
+    "text": "Press Send. The file is the right one, surely.",
+    "outcome": "This is what happened. The wrong file went to seventy-seven people."
+   },
+   {
+    "text": "Send it now, and ask people to delete it if it is wrong.",
+    "outcome": "Too late by then. Once sent, you can only ask others to delete it."
+   },
+   {
+    "text": "Open the attachment first, and check what is inside.",
+    "outcome": "This is the safe move. One look shows a list that does not belong in an invitation."
+   }
+  ]
+ },
+ "q2": {
+  "label": "Now you",
+  "situation": "You must email a customer their contract. In your folder two files have almost the same name, and you are in a hurry.",
+  "ask": "What do you do?",
+  "choices": [
+   {
+    "text": "Pick the one that looks right and press Send.",
+    "ok": false,
+    "why": "A name can mislead. The wrong file could hold another customer's private details."
+   },
+   {
+    "text": "Send it, then ask the customer to tell you if it is wrong.",
+    "ok": false,
+    "why": "By then the wrong person may already have read it. Check before you send."
+   },
+   {
+    "text": "Open the file I am attaching and read it first.",
+    "ok": true,
+    "why": "Yes. One look inside, before Send, is the safe move."
+   }
+  ]
+ },
+ "rule": "Before you press Send, open the attachment and check it.",
+ "source": {
+  "case": "Newcastle City Council, 15 June 2017",
+  "by": "Council statement reported by LocalGov, 18 July 2017; ICO quoted by Silicon UK, 18 July 2017, and ITPro, 19 July 2017; Local Government Lawyer, 26 July 2017",
+  "url": "https://www.localgov.co.uk/Council-truly-sorry-for-adoption-data-breach-/43451",
+  "note": "The email, the office and the moment of pressing Send are rebuilt for this lesson; the real wording and the exact file name were not published. The look at the attachment at the end is imagined: it shows what you can do.",
+  "concept": "UK Information Commissioner's Office, guidance on sending bulk email, August 2023: failure to use Bcc correctly is consistently within the top 10 non-cyber breaches, with nearly a thousand reported since 2019."
+ },
+ "sentences": [
+  "Two thousand, seven hundred and forty-three people.",
+  "That is how many people had their details sent out by mistake, with one party invitation.",
+  "It was not an attack. Nobody broke in.",
+  "It was one friendly invitation, and one wrong file.",
+  "This is a true story.",
+  "Newcastle, in England. June, two thousand seventeen.",
+  "This is the city council. One small team there looks after adoption: helping children join new families.",
+  "Every year, the team holds a summer party for adoptive families.",
+  "It is a happy event. And someone has to send the invitations.",
+  "That is an ordinary job. An employee in the team sits down to do it.",
+  "On Thursday the fifteenth of June, the invitations are ready to go.",
+  "Each one is an email, an invitation to the summer party.",
+  "The employee adds a file to the email. This is called an attachment.",
+  "An attachment is a file that travels inside an email, like a paper inside an envelope.",
+  "The mouse moves to the Send button.",
+  "Now stop. Imagine you are about to press Send. What would you do?",
+  "Here is what really happened. The employee pressed Send.",
+  "The emails went out to seventy-seven people.",
+  "And the file went with them. It was the wrong one.",
+  "It was an internal spreadsheet. A table made for the council's own work, not for anyone outside.",
+  "It held the details of two thousand, seven hundred and forty-three people.",
+  "Children who had been adopted. Their parents. And the social workers who help these families.",
+  "There were names, addresses and dates of birth, including the birthdays of the adopted children.",
+  "Seventy-seven people had received a list that was never meant for them.",
+  "The council said sorry. Its director of people said: I am truly sorry for the distress caused to all those affected.",
+  "The council said the mistake seemed to be human error, and a failure to follow its usual procedures.",
+  "It asked all seventy-seven people to delete the file. It began to contact everyone affected, and it opened a helpline.",
+  "It also offered counselling to anyone involved.",
+  "The country's data watchdog, called the Information Commissioner's Office, said it was making enquiries.",
+  "A law firm said it had been contacted about claims for money, for the distress this caused.",
+  "The reports we found do not say what the watchdog finally decided.",
+  "So what was the trick? This time, there was no trick, and no thief.",
+  "When private information reaches people who should not have it, it is called a data breach.",
+  "It does not need a hacker. A wrong file and a Send button are enough.",
+  "And once the email is sent, the council could only ask people to delete it.",
+  "Now imagine we could go back, to that Thursday in June.",
+  "The same invitation. The same file. But this time, before pressing Send, the employee stops.",
+  "They open the attachment, and look inside. They check what it is.",
+  "A party invitation does not need a list of thousands of names. So they ask a colleague to look too.",
+  "Wait. This is the wrong file.",
+  "One look. And the mistake never leaves the office.",
+  "Now, the idea behind this story.",
+  "This mistake is called the wrong attachment.",
+  "When private information goes out like this, it is a data breach.",
+  "Nobody is the attacker. The danger is a busy, ordinary moment.",
+  "In Britain, the watchdog counts a close cousin of this mistake: emails sent to many people the wrong way.",
+  "Nearly a thousand of those were reported since two thousand nineteen. It is always in its top ten kinds of mistake.",
+  "It happens in four steps.",
+  "One: someone attaches a file, in a hurry.",
+  "Two: nobody opens it to look.",
+  "Three: it goes to many people at once.",
+  "Four: it cannot be taken back.",
+  "The warning signs: a big file, lots of names, and many people receiving it.",
+  "The defence: open the attachment and read it before you press Send.",
+  "If it holds private details, ask a colleague to check.",
+  "For big mailings, the watchdog says to use tools made for it, and to train staff.",
+  "So remember this story.",
+  "Before you press Send, stop. Open the file and check it another way. Look at who will receive it.",
+  "And if you sent the wrong thing, tell your boss right away.",
+  "Stop. Check another way. Tell someone."
+ ],
+ "ids": [
+  "open1",
+  "open2",
+  "open3",
+  "open4",
+  "open5",
+  "place1",
+  "place2",
+  "place3",
+  "place4",
+  "place5",
+  "mail1",
+  "mail2",
+  "mail3",
+  "mail4",
+  "mail5",
+  "turn",
+  "act1",
+  "act2",
+  "act3",
+  "rev1",
+  "rev2",
+  "rev3",
+  "rev4",
+  "rev5",
+  "end1",
+  "end2",
+  "end3",
+  "end4",
+  "end5",
+  "end6",
+  "end7",
+  "trick1",
+  "trick2",
+  "trick3",
+  "trick4",
+  "back1",
+  "back2",
+  "back3",
+  "back4",
+  "back5",
+  "back6",
+  "idea1",
+  "idea2",
+  "idea3",
+  "idea4",
+  "idea5",
+  "idea5b",
+  "idea6",
+  "idea7",
+  "idea8",
+  "idea9",
+  "idea10",
+  "idea11",
+  "idea12",
+  "idea13",
+  "idea14",
+  "close1",
+  "close2",
+  "close3",
+  "close4"
+ ],
+ "timing": [
+  [
+   0.8,
+   3.94
+  ],
+  [
+   4.49,
+   9.94
+  ],
+  [
+   10.49,
+   12.9
+  ],
+  [
+   13.45,
+   16.89
+  ],
+  [
+   17.44,
+   18.85
+  ],
+  [
+   21.7,
+   25.6
+  ],
+  [
+   26.15,
+   32.92
+  ],
+  [
+   33.47,
+   37.24
+  ],
+  [
+   37.79,
+   41.86
+  ],
+  [
+   42.41,
+   46.57
+  ],
+  [
+   47.12,
+   51.5
+  ],
+  [
+   52.05,
+   55.94
+  ],
+  [
+   56.49,
+   60.72
+  ],
+  [
+   61.27,
+   67.13
+  ],
+  [
+   67.68,
+   69.52
+  ],
+  [
+   70.07,
+   74.01
+  ],
+  [
+   77.56,
+   80.96
+  ],
+  [
+   82.31,
+   84.78
+  ],
+  [
+   85.33,
+   87.93
+  ],
+  [
+   88.48,
+   94.54
+  ],
+  [
+   95.09,
+   99.45
+  ],
+  [
+   100.0,
+   105.48
+  ],
+  [
+   106.03,
+   112.1
+  ],
+  [
+   112.65,
+   116.72
+  ],
+  [
+   117.27,
+   124.85
+  ],
+  [
+   125.4,
+   132.02
+  ],
+  [
+   132.57,
+   140.91
+  ],
+  [
+   141.46,
+   144.04
+  ],
+  [
+   144.59,
+   150.37
+  ],
+  [
+   150.92,
+   156.79
+  ],
+  [
+   157.34,
+   161.66
+  ],
+  [
+   162.21,
+   166.37
+  ],
+  [
+   166.92,
+   171.95
+  ],
+  [
+   172.5,
+   176.71
+  ],
+  [
+   177.26,
+   181.96
+  ],
+  [
+   182.51,
+   185.88
+  ],
+  [
+   186.43,
+   192.53
+  ],
+  [
+   193.08,
+   196.92
+  ],
+  [
+   197.47,
+   203.73
+  ],
+  [
+   204.28,
+   206.46
+  ],
+  [
+   207.01,
+   210.15
+  ],
+  [
+   211.9,
+   213.84
+  ],
+  [
+   214.39,
+   216.58
+  ],
+  [
+   217.13,
+   220.95
+  ],
+  [
+   221.5,
+   226.37
+  ],
+  [
+   226.92,
+   233.89
+  ],
+  [
+   234.44,
+   241.71
+  ],
+  [
+   242.26,
+   244.06
+  ],
+  [
+   244.61,
+   247.57
+  ],
+  [
+   248.62,
+   250.58
+  ],
+  [
+   251.13,
+   253.71
+  ],
+  [
+   254.26,
+   256.24
+  ],
+  [
+   256.79,
+   261.95
+  ],
+  [
+   263.0,
+   267.16
+  ],
+  [
+   267.71,
+   271.0
+  ],
+  [
+   271.55,
+   277.23
+  ],
+  [
+   277.78,
+   278.89
+  ],
+  [
+   279.44,
+   284.78
+  ],
+  [
+   285.33,
+   288.29
+  ],
+  [
+   288.84,
+   291.58
+  ]
+ ],
+ "T": 294.78
+}

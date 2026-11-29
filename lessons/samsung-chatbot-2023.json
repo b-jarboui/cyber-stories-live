@@ -1,0 +1,463 @@
+{
+ "id": "samsung-chatbot-2023",
+ "title": "The Chat Box",
+ "kicker": "A TRUE STORY, AS REPORTED",
+ "chapters": [
+  [
+   "The number",
+   "open1"
+  ],
+  [
+   "The chat box",
+   "place1"
+  ],
+  [
+   "Your turn",
+   "turn"
+  ],
+  [
+   "Three times",
+   "act1"
+  ],
+  [
+   "Where it goes",
+   "rev1"
+  ],
+  [
+   "What Samsung did",
+   "end1"
+  ],
+  [
+   "The habit",
+   "trick1"
+  ],
+  [
+   "One question",
+   "back1"
+  ],
+  [
+   "The idea behind it",
+   "idea1"
+  ],
+  [
+   "Remember",
+   "close1"
+  ]
+ ],
+ "q1": {
+  "after": "turn",
+  "reveal": "trick1",
+  "ask": "The code will not work. A chatbot could fix it in seconds. What would you do?",
+  "choices": [
+   {
+    "text": "Paste the code into the chat box. It is quick and helpful.",
+    "outcome": "This is what the reports say happened, three times. The text left the company."
+   },
+   {
+    "text": "Delete a few names from the code, then paste it.",
+    "outcome": "The company's work would still leave the company. A few deleted names do not change that."
+   },
+   {
+    "text": "Ask my manager or security team which tool the company allows.",
+    "outcome": "This is the safe move. One question first, and the secret stays inside."
+   }
+  ]
+ },
+ "q2": {
+  "label": "Now you",
+  "situation": "You work in an office. Your boss sends you a long list of customers and says: \"Make this into a neat table by tonight.\" A free website says: paste your list here, and an AI will do it in seconds.",
+  "ask": "What do you do?",
+  "choices": [
+   {
+    "text": "Paste the whole list into the free website.",
+    "ok": false,
+    "why": "A customer list is private. Once pasted, it is on another company's computers."
+   },
+   {
+    "text": "Paste only half the list, to be careful.",
+    "ok": false,
+    "why": "Half a private list is still private. The risk is smaller, but it is the same risk."
+   },
+   {
+    "text": "Ask my boss or security team which tool is allowed, or make the table by hand.",
+    "ok": true,
+    "why": "Yes. Private text stays out of public chatbots. Ask first, then use an approved tool."
+   }
+  ]
+ },
+ "rule": "Private work? Do not paste it into a public chatbot. Ask which tool is allowed.",
+ "source": {
+  "case": "Samsung, March to May 2023 (as reported by the press; no official incident report)",
+  "by": "Engadget, 7 April 2023 (citing Economist Korea); The Register, 6 April and 2 May 2023; Bloomberg, 2 May 2023",
+  "url": "https://www.engadget.com/three-samsung-employees-reportedly-leaked-sensitive-data-to-chatgpt-190221114.html",
+  "note": "The chat windows, the desk and the code are rebuilt for this lesson. The details of the three pastes are news reports that Samsung has not confirmed in public. No theft was shown. The question to a colleague at the end is imagined: it shows what you can do.",
+  "concept": "UK National Cyber Security Centre, 'ChatGPT and large language models: what's the risk?', 14 March 2023: do not include sensitive information in queries to public chatbots. The sixty-five percent figure is from a Samsung staff survey reported by Bloomberg, 2 May 2023."
+ },
+ "sentences": [
+  "Three times, in less than three weeks.",
+  "That is how often workers at Samsung reportedly pasted company work into a chat box.",
+  "No one has shown that anything was stolen. The workers sent the text themselves.",
+  "Samsung has not published a report of its own. This story comes from news reports.",
+  "This is a true story, as reported.",
+  "Spring, two thousand twenty-three.",
+  "Samsung is a very big company. One part of it makes computer chips.",
+  "A new helper had arrived on the internet. A chatbot called ChatGPT.",
+  "A chatbot is a program you chat with. You type in a box, and it types back.",
+  "Reports say Samsung had not allowed it. Then, on the eleventh of March, the company lifted the ban.",
+  "Engineers in the chip part of the company could now use it at work.",
+  "One report says an engineer had some computer code with errors in it. That is called a bug.",
+  "So the engineer copied the code, and pasted it into the chat box.",
+  "Press enter. In a few seconds, the chatbot answers. It feels quick and easy.",
+  "Now stop. Imagine this is you. Private work on your screen, and a chat box open. What would you do?",
+  "Here is what the reports say happened.",
+  "One worker pasted program code into the chat box, and asked for a fix.",
+  "Another worker reportedly pasted more program code.",
+  "A third worker gave the chatbot a recording of a meeting, and asked for written minutes.",
+  "But where did the pasted text go?",
+  "A public chatbot is not a notebook on your desk. It is a service run by another company, OpenAI.",
+  "When you press enter, your words travel to that company's computers.",
+  "At that time, OpenAI's own page said that its trainers may read conversations.",
+  "Did anyone steal the secrets? The reports do not say so. No theft has been shown.",
+  "But Samsung's memo later said such text is hard to get back or delete, and could reach other users.",
+  "Reports say Samsung reacted. It limited each question to a very small size.",
+  "It warned staff that the chatbot could be blocked on the company network if it happened again.",
+  "Then came a memo, reported on the second of May.",
+  "It told staff in one big division: do not use these chatbots on company computers, phones or networks.",
+  "And not even on your own phone: do not put in company information.",
+  "Breaking the rules could mean losing your job.",
+  "News reports called the ban temporary, and said Samsung was building safer tools of its own.",
+  "So what went wrong? It was very simple.",
+  "A chat box feels private. It feels like asking a helper in the room.",
+  "But your words leave your computer. They go to a company outside your own.",
+  "The reports describe no attacker. Only an ordinary habit: paste, and press enter.",
+  "Now imagine we could go back, to a day in March.",
+  "The same engineer has the same broken code. The chat box is open.",
+  "But this time, before pasting, the engineer stops, and asks a colleague.",
+  "Can I paste this code into the chatbot?",
+  "Not the public one. Let us ask security which tool the company allows.",
+  "One question first. And the secret stays inside the company.",
+  "Now, the idea behind this story.",
+  "This risk is a data leak into a public chatbot. In this course, we call it the chat box leak.",
+  "Nobody has to attack you. The text leaves because you send it.",
+  "What do people send? Code, meeting notes, company information, personal details.",
+  "In an April two thousand twenty-three survey at Samsung, sixty-five percent of staff said these services are a security risk. Bloomberg reported this number.",
+  "The United Kingdom's National Cyber Security Centre says a public chatbot company can see what you type.",
+  "It works in four steps.",
+  "One: you have work text, and little time.",
+  "Two: you paste it into a public chatbot.",
+  "Three: it is stored on another company's computers.",
+  "Four: you cannot easily get it back.",
+  "The warning sign: text you would not want made public.",
+  "The defence: do not put sensitive information into public chatbots. That is the centre's advice.",
+  "Ask which tool your company allows. Some companies offer a private one, checked for safety.",
+  "So remember this story.",
+  "Before you paste work into a chat box: would you be happy if this became public?",
+  "If not, ask your manager or security team which tool is allowed. If you already pasted something, tell them at once.",
+  "Stop. Check another way. Tell someone."
+ ],
+ "ids": [
+  "open1",
+  "open2",
+  "open3",
+  "open4",
+  "open5",
+  "place1",
+  "place2",
+  "place3",
+  "place4",
+  "place5",
+  "place6",
+  "place7",
+  "place9",
+  "place10",
+  "turn",
+  "act1",
+  "act2",
+  "act3",
+  "act4",
+  "rev1",
+  "rev2",
+  "rev3",
+  "rev5",
+  "rev6",
+  "rev7",
+  "end1",
+  "end2",
+  "end4",
+  "end5",
+  "end7",
+  "end8",
+  "end9",
+  "trick1",
+  "trick2",
+  "trick3",
+  "trick4",
+  "back1",
+  "back2",
+  "back3",
+  "back4",
+  "back5",
+  "back6",
+  "idea1",
+  "idea2",
+  "idea3",
+  "idea4",
+  "idea5",
+  "idea6",
+  "idea7",
+  "idea8",
+  "idea9",
+  "idea10",
+  "idea11",
+  "idea12",
+  "idea13",
+  "idea14",
+  "close1",
+  "close2",
+  "close3",
+  "close4"
+ ],
+ "timing": [
+  [
+   0.8,
+   3.53
+  ],
+  [
+   4.08,
+   9.64
+  ],
+  [
+   10.19,
+   15.18
+  ],
+  [
+   15.73,
+   20.46
+  ],
+  [
+   21.01,
+   23.41
+  ],
+  [
+   26.26,
+   28.36
+  ],
+  [
+   28.91,
+   33.26
+  ],
+  [
+   33.81,
+   38.45
+  ],
+  [
+   39.0,
+   43.7
+  ],
+  [
+   44.25,
+   50.84
+  ],
+  [
+   51.39,
+   55.27
+  ],
+  [
+   55.82,
+   60.87
+  ],
+  [
+   61.42,
+   65.4
+  ],
+  [
+   65.95,
+   71.38
+  ],
+  [
+   71.93,
+   78.2
+  ],
+  [
+   81.75,
+   83.84
+  ],
+  [
+   84.39,
+   89.01
+  ],
+  [
+   89.56,
+   92.84
+  ],
+  [
+   93.39,
+   98.79
+  ],
+  [
+   99.74,
+   101.54
+  ],
+  [
+   102.09,
+   108.56
+  ],
+  [
+   109.11,
+   113.12
+  ],
+  [
+   113.67,
+   119.04
+  ],
+  [
+   119.59,
+   125.27
+  ],
+  [
+   125.82,
+   132.71
+  ],
+  [
+   133.26,
+   139.37
+  ],
+  [
+   139.92,
+   144.84
+  ],
+  [
+   145.39,
+   148.29
+  ],
+  [
+   148.84,
+   156.2
+  ],
+  [
+   156.75,
+   160.25
+  ],
+  [
+   160.8,
+   163.14
+  ],
+  [
+   163.69,
+   169.43
+  ],
+  [
+   169.98,
+   172.34
+  ],
+  [
+   172.89,
+   176.58
+  ],
+  [
+   177.13,
+   181.34
+  ],
+  [
+   181.89,
+   187.73
+  ],
+  [
+   188.28,
+   191.08
+  ],
+  [
+   191.63,
+   195.98
+  ],
+  [
+   196.53,
+   201.43
+  ],
+  [
+   201.98,
+   204.25
+  ],
+  [
+   204.8,
+   209.78
+  ],
+  [
+   210.33,
+   214.7
+  ],
+  [
+   216.45,
+   218.39
+  ],
+  [
+   218.94,
+   225.18
+  ],
+  [
+   225.73,
+   229.45
+  ],
+  [
+   230.0,
+   235.69
+  ],
+  [
+   236.24,
+   245.78
+  ],
+  [
+   246.83,
+   253.14
+  ],
+  [
+   253.69,
+   255.18
+  ],
+  [
+   255.73,
+   258.27
+  ],
+  [
+   258.82,
+   261.39
+  ],
+  [
+   261.94,
+   264.91
+  ],
+  [
+   265.46,
+   267.6
+  ],
+  [
+   268.65,
+   271.63
+  ],
+  [
+   272.18,
+   278.63
+  ],
+  [
+   279.18,
+   284.63
+  ],
+  [
+   285.18,
+   286.3
+  ],
+  [
+   286.85,
+   291.69
+  ],
+  [
+   292.24,
+   299.76
+  ],
+  [
+   300.31,
+   303.04
+  ]
+ ],
+ "T": 306.24
+}
