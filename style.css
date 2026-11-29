@@ -172,7 +172,7 @@ body.ar .chapter-picker select { direction: rtl; font-size: 14px; }
 body.ar .q :is(.card, .ch, .out) { text-align: start; overflow-wrap: anywhere; line-height: 1.65; }
 body.ar .q .out { border-left-width: 0; border-right-width: 4px; border-right-style: solid; }
 @media (max-width: 600px) {
-  body.ar .cap { font-size: 18px; line-height: 29px; }
+  body.ar .cap { font-size: 22px; line-height: 35px; }
   body.ar header.top { padding: 6px 12px; }
   body.ar header.top h1 { flex-basis: 100%; }
   body.ar .ctl { display: grid; grid-template-columns: auto 1fr auto; gap: 2px 8px; padding: 0 12px max(6px, env(safe-area-inset-bottom)); }

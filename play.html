@@ -46,7 +46,7 @@ if (AR) {
   controls.className = 'transport';
   $('back').before(controls);
   controls.append($('back'), $('play'), $('fwd'));
-  $('back').textContent = '↺١٠'; $('fwd').textContent = '١٠↻';
+  $('back').textContent = '↺10'; $('fwd').textContent = '10↻';
   for (const [key, name] of Object.entries({ back: 'الرجوع عشر ثوانٍ', play: 'تشغيل', fwd: 'التقدّم عشر ثوانٍ', bar: 'موضع التشغيل', chap: 'الفصول' })) {
     $(key).setAttribute('aria-label', name);
   }
