@@ -44,6 +44,8 @@ const LESSONS = [
   { id: 'reddit-2023', n: 'Lesson 8', title: 'The Mistake That Was Reported', text: 'An employee typed a password into a fake page, then told the security team at once. That report made the difference.', meta: 'Reddit, 2023 · Real-time phishing' },
   { id: 'hse-2021', n: 'Lesson 9', title: 'Eight Quiet Weeks', text: 'One opened file. Eight weeks of missed warnings. Then hospitals across Ireland lost their computers.', meta: 'Ireland, 2021 · Ransomware' },
   { id: 'twitter-2020', n: 'Lesson 10', title: 'The Help Desk Call', text: 'A friendly caller from the IT help desk, a sign-in page, one approval. Then famous accounts posted a bitcoin scam.', meta: 'Twitter, 2020 · Fake help-desk call (vishing)' },
+  { id: 'fake-cases-2023', n: 'Lesson 11', title: 'The Cases That Did Not Exist', text: 'A lawyer asked a chatbot for court cases and sent them to a judge. The chatbot had made them up.', meta: 'New York court, 2023 · AI chatbot invented facts' },
+  { id: 'bribe-refused-2020', n: 'Lesson 12', title: 'One Million Dollars to Say Yes', text: 'A visitor offered an employee one million dollars to help put a program on the company computers. He said no, and told his company.', meta: 'Nevada company, 2020 · Insider bribe offer (ransomware plan)' },
 ];
 const AR = new URLSearchParams(location.search).get('lang') === 'ar';
 document.querySelector('main').insertAdjacentHTML('afterbegin', `<a href="index.html${AR ? '' : '?lang=ar'}" style="float:${AR ? 'left' : 'right'};color:var(--gold);font:700 16px var(--ui);text-decoration:none;border:1px solid #2a3b57;border-radius:10px;padding:8px 14px">${AR ? 'English' : 'العربية'}</a>`);
